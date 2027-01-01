@@ -2,7 +2,17 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the homepage](http://localhost:8000/). The text is in [index.php](../website/index.php). The styles and images are in [website/home](../website/home/), and no other page loads them.
 
-The About entry is the link beside Kristian Windsor’s signature in the introduction. Each entry below it has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link.
+The *Mosel* header has two sizes. At 760 CSS pixels wide or less the browser uses `crossing-small.webp` (960 × 320). Larger screens use `crossing.webp` (2100 × 700). Keep both shores in the same positions in both files.
+
+The title fonts contain just the letters in “The” (Fraunces italic) and “Isaak Story” (Fraunces bold). The small heading above it uses “A FAMILY HISTORY” (DM Sans bold). The drop cap uses only “M” (Cormorant Garamond). If the wording changes, make the affected subset again from the full font with `pyftsubset`, for example
+
+```sh
+pyftsubset /path/to/fraunces-bold.woff2 --text='Isaak Story' --flavor=woff2 --no-recalc-timestamp --output-file=website/home/fonts/fraunces-bold.woff2
+```
+
+Keep font and decoration URLs in the homepage head in `index.php` so `assetUrl()` marks them for caching. The two title preloads must use the same URLs as their font faces. The paper lines in `home.css` repeat as small tiles beneath the photographs.
+
+Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link. The link to About stays beside Kristian Windsor’s signature at the bottom, opposite the same 1930 photograph as on the About page.
 
 ## Add an entry
 
@@ -13,7 +23,7 @@ Every page at the top level of the site needs one, except the novel.
 
 ## Replace a picture
 
-Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
+Entry pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
 
 | File | Source |
 |---|---|

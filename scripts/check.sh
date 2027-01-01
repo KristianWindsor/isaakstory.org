@@ -51,7 +51,7 @@ novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
 [[ $home != *'href="/novel'* && $home != *'href="/chapter'* ]] || fail "the home page links to the novel"
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
 [[ $home == *'href="/home/home.css?v='* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
-for path in $(grep -oE '/home/[a-z.-]+' <<<"$home"); do
+for path in $(grep -oE '/home/[a-z0-9./-]+' <<<"$home"); do
     curl -fsS "$url$path" | cmp -s - "website$path" || fail "incorrect response for $path"
 done
 

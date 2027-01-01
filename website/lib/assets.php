@@ -14,6 +14,7 @@ const FILE_TYPES = [
     'txt' => 'text/plain; charset=UTF-8',
     'webmanifest' => 'application/manifest+json',
     'webp' => 'image/webp',
+    'woff2' => 'font/woff2',
 ];
 
 // The address of a file with a mark of its contents, such as /style.css?v=1f0c…: browsers keep it for good
@@ -26,7 +27,7 @@ function assetUrl(string $path): string
 function serveFile(string $file, string $type, string $otherwise = 'no-cache'): void
 {
     $hash = hash_file('xxh3', $file);
-    $text = !preg_match('~^(?:audio|image/(?!svg))~', $type);
+    $text = !preg_match('~^(?:audio|font|image/(?!svg))~', $type);
     header("Content-Type: $type");
     header('ETag: ' . ($text ? 'W/' : '') . "\"$hash\"");
     header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));
