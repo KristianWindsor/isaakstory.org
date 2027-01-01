@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192">
+    <!-- A fine grain overlaid with longer horizontal fibres. -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="55" stitchTiles="stitch"/>
+        <feColorMatrix values="1.85 0 0 0 -.425  1.85 0 0 0 -.425  1.85 0 0 0 -.425  0 0 0 0 1"/>
+    </filter>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".037 .71" numOctaves="2" seed="6" stitchTiles="stitch"/>
+        <feColorMatrix values="1.85 0 0 0 -.425  1.85 0 0 0 -.425  1.85 0 0 0 -.425  0 0 0 0 1"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)" opacity=".0357"/>
+    <rect width="100%" height="100%" filter="url(#fibres)" opacity=".0406"/>
+</svg>

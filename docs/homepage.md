@@ -2,7 +2,9 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the homepage](http://localhost:8000/). The text is in [index.php](../website/index.php). The styles and images are in [website/home](../website/home/), and no other page loads them.
 
-The About entry is the link beside Kristian Windsor’s signature in the introduction. Each entry below it has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link.
+The header uses `crossing.webp`, a 2100 × 700 illustration of the *Mosel*. Keep the full width visible on phones so both shores stay in view. The paper texture and fonts are local to the homepage.
+
+Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link. The link to About stays beside Kristian Windsor’s signature at the bottom, opposite the same 1930 photograph as on the About page.
 
 ## Add an entry
 
@@ -13,7 +15,7 @@ Every page at the top level of the site needs one, except the novel.
 
 ## Replace a picture
 
-Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
+Entry pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
 
 | File | Source |
 |---|---|

@@ -185,7 +185,7 @@ function sizeImages(string $html): string {
 
 $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
-$pageTitle   = 'The Isaak Family Story | IsaakStory.org';
+$pageTitle   = 'The Isaak Story | IsaakStory.org';
 if ($chapter !== null) {
     $info      = chapterInfo($novelDir . $chapter . '.md');
     $pageTitle = $info['title'] . ' | IsaakStory.org';
@@ -266,22 +266,19 @@ if ($contentFile !== null) {
     </nav>
     <?php endif; ?>
 <?php elseif ($pageType === 'home'): ?>
-    <header>
-        <h1>The Isaak Family Story</h1>
-        <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
-            in the small town of Eureka, South Dakota. The story of how they came to be
-            there begins in eighteenth-century Prussia and passes through Poland and the
-            German colonies of Bessarabia. This site is my ongoing effort to reconstruct
-            and preserve that history.</p>
-        <div class="signature">
-            <i>— Kristian Windsor</i>
-            <a href="/about/">About the project</a>
+    <header id="top">
+        <div class="heading">
+            <p class="eyebrow">A family history</p>
+            <h1><em>The</em> Isaak Story</h1>
+            <p>From eighteenth-century Prussia through Poland and Bessarabia to the Dakota prairie.</p>
         </div>
+        <img src="/home/crossing.webp" width="2100" height="700" fetchpriority="high"
+             alt="The Mosel steaming across the Atlantic beneath a rust-red sun, between a village and the Dakota railway.">
     </header>
-    <main>
+    <main aria-label="Explore the story">
         <section class="entry">
             <figure>
-                <img src="/home/eureka.webp" width="960" height="720" fetchpriority="high"
+                <img src="/home/eureka.webp" width="960" height="720"
                      alt="The Mewing &amp; Isaak hardware store, half in an old photograph and half in the 3D model, seen from the same spot.">
                 <figcaption><span>Photograph, early 1890s</span> <span>3D model</span></figcaption>
             </figure>
@@ -339,6 +336,32 @@ if ($contentFile !== null) {
             </div>
         </section>
     </main>
+    <section class="about" aria-labelledby="about-heading">
+        <div class="closing">
+            <div>
+                <h2 id="about-heading">About the project</h2>
+                <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
+                    in the small town of Eureka, South Dakota. The story of how they came to be
+                    there begins in <span>eighteenth-century</span> Prussia and passes through Poland and the
+                    German colonies of Bessarabia. This site is my ongoing effort to reconstruct
+                    and preserve that history.</p>
+                <div class="signature">
+                    <i>— Kristian Windsor</i>
+                    <a href="/about/" aria-label="Read more about the project">Read more</a>
+                </div>
+            </div>
+            <figure>
+                <img src="/img/photos/1930-allegra-roesch-grandparents.jpg" width="1441" height="1091"
+                     loading="lazy" alt="Rosina holds Allegra and Friedrich holds a lamb as a sheep rushes past.">
+                <figcaption>Allegra Isaak with her grandparents Rosina and Friedrich Roesch, 1930.
+                    <span>McBirney family collection, digitally restored.</span></figcaption>
+            </figure>
+        </div>
+    </section>
+    <footer>
+        <a href="#top" class="brand">The Isaak Story</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
     <script type="module">
         // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
@@ -391,7 +414,7 @@ if ($contentFile !== null) {
             // Whoever clicks on a link needs the whole connection for that page.
             addEventListener('click', ({ target, metaKey, ctrlKey, shiftKey }) => {
                 const link = target.closest('a');
-                if (!link || metaKey || ctrlKey || shiftKey) return; // or it opens elsewhere
+                if (!link || link.hash === '#top' || metaKey || ctrlKey || shiftKey) return;
                 leaving = true;
                 for (const [address, { stop }] of fetched) if (address !== link.href) stop.abort();
             });
