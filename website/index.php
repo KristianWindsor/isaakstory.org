@@ -226,7 +226,25 @@ if ($contentFile !== null) {
     <link rel="stylesheet" href="<?= assetUrl('/style.css') ?>">
 <?php if ($pageType === 'home'): ?>
     <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, maps and photographs.">
+    <link rel="preload" href="<?= assetUrl('/home/fonts/fraunces-bold.woff2') ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= assetUrl('/home/fonts/fraunces-italic.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= assetUrl('/home/home.css') ?>">
+    <style>
+        /* Only the homepage uses these faces. The drop cap needs just the opening M. */
+        @font-face { font-family: Fraunces; src: url(<?= assetUrl('/home/fonts/fraunces.woff2') ?>); font-display: swap; }
+        @font-face { font-family: Fraunces; src: url(<?= assetUrl('/home/fonts/fraunces-italic.woff2') ?>); font-style: italic; font-display: swap; }
+        @font-face { font-family: Fraunces; src: url(<?= assetUrl('/home/fonts/fraunces-bold.woff2') ?>); font-weight: 700; font-display: swap; }
+        @font-face { font-family: Lora; src: url(<?= assetUrl('/home/fonts/lora.woff2') ?>); font-display: swap; }
+        @font-face { font-family: Lora; src: url(<?= assetUrl('/home/fonts/lora-italic.woff2') ?>); font-style: italic; font-display: swap; }
+        @font-face { font-family: 'DM Sans'; src: url(<?= assetUrl('/home/fonts/dm-sans.woff2') ?>); font-display: swap; }
+        @font-face { font-family: 'DM Sans'; src: url(<?= assetUrl('/home/fonts/dm-sans-bold.woff2') ?>); font-weight: 700; font-display: swap; }
+        @font-face { font-family: 'Cormorant Garamond'; src: url(<?= assetUrl('/home/fonts/cormorant-garamond-m.woff2') ?>); unicode-range: U+004D; font-display: swap; }
+        .home {
+            --paper: url(<?= assetUrl('/home/paper.svg') ?>);
+            --arrow: url(<?= assetUrl('/home/arrow.svg') ?>);
+            --wheat: url(<?= assetUrl('/favicon.svg') ?>);
+        }
+    </style>
 <?php endif; ?>
     <?= FETCH_ON_HOVER ?>
 
@@ -272,8 +290,11 @@ if ($contentFile !== null) {
             <h1><em>The</em> Isaak Story</h1>
             <p>From eighteenth-century Prussia through Poland and Bessarabia to the Dakota prairie.</p>
         </div>
-        <img src="/home/crossing.webp" width="2100" height="700" fetchpriority="high"
-             alt="The Mosel steaming across the Atlantic beneath a rust-red sun, between a village and the Dakota railway.">
+        <picture>
+            <source media="(max-width: 760px)" srcset="<?= assetUrl('/home/crossing-small.webp') ?>">
+            <img src="<?= assetUrl('/home/crossing.webp') ?>" width="2100" height="700" fetchpriority="high"
+                 alt="The Mosel steaming across the Atlantic beneath a rust-red sun, between a village and the Dakota railway.">
+        </picture>
     </header>
     <main aria-label="Explore the story">
         <section class="entry">
