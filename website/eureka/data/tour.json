@@ -60,12 +60,12 @@
       "year": 1893,
       "photo": "hotel",
       "text": "Here’s Main and Market, still in 1893. On the northwest corner is George and Sarah Knickerbocker’s hotel, and people sit in the shade outside. The trees hide most of the porch. Follow the shops along this side of Main. At the next corner, look for a white building with a staircase up the outside.",
-      "try": "Can you read the end of the hotel’s name?",
-      "found": "“BOCKER” peeks over the roof, just to the right of the pole.",
-      "ring": [0.3, 0.126, 0.18, 0.085],
-      "loupe": [0.45, 0.52, 0.39],
+      "try": "Can you read the hotel’s name?",
+      "found": "HOTEL KNICKERBOCKER runs along the roof, with the pole hiding the N. Someone later wrote “Harry Knickerbocker” under the man with the newspaper.",
+      "ring": [0.262, 0.158, 0.228, 0.055],
+      "loupe": [0.5, 0.062, 0.42],
       "next": "Follow Main to the Isaak store",
-      "sources": ["jubilee-book", "map-1893"]
+      "sources": ["museum-hotel", "jubilee-book", "map-1893"]
     },
     {
       "id": "store",
@@ -150,13 +150,13 @@
       "title": "Frey und Straub",
       "year": 1898,
       "photo": "straub",
-      "text": "Remember the carpenter who built the stairs at the Isaak store? Henry Straub made furniture and church altars here on Pfeffer. He bought his share of the business in 1894. By 1898 the map calls one half of the building a vacant furniture store and the other a dwelling.",
+      "text": "Remember the carpenter who built the stairs at the Isaak store? Henry Straub made furniture and church altars here on Pfeffer. He bought his share of the business in 1894. The mount calls it his first business venture. By 1898 the map calls one half of the building a vacant furniture store and the other a dwelling.",
       "try": "Where did the partners put their names?",
       "found": "Across the front of the porch, in German. The model keeps the painted sign. We don’t know when it came down.",
-      "ring": [0.045, 0.53, 0.45, 0.08],
-      "loupe": [0.17, 0.24, 0.68],
+      "ring": [0.157, 0.455, 0.327, 0.052],
+      "loupe": [0.23, 0.228, 0.528],
       "next": "Go down to the roller mill",
-      "sources": ["jubilee-book", "map-1893", "map-1898", "photo-notes"]
+      "sources": ["museum-straub", "jubilee-book", "map-1893", "map-1898", "photo-notes"]
     },
     {
       "id": "mill",
@@ -175,12 +175,12 @@
       "title": "A bell out in the yard",
       "year": 1898,
       "photo": "catholic",
-      "text": "Here on Main, east of the tracks, Charles Pfeffer of the roller mill bought a 1,800-pound bell for Mount Carmel Catholic Church. It cost $132 and stood out in the yard for years. The town history dates this picture to 1893.",
+      "text": "Here on Main, east of the tracks, Charles Pfeffer of the roller mill bought a 1,800-pound bell for Mount Carmel Catholic Church. It cost $132 and stood out in the yard for years. The priest’s house stands to the right. The town history dates this picture to 1893.",
       "try": "What tells you it was taken later?",
       "found": "The steeple. It went up in 1897, and the bell finally had a place above the door.",
-      "ring": [0.535, 0.065, 0.285, 0.42],
+      "ring": [0.356, 0.088, 0.159, 0.359],
       "next": "Look up the tracks to Solomon’s elevator",
-      "sources": ["jubilee-book", "map-1898"]
+      "sources": ["museum-catholic", "jubilee-book", "map-1898"]
     },
     {
       "id": "grain-house",
@@ -214,25 +214,25 @@
       "title": "The restaurant telephone",
       "year": 1898,
       "photo": "siberian",
-      "text": "We’re still in 1898, on Market Street a short walk from the depot. Clarence Parkhurst stands in the doorway in a dark vest. Ida Soper, Eureka’s first telephone operator, took calls here at the [Siberian Cafe](/history/siberian-restaurant). The shop on the right was vacant in 1898. In the photograph it’s a jeweler’s.",
+      "text": "We’re still in 1898, on Market Street a short walk from the depot. Clarence Parkhurst stands in the doorway in a dark vest. Ida Soper, Eureka’s first telephone operator, took calls here at the [Siberian Cafe](/history/siberian-restaurant). The shop on the right was vacant in 1898. In the photograph it’s a jeweler’s. The mount adds that Henry Straub ate his first meal in Eureka in the restaurant, for 50 cents.",
       "try": "Can you find both signs that say RESTAURANT?",
       "found": "One sign faces you above the door. The other sticks out over the sidewalk so you could read it coming down Market.",
-      "ring": [0.473, 0.48, 0.101, 0.099],
-      "loupe": [0.053, 0.032, 0.242],
+      "ring": [0.478, 0.471, 0.068, 0.059],
+      "loupe": [0.192, 0.219, 0.162],
       "next": "Walk south to the bank",
-      "sources": ["map-1898", "market-plan", "market-photos", "parkhurst-ad", "jubilee-book"]
+      "sources": ["museum-siberian", "map-1898", "market-plan", "market-photos", "parkhurst-ad", "jubilee-book"]
     },
     {
       "id": "bank",
       "title": "A door on the corner",
       "year": 1898,
       "photo": "bank",
-      "text": "We’ve followed Market south to Main. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. Keep your eye on the door as we move ahead fifteen years.",
+      "text": "We’ve followed Market south to Main. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. The mount names Pfeffer, in the bowler to the right of the door. Keep your eye on the door as we move ahead fifteen years.",
       "try": "Does the bank door face Main or Market?",
       "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
-      "ring": [0.385, 0.465, 0.185, 0.34],
+      "ring": [0.401, 0.423, 0.145, 0.3],
       "next": "Watch the corner change in 1913",
-      "sources": ["jubilee-book", "map-1898"]
+      "sources": ["museum-bank", "jubilee-book", "map-1898"]
     },
     {
       "id": "german-bank",
@@ -328,10 +328,10 @@
       "text": "We’re back on Main, just west of my family’s store. This time we’re looking east toward the railroad. All that open ground between the shops is Main Street. It’s a hundred feet wide.",
       "try": "Which awning belongs to the Isaak store?",
       "found": "The one on the left, almost out of the picture. There’s lettering across the end. Let’s get closer.",
-      "ring": [0.025, 0.39, 0.135, 0.12],
+      "ring": [0, 0.374, 0.134, 0.119],
       "loupe": [0.49, 0.045, 0.32],
       "next": "Step onto the sidewalk",
-      "sources": ["main-card", "photo-hunters", "map-1921"]
+      "sources": ["main-card-library", "photo-hunters", "map-1921"]
     },
     {
       "id": "hunters",

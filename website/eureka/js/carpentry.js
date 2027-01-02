@@ -6,11 +6,11 @@ const L = LAYER;
 export const GLASS = { curtains: [0, 0.5], shade: [0.5, 0.5], dark: [0, 0], goods: [0.5, 0] }; // quarter of the window texture
 
 /** Roof slab: top corners anticlockwise from above, eave edge first. `uv` runs across and up the slope. */
-function slab(m, a, b, c, d, layer, color, { thick = 0.32, edge = shade(color, 0.8), soffit = [0.55, 0.52, 0.47], uv = null } = {}) {
+function slab(m, a, b, c, d, layer, color, { thick = 0.32, edge = shade(color, 0.8), soffit = [0.55, 0.52, 0.47], uv = null, lift = 0 } = {}) {
   const run = Math.hypot(b[0] - a[0], b[2] - a[2]), up = Math.hypot(d[0] - a[0], d[1] - a[1], d[2] - a[2]);
   const off = uv || Math.abs(a[0] * 0.37 + a[2] * 0.73) % 8;
   // shared texture orientation: v grows up the slope
-  const at = (p) => { const s = ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / (run || 1); return [off + s, Math.hypot(p[0] - (a[0] + (b[0] - a[0]) * s / run), p[1] - a[1], p[2] - (a[2] + (b[2] - a[2]) * s / run))]; };
+  const at = (p) => { const s = ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / (run || 1); return [off + s, lift + Math.hypot(p[0] - (a[0] + (b[0] - a[0]) * s / run), p[1] - a[1], p[2] - (a[2] + (b[2] - a[2]) * s / run))]; }; // `lift` continues the rows of a slab below
   m.face([a, b, c, d], [a, b, c, d].map(at), layer, color, 1);
   const low = (p) => [p[0], p[1] - thick, p[2]], A = low(a), B = low(b), C = low(c), D = low(d);
   m.face([D, C, B, A], [[0, up], [run, up], [run, 0], [0, 0]], L.paint, soffit, 0.55);
@@ -20,7 +20,7 @@ function slab(m, a, b, c, d, layer, color, { thick = 0.32, edge = shade(color, 0
 }
 
 /** Pitched roof over a plan rectangle. `along` is the ridge direction in the frame ('u' or 'v'). Returns the ridge height. */
-export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, ends = [true, true], cut = [0, 0], gap = null } = {}) {
+export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, ends = [true, true], cut = [0, 0], gap = null, inset = [0, 0] } = {}) {
   let [u0, v0, u1, v1] = r;
   const swap = along === 'v', P = (a, h, b) => { const q = swap ? f.from(b, a) : f.from(a, b); return [q[0], h, q[1]]; };
   if (swap) [u0, v0, u1, v1] = [v0, u0, v1, u1];
@@ -44,9 +44,56 @@ export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, e
       for (const [k, vv] of [v0 - over, v1 + over].entries()) { const to = gap && sign > 0 ? gap[k] : mid; m.beam(P(u + e, low - 0.35, vv), P(u + e, top - Math.abs(mid - to) * pitch - 0.35, to), 0.14, L.paint, look.trim, 0.62); }
     }
   };
-  if (ends[0]) tri(u0, -1);
-  if (ends[1]) tri(u1, 1);
+  if (ends[0]) tri(u0 + inset[0], -1); // `inset` keeps a gable end off a false front in the same plane
+  if (ends[1]) tri(u1 - inset[1], 1);
   if (look.ridge !== false) m.beam(P(a, top + 0.06, mid), P(b, top + 0.06, mid), 0.34, L.paint, shade(look.roofColor, 0.72), 0.16);
+  return top;
+}
+
+/**
+ * A pitched roof whose ends are hipped back from the ridge. `clip` gives, for the low and the high end
+ * along the ridge, how much of the rise is hipped: 0 is a plain gable, 1 a full hip and anything between
+ * a clipped gable, whose wall stops where the small hip begins. Returns the ridge height.
+ */
+export function clippedGable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, clip = [0, 0] } = {}) {
+  let [u0, v0, u1, v1] = r;
+  const swap = along === 'v', P = (a, h, b) => { const q = swap ? f.from(b, a) : f.from(a, b); return [q[0], h, q[1]]; };
+  if (swap) [u0, v0, u1, v1] = [v0, u0, v1, u1];
+  const half = (v1 - v0) / 2, mid = (v0 + v1) / 2, top = y + half * pitch, low = y - over * pitch, reach = half + over;
+  const [c0, c1] = clip.map((c) => Math.min(1, Math.max(0, c)));
+  const a = c0 >= 0.999 ? u0 - over : u0 - rake, b = c1 >= 0.999 ? u1 + over : u1 + rake;
+  const S = (p, lift = 0) => (swap ? slab(m, p[1], p[0], p[3], p[2], look.roof, look.roofColor, { ...look, lift }) : slab(m, p[0], p[1], p[2], p[3], look.roof, look.roofColor, { ...look, lift }));
+  // where each end's hip starts on the rake, at either side, and where the ridge ends
+  const hA = low + (1 - c0) * (top - low), hB = low + (1 - c1) * (top - low);
+  const cut = (u, c, side) => P(u, low + (1 - c) * (top - low), mid + side * c * reach);
+  const Ar = P(a + c0 * reach, top, mid), Br = P(b - c1 * reach, top, mid);
+  // Each slope in bands between level lines, so the shingle rows stay level where the two ends differ
+  const left = (h) => (h <= hA || top - hA < 1e-6 ? a : a + (h - hA) / (top - hA) * c0 * reach);
+  const right = (h) => (h <= hB || top - hB < 1e-6 ? b : b - (h - hB) / (top - hB) * c1 * reach);
+  const across = (h, side) => mid + side * (1 - (h - low) / (top - low)) * reach, slope = Math.hypot(1, 1 / pitch);
+  const levels = [...new Set([low, hA, hB, top].map((h) => +h.toFixed(4)))].sort((x, z) => x - z);
+  for (let i = 0; i + 1 < levels.length; i++) {
+    const [h0, h1] = [levels[i], levels[i + 1]], lift = (h0 - low) * slope;
+    S([P(left(h0), h0, across(h0, 1)), P(right(h0), h0, across(h0, 1)), P(right(h1), h1, across(h1, 1)), P(left(h1), h1, across(h1, 1))], lift);
+    S([P(right(h0), h0, across(h0, -1)), P(left(h0), h0, across(h0, -1)), P(left(h1), h1, across(h1, -1)), P(right(h1), h1, across(h1, -1))], lift);
+  }
+  if (c0 > 0) S([cut(a, c0, -1), cut(a, c0, 1), Ar, Ar]);
+  if (c1 > 0) S([cut(b, c1, 1), cut(b, c1, -1), Br, Br]);
+  // the gable walls stop where the hips begin
+  const wall = (u, sign, c) => {
+    if (c >= 0.999) return;
+    const high = y + (1 - c) * half * pitch - 0.05, w = v1 - v0, far = sign > 0 ? v0 : v1, near = sign > 0 ? v1 : v0;
+    const p = [P(u, y, near), P(u, y, far), P(u, high, mid - sign * c * half), P(u, high, mid + sign * c * half)];
+    const uv = [[0, y], [w, y], [w / 2 + c * half, high], [w / 2 - c * half, high]];
+    m.face(swap ? [p[1], p[0], p[3], p[2]] : p, swap ? [uv[1], uv[0], uv[3], uv[2]] : uv, look.gable ?? look.wall, look.gableColor ?? look.wallColor, 1);
+    if (look.barge) { // verge boards as far as the hip
+      const e = sign > 0 ? rake - 0.12 : -(rake - 0.12), up = low + (1 - c) * (top - low) - 0.35;
+      for (const side of [-1, 1]) m.beam(P(u + e, low - 0.35, mid + side * reach), P(u + e, up, mid + side * c * reach), 0.14, L.paint, look.trim, 0.62);
+    }
+  };
+  wall(u0, -1, c0);
+  wall(u1, 1, c1);
+  if (look.ridge !== false) m.beam([Ar[0], top + 0.06, Ar[2]], [Br[0], top + 0.06, Br[2]], 0.34, L.paint, shade(look.roofColor, 0.72), 0.16);
   return top;
 }
 
