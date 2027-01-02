@@ -21,7 +21,7 @@ places:
 
 # Georg Roloff (c. 1797–1881)
 
-Last researched 2026-12-29.
+Last researched 2027-01-01.
 
 Georg Roloff of farm 21 in Kulm was the second husband of [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) and so the stepfather of [Christian Isaak](christian-isaak-1821.md). The indexes show **four marriages and at least eighteen children between 1825 and 1862**. His wives were Anna Dorothea Lengner, Anna Elisabeth Thum, Karoline Schimke and the widow Dorothea Marks. He died at Kulm on 3 May 1881, aged 84.[^births][^marr][^fourth][^death]
 
@@ -108,6 +108,19 @@ Christian Roloff married a **Wilhelmine Selcho**, who died at Kulm on 12 April 1
 
 Christian is most likely the father of [Karl Isaak's wife Wilhelmina](johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff), whose marriage entry of 1842 names a Christian.
 
+## Rechecked 1 January 2027
+
+For the encyclopedia article the four key rows were read again:
+
+- Drefs, deaths 1880–85: "Roloff, Georg · 3 May 1881 · Kulm · 1897592/2 451 8 · Poland · 84y, 2m; married."[^death]
+- Drefs, marriages 1815–32: "Roloff, Georg · 18 Oct 1831 · Isaak, Anna Elisabeth · Kulm · 1766564-2 9 · both widowed, groom from Tarutino."[^widow]
+- Drefs, marriages 1833–39: "Roloff, Georg · 30 Sep 1837 · Schimke, Carolina · Tarutino · 1882647/3 53 108 · 34y, b Pol [widower] [s +Johann] · 18y [d Friedrich] · both KulmKol."[^marr]
+- BSGR, Tarutino marriages 1841–1900: "Roloff Georg 69 · 19-Dec 1865 · Marks Dorothea 61 · Kulm · 1766565-2 10 · both widowed."[^fourth]
+
+All four agree with the readings above.
+
+**Two leads from the mayors' lists.** The *Kulm Community Homeland Book* lists the village mayors. **Friedrich Schimke** was *Schulz* in 1822–26 and 1831–35, and again (perhaps a son) in 1862–64. **Karl Roloff** was *Schulz* in 1870–71 and *Oberschulz* in 1873–79.[^mayors] If the first Friedrich is Karoline's father, Georg's third marriage joined him to a former mayor's family. If the Karl of the 1870s is Georg's eldest son, born in 1825, he would have been in his late forties. Neither identification is made here; both names are common at Kulm.
+
 ## Source inventory
 
 | Source | What it adds | Limits | How to access |
@@ -155,3 +168,4 @@ Christian is most likely the father of [Karl Isaak's wife Wilhelmina](johann-mic
 [^r1910]: 1910 census, McIntosh County, N.D., T132 R67, in [NARA T624, roll 1143](https://archive.org/details/13thcensus1910po1143unit). Leaf not noted.
 [^kroll]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Kroll, 1884093/2 p. 86 no. 73, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Roloff, Daniel, 1884093/2 p. 83 no. 68, also in the [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), and [marriages 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bess188m.txt), Roloff–Radke, 1897593/1 p. 436 no. 71.
 [^selcho]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Roloff, Wilhelmine, 1884091 p. 418 no. 20, and Isaak, Wilhelmine, p. 417 no. 14.
+[^mayors]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), lists of the men who served as mayor, nos. 5, 8, 19 and 23, and under the title Oberschulz, no. 2.

@@ -20,6 +20,7 @@ related_ids:
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
   - isaak-family-tree
+  - milltown-south-dakota
 ---
 
 # August Isaak of Milltown and American Falls

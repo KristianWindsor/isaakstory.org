@@ -17,6 +17,7 @@ related_ids:
   - louise-schulz-isaak-1838
   - kulm-bessarabia
   - sofiental-bessarabia
+  - milltown-south-dakota
 dates:
   - "1880-06"
 places:

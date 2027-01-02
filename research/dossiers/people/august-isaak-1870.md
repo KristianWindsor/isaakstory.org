@@ -13,6 +13,8 @@ related_ids:
   - gottlieb-isaak-1834
   - bessarabia-to-dakota-1874
   - mannhaven-north-dakota
+  - krem-north-dakota
+  - gottlieb-isaak-1883
 ---
 
 # August Isaak Jr. and Katharina Breitling

@@ -15,6 +15,7 @@ related_ids:
   - "karl-isaak-1796"
   - "christian-isaak-c1800"
   - "isaak-family-tree"
+  - dennewitz-bessarabia
 dates: "14 August 1798 – 30 May 1865"
 places:
   - "Blaka or Blacka, Poland (unidentified)"

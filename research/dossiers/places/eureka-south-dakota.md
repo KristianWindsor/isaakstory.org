@@ -24,6 +24,9 @@ related_ids:
   - die-eureka-post
   - eureka-golden-jubilee-1937
   - charles-n-herreid-1857
+  - knickerbocker-hotel-eureka
+  - eureka-city-hall
+  - eureka-public-school
 ---
 
 # Eureka, South Dakota
