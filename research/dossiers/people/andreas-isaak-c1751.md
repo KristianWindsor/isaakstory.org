@@ -27,7 +27,7 @@ places:
 
 # Andreas Isaak (about 1751–1835)
 
-Last researched 29 December 2026.
+Last researched 1 January 2027.
 
 **Andreas Isaak died at Kulm on 20 September 1835, a widower aged 84.** His birthplace looks like **Berlin**. His name and his age are four images apart in the register. The [reconstructed entry](#the-september-death-and-the-displaced-ages) supports a birth about **1750–51**. The four-year-old on the facing leaf appears to be **Friedrich Hehr of Wittenberg**.[^death][^ages][^hehr]
 
@@ -271,6 +271,8 @@ J’s 20 September 1853 entries alone scatter over Kul’ in Buryatia (97), Kula
 | Christian | Born about 1808 at Blaka, died before 1840 at Kulm, married “Anna Maria Krueger Jeske” | The Jeske couple of 1824–39.[^later] A birth in 1808 would make him sixteen at the first child. No record found supports [Krueger](christian-isaak-c1800.md#jeske-krueger-or-both) or a death before 1840. |
 
 **Flegel keeps Johann apart.** The husband of Louise Mueller, born about 1789 in Lublin and dead at Dennewitz on 30 May 1865, heads a separate line with no father given.[^flegel] That is where Richard’s chart puts a third son of Johann Michel. The two compilers therefore disagree about both Karl’s father and Johann’s place in the family.[^isaak-1952]
+
+**A different Flegel version.** The [BSGR profile](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24004&tree=327) for Johann, checked 31 December 2026, also leaves his parents blank but gives 14 August **1798**, Baluka, and the same death date. Compare the [Dennewitz family group and two questionnaire households](johann-isaak-1798.md#the-black-sea-german-profiles) before relying on the Lublin identification. The Maas and Ott pedigrees add Wittenborg as mother without a parent record.
 
 Flegel’s list looks like Stumpp’s Kulm entry worked into a family. Andreas, Michael, Karl and Dorothea all appear there, and *Blaka* is Stumpp’s word for Johann.[^kulm][^alpha] If so, the relationships are his inference. This raises Andreas from the choice of one branch’s ancestry to the choice of an experienced regional genealogist. It does not add a contemporary witness.
 

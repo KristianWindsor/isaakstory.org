@@ -12,7 +12,7 @@ Gottlieb Isaak (1860–1947) was a farmer and blacksmith who emigrated from Bess
 
 ## Bessarabia
 
-Gottlieb kept July 16, 1860, as his birthday.[^memoir] The church register of [Kulm](kulm-bessarabia.md) has June 22.[^birth] His mother, Wilhelmine Selcho, died when he was six, and his father married the widow [Karoline Kuehn](christian-isaak-1821.md#karoline-kuehn) nine months later. From six to fifteen he attended school, with lessons in German in the morning and Russian in the afternoon. He left to help his father, who farmed and worked as a blacksmith.[^memoir]
+Gottlieb kept July 16, 1860, as his birthday.[^memoir] The church register of [Kulm](kulm-bessarabia.md) has June 22.[^birth] His mother, Wilhelmine Selcho, died when he was six, and his father married the widow [Karoline Kuehn](karoline-kuehn.md) nine months later. From six to fifteen he attended school, with lessons in German in the morning and Russian in the afternoon. He left to help his father, who farmed and worked as a blacksmith.[^memoir]
 
 In December 1880 Gottlieb married Christina Bich, who was born at Josephsdorf on November 12, 1860.[^kulm][^christina] They farmed near Kulm and then at Gnadenfeld, where their daughter Mathilda was born in July 1882.[^memoir][^children] Their first son, Otto, died there in January 1884 at the age of three.[^otto]
 
