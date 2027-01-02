@@ -28,7 +28,7 @@ The cornerstone was laid on October 14, 1909.[^zion] The building measured 80 by
 
 The dedication on Sunday, September 11, 1910, drew an estimated crowd of over a thousand visitors to Eureka. A special train carrying about five hundred of them ran two hours late, and the organizers had to rearrange the program. At eleven the Rev. Eisenberg gave the dedicatory address. At noon the guests had dinner in the college dining hall.[^dedication]
 
-Zion could not hold the crowd. At two o’clock services began both there and in City Hall. Pastor Richter conducted the main service at Zion, then went over to City Hall to preach again. The school installed its first director, Pastor C. Taubert, at the church. Pastor Täuber of Hosmer gave the closing address. The bands of Eureka and Leola played between services.[^dedication][^zion]
+Zion could not hold the crowd. At two o’clock services began both there and in [City Hall](eureka-city-hall.md). Pastor Richter conducted the main service at Zion, then went over to City Hall to preach again. The school installed its first director, Pastor C. Taubert, at the church. Pastor Täuber of Hosmer gave the closing address. The bands of Eureka and Leola played between services.[^dedication][^zion]
 
 ## Down to seventeen students
 

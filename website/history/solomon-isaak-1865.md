@@ -25,7 +25,7 @@ Solomon went to night school. He also learned to make sorghum syrup. The neighbo
 
 ## Farming in Mercer County
 
-In 1886 the Isaaks moved north to Hebron, in what is now North Dakota. Drought ruined their first crop. Solomon and his brother-in-law Johann Klein found better land in Mercer County, near the Knife and Missouri rivers. The family built a sod house fourteen feet by twenty, about five miles south of Krem.[^memoir][^account]
+In 1886 the Isaaks moved north to Hebron, in what is now North Dakota. Drought ruined their first crop. Solomon and his brother-in-law Johann Klein found better land in Mercer County, near the Knife and Missouri rivers. The family built a sod house fourteen feet by twenty, about five miles south of [Krem](krem-north-dakota.md).[^memoir][^account]
 
 From 1886 to 1888 the Isaaks earned about $400 gathering buffalo bones. They hauled them to New Salem, where Henry Munn paid $12 to $14 a ton.[^account]
 
@@ -45,7 +45,7 @@ In 1910 Solomon built [a new elevator](/eureka/#1913/elevator) with room for 20,
 
 Solomon was a charter member of the Eureka Fire Company in 1896. He represented the first ward on the city council in 1904. That April he was one of three men who sought the nomination for his seat. He withdrew after the first ballot, and Christian Wentz beat John Liedle, 17 votes to 14.[^fire][^office]
 
-In April 1905 the first ward elected Solomon to the school board, and it did so again a year later. During his first term the voters narrowly approved $10,000 for a new schoolhouse, but it wasn’t built until after a second vote in 1909.[^school] The mayor appointed him to the council again in 1917. In 1922 he was on the school board when the voters approved bonds for a high school.[^later-office]
+In April 1905 the first ward elected Solomon to the [school board](eureka-public-school.md), and it did so again a year later. During his first term the voters narrowly approved $10,000 for a new schoolhouse, but it wasn’t built until after a second vote in 1909.[^school] The mayor appointed him to the council again in 1917. In 1922 he was on the school board when the voters approved bonds for a high school.[^later-office]
 
 ## The family on Third Street
 

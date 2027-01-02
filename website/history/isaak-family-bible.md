@@ -19,7 +19,7 @@ Four days later the newspaper printed a note of thanks to the guests, signed “
 
 ## The manuscript inside
 
-Louise died on May 1, 1905. Nearly nine years later Gottlieb wrote an account of their marriage in German. He spent the last six years of his life with Magdalena in Tripp, South Dakota.[^memoir][^ledger]
+Louise died on May 1, 1905. Nearly nine years later Gottlieb wrote an account of their marriage in German. He spent the last six years of his life with Magdalena in [Tripp, South Dakota](tripp-south-dakota.md).[^memoir][^ledger]
 
 In a letter to the Isaak descendants, Erma and Otto Wenzel identified the book in which Magdalena found the manuscript as the Bible her parents had received at their anniversary celebration. The letter leaves open whether Gottlieb wrote on the pages of the Bible or placed separate sheets inside it.[^letter]
 

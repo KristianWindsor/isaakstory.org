@@ -35,7 +35,7 @@ Michel died in August 1831. Flegel gives August 3 and another family history Aug
 
 ## Anna Elisabeth and Georg Roloff
 
-On October 18, 1831, [Anna Elisabeth](anna-elisabeth-thum-1799.md) married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md) who had three young children.[^roloff] They had three sons before she died in 1837, at the age of 38.[^thum] The Isaaks and Roloffs shared a household number in the censuses of 1835 and 1850, and Michel’s son Christian grew up in his stepfather’s house.[^households]
+On October 18, 1831, [Anna Elisabeth](anna-elisabeth-thum-1799.md) married [Georg Roloff](georg-roloff-1797.md), a widower from [Tarutino](tarutino-bessarabia.md) who had three young children.[^roloff] They had three sons before she died in 1837, at the age of 38.[^thum] The Isaaks and Roloffs shared a household number in the censuses of 1835 and 1850, and Michel’s son Christian grew up in his stepfather’s house.[^households]
 
 ## Descendants
 

@@ -17,6 +17,7 @@ related_ids:
   - johann-isaak-1842
   - "eureka-south-dakota"
   - parkston-south-dakota
+  - milltown-south-dakota
 dates:
   - "1878–1888"
 places:

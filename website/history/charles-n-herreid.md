@@ -35,7 +35,7 @@ Herreid was elected lieutenant governor in 1892 and again in 1894. He presided o
 
 ## Governor
 
-Herreid, a Republican, took office as governor on January 8, 1901.[^nga] He made the Eureka hotelkeeper George Knickerbocker a colonel on his staff.[^knickerbocker] A militia company with men from Eureka and Leola was known as the Herreid Guards.[^guards] That August a town was founded on the new Soo Line tracks in Campbell County and named for the governor.[^town] [Charles Mewing](charles-mewing.md#herreid-and-seattle), once David Isaak’s partner in the hardware store, later became its postmaster.
+Herreid, a Republican, took office as governor on January 8, 1901.[^nga] He made the Eureka hotelkeeper [George Knickerbocker](knickerbocker-hotel.md) a colonel on his staff.[^knickerbocker] A militia company with men from Eureka and Leola was known as the Herreid Guards.[^guards] That August a town was founded on the new Soo Line tracks in Campbell County and named for the governor.[^town] [Charles Mewing](charles-mewing.md#herreid-and-seattle), once David Isaak’s partner in the hardware store, later became its postmaster.
 
 When the state courts struck down attempts to lower freight and passenger rates, Herreid urged the railroads to cut their charges voluntarily. Farmers stood to gain from cheaper freight. His administration also expanded the road system and established the state Office of History.[^career][^nga]
 

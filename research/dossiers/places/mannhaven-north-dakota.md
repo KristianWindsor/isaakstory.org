@@ -12,6 +12,7 @@ related_ids:
   - august-isaak-1870
   - gottlieb-isaak-1834
   - eureka-wheat-market
+  - krem-north-dakota
 places:
   - "Mannhaven, Mercer County, North Dakota"
 dates:

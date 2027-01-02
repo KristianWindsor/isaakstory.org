@@ -18,6 +18,9 @@ related_ids:
   - isaak-homesteads-milltown-township
   - parkston-south-dakota
   - tarutino-bessarabia
+  - christian-isaak-1858
+  - gottlieb-isaak-1883
+  - dennewitz-bessarabia
 ---
 
 # August Isaak Sr. and Christine Ziegler
@@ -96,7 +99,7 @@ Dates in the first column follow the local indexes where available. The age colu
 | Child and birth | Age | Evidence and descendants |
 |---|---|---|
 | Johann, 20 June 1856 | 24 | July 2 after conversion agrees with the family page. The chart appears to read April 2. John married Elizabeth Mueller in 1883, took a wagon north and settled near Hazen. The ten children listed include Karolina Weisz, Emilie Riedlinger and sons who farmed around Dodge. His father’s obituary puts John at the Good Samaritan Home in Arthur, where the family places his death in 1938.[^fifties][^john][^death] |
-| Christian, 8 February 1858 | 22 | February 20 on the sheet fits, February 28 on the family page does not. He married Katharina (Katherina) Weisz in 1881, January 6 or June 1. Richard traces a move through Louisiana to Golden Valley, where the family puts his death on 18 February 1911. The cemetery index gives February 16. The family list names nine children. The 1895 birth of Emanuel Christian names both parents. Gottlieb of Dodge (1883–1961) later sat in both houses in North Dakota. Keep him separate from his uncle below and Gottlieb of Eureka.[^fifties][^christian][^ik][^dodge] |
+| Christian, 8 February 1858 | 22 | February 20 on the sheet fits, February 28 on the family page does not. He married Katharina (Katherina) Weisz in 1881, January 6 or June 1. Richard traces a move through Louisiana to Golden Valley, where the family puts his death on 18 February 1911. The cemetery index gives February 16. The family list names nine children. See [Christian's dossier](christian-isaak-1858.md). The 1895 birth of Emanuel Christian names both parents. Gottlieb of Dodge (1883–1961) later sat in both houses in North Dakota. Keep him separate from his uncle below and Gottlieb of Eureka.[^fifties][^christian][^ik][^dodge] |
 | Friedrich, 31 October 1859 | 21 | November 12 on the chart. Fred and Magdalina Hildebrand married in 1890 and had six known children, including William Frederic and Bernard Leo. The chart describes homesteading near Hazen, then lumber work back in Parkston. **Died at home in Parkston, 18 February 1929**, aged 69. The report names four surviving children by sex. The next issue identifies a daughter as Mrs. Elmer Welch and a brother August of Krem. These ties outweigh the later Scotland, 1928 account. The GRHS year is parenthetical.[^fifties][^fred][^ik][^frednews][^grhs] |
 | August, 24 November 1861 | — | Died **4 January 1862**, indexed Isaack, aged one month ten days, personal book 129. Parents, locality and age fit. June 4 in the family list would give more than six months. No reason to count this as a second death or confuse him with the legislator.[^sixties][^lost][^books] |
 | Christina, 22 December 1862 | — | Indexed Isaack. Presumably died before the next Christina. No matching death found, so leave date and place open.[^sixties][^lost] |

@@ -36,7 +36,7 @@ Gottlieb’s younger brother [Johann](johann-isaak-1842.md), who had emigrated t
 
 Gottlieb recalled that the family had no money. He and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
 
-They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Louise’s parents lived with Wilhelm’s family nearby.[^relatives] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
+They settled in [Milltown Township](milltown-south-dakota.md), near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Louise’s parents lived with Wilhelm’s family nearby.[^relatives] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
 
 ## Mercer County
 
@@ -58,13 +58,13 @@ The store [couldn’t support so many partners](mewing-isaak-hardware.md#the-par
 
 *“The first golden wedding in Eureka. Mr. and Mrs. Gottlieb Isaak celebrated their golden wedding on Saturday evening in the family circle and in the presence of many relatives, acquaintances and friends.” _Die Eureka Post_, December 21, 1904. [Library of Congress](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5).*
 
-In retirement the couple lived on the rent from the larger of their two houses, with help from the Sailers and the Bruntsches.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a [Bible](isaak-family-bible.md). About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
+In retirement the couple lived on the rent from the larger of their two houses, with help from the Sailers and the Bruntsches.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a [Bible](isaak-family-bible.md). About two hundred guests went on to supper, music and dancing at the [city hall](eureka-city-hall.md).[^wedding]
 
 ## Later life
 
 Louise died on May 1, 1905.[^louise] Gottlieb sold both houses that year.[^deeds] “Every one of the children wanted me to live with them,” he wrote, and for eight years he moved from one to another. He suffered from severe rheumatism. On the night of November 13, 1913, he sat in a rocking chair and prayed for relief, went back to bed and woke without pain.[^memoir]
 
-From about 1915 he lived with his daughter [Magdalena Sailer](magdalena-isaak-sailer-1869.md) in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
+From about 1915 he lived with his daughter [Magdalena Sailer](magdalena-isaak-sailer-1869.md) in [Tripp, South Dakota](tripp-south-dakota.md). He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
 
 ## Family
 
@@ -89,7 +89,7 @@ When Gottlieb died he had 54 living grandchildren and 45 great-grandchildren.[^o
 
 Gottlieb dated his [autobiography](gottlieb-isaak-autobiography.md) March 17, 1914, in Eureka. He wrote it in German and dedicated it to his marriage to Louise. Magdalena found the manuscript in her parents’ golden wedding Bible.[^memoir] The American Historical Society of Germans from Russia published excerpts of Otto Wenzel’s English translation in 1977.[^issue]
 
-It isn’t the only memoir by a Gottlieb Isaak from Kulm. [Another man of that name](gottlieb-isaak-1860.md) (1860–1947), a son of [Christian Isaak](christian-isaak-1821.md), came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, [Gottlieb Isaak of Dodge](/family-tree/#person/c410) (1883–1961), was a grandson of August Sr. Like his uncle [August Jr.](august-isaak-1870.md#public-office), he represented District 48 in the North Dakota legislature.[^legislator][^district]
+It isn’t the only memoir by a Gottlieb Isaak from Kulm. [Another man of that name](gottlieb-isaak-1860.md) (1860–1947), a son of [Christian Isaak](christian-isaak-1821.md), came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, [Gottlieb Isaak of Dodge](gottlieb-isaak-1883.md) (1883–1961), was a grandson of August Sr. Like his uncle [August Jr.](august-isaak-1870.md#public-office), he represented District 48 in the North Dakota legislature.[^legislator][^district]
 
 ## References
 

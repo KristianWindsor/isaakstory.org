@@ -17,7 +17,7 @@ An earlier creamery stood at the south end of Market Street. Farmers brought the
 
 ## The wooden school
 
-Henry Straub helped build Eureka’s first large wooden school at Third and Pfeffer. At first it had two classrooms, one upstairs and one down. Both were later divided in two. In the winter the school also held evening classes in English for adults.[^school]
+Henry Straub helped build Eureka’s [first large wooden school](eureka-public-school.md) at Third and Pfeffer. At first it had two classrooms, one upstairs and one down. Both were later divided in two. In the winter the school also held evening classes in English for adults.[^school]
 
 ![Two gables meet at a corner below a small open belfry, with paired windows above the school entrance](../../research/sources/dakota/img/eureka-1887-1937/p182-pioneer-school.jpg)
 

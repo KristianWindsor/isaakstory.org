@@ -14,7 +14,7 @@ Richard was born at [Parkston, South Dakota](parkston-south-dakota.md), on Septe
 
 Richard began school at five in his own home. The teacher lived with the family during the six-month school year. Richard later attended [the college](eureka-lutheran-college.md) in [Eureka, South Dakota](eureka-south-dakota.md), where he learned penmanship.[^jubilee]
 
-On June 3, 1917, Richard married Katherine Buchfink in Stanton. They farmed about seven miles north of Krem. In the early 1920s Richard and his father went into business in Krem selling Star automobiles and Case farm machinery. They employed two mechanics. Katherine, known as Katie, sewed for customers in Krem and later in Hazen.[^chart][^jubilee]
+On June 3, 1917, Richard married Katherine Buchfink in Stanton. They farmed about seven miles north of [Krem](krem-north-dakota.md). In the early 1920s Richard and his father went into business in Krem selling Star automobiles and Case farm machinery. They employed two mechanics. Katherine, known as Katie, sewed for customers in Krem and later in Hazen.[^chart][^jubilee]
 
 In 1935 the couple bought Jacob Krause’s grocery and dry goods store in Hazen. By 1942 it was one of the local I.G.A. stores. After selling it to John Malke they moved to Lakeland, Florida. Homesick for North Dakota, the couple soon returned and settled in Bismarck. Richard bought the 18K Food Market there and later sold it to Oscar Sailer, who had worked for him in both towns. He sold insurance before retiring. Richard and Katie had no children.[^picnic][^jubilee]
 

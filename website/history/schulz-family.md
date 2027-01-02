@@ -54,7 +54,7 @@ Ten days after landing, Wilhelm Schulz, Gottlieb and Regina Isaak, August Radke,
 
 ## The farms in Dakota
 
-In June 1880 August Isaak, Gottlieb Isaak and Wilhelm Schulz lived in three successive households in what became Milltown Township. Johann and Christina lived with Wilhelm, Susanne and nine children. Simon and Karolina farmed in the same township.[^milltown]
+In June 1880 August Isaak, Gottlieb Isaak and Wilhelm Schulz lived in three successive households in what became [Milltown Township](milltown-south-dakota.md). Johann and Christina lived with Wilhelm, Susanne and nine children. Simon and Karolina farmed in the same township.[^milltown]
 
 ![A map of the adjoining Schulz, Isaak, Radke and Leischner holdings in Milltown, with the other families’ townships to the south.](../img/schulz-settlement.svg)
 

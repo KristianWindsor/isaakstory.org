@@ -30,7 +30,7 @@ Four lots in Block 2 hold members of the Isaak family. David and Hanna’s infan
 
 David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, [Louise](louise-schulz-isaak-1838.md), was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
 
-David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] He shares Lot 5 with Louise and their grandchildren Pauline and Walter. Hanna was buried in 1944. She and David share Lot 8.[^directory][^hanna]
+David died in December 1917.[^david] Gottlieb spent his last years in [Tripp](tripp-south-dakota.md), and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] He shares Lot 5 with Louise and their grandchildren Pauline and Walter. Hanna was buried in 1944. She and David share Lot 8.[^directory][^hanna]
 
 In Lot 4 a single flat stone bears the names of David’s brother [Solomon](solomon-isaak-1865.md) and his wife Maria, spelled Marie on the stone. Their sons Theodore and Dr. Richard Henry Isaak are in the same lot. The doctor’s name appears twice, once on a flat stone of his own and once on an upright he shares with his son Richard S. Isaak.[^directory][^solomon]
 

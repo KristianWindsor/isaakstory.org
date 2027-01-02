@@ -11,7 +11,7 @@ Christian Isaak (1821–1912) was a farmer and blacksmith from Kulm in Bessarabi
 
 ## Early life
 
-Christian was born in [Kulm](kulm-bessarabia.md) on March 15, 1821, to [Johann Michael Isaak](johann-michael-isaak-1794.md) and [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md).[^flegel] His father died when Christian was ten. That October Anna Elisabeth married Georg Roloff. They had three sons before she died in 1837, when Christian was sixteen.[^parents] Christian farmed near Kulm and worked as a blacksmith.[^memoir]
+Christian was born in [Kulm](kulm-bessarabia.md) on March 15, 1821, to [Johann Michael Isaak](johann-michael-isaak-1794.md) and [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md).[^flegel] His father died when Christian was ten. That October Anna Elisabeth married [Georg Roloff](georg-roloff-1797.md). They had three sons before she died in 1837, when Christian was sixteen.[^parents] Christian farmed near Kulm and worked as a blacksmith.[^memoir]
 
 ## Wilhelmine Selcho
 

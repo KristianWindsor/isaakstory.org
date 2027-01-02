@@ -12,7 +12,7 @@ Christine Ziegler (1834–1926) and her husband, [August Isaak Sr.](august-isaak
 
 ## Bessarabia
 
-Christine was born in the colony of Beresina on March 12, 1834, and baptized three days later. Her parents were Adam Ziegler and Katharina Tramnitsky.[^birth] By the time she married, her father lived in Dennewitz, the village where August’s family had settled.[^marriage]
+Christine was born in the colony of Beresina on March 12, 1834, and baptized three days later. Her parents were Adam Ziegler and Katharina Tramnitsky.[^birth] By the time she married, her father lived in [Dennewitz](dennewitz-bessarabia.md), the village where August’s family had settled.[^marriage]
 
 Christine and August married on October 13, 1855, in the Lutheran parish of Alt Elft. She was 21.[^marriage] Their first eight children were born in Dennewitz between 1856 and 1868. A son named August died at a month old in January 1862. Their daughter Dorothea died in March 1866 at seventeen months. The couple gave the name Christina to two daughters, one born in December 1862 and the other in August 1866.[^births][^deaths]
 

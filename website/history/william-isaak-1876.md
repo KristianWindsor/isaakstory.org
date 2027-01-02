@@ -19,7 +19,7 @@ William Isaak (1876–1949) farmed his parents’ homestead near [Parkston, Sout
 
 ## Early life
 
-William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus. He was the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] In 1868 his parents had moved from Dennewitz in Bessarabia to Michaelsfeld, a new Lutheran colony north of Anapa in the Kuban region of Russia.[^chart][^kuban]
+William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus. He was the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] In 1868 his parents had moved from [Dennewitz](dennewitz-bessarabia.md) in Bessarabia to Michaelsfeld, a new Lutheran colony north of Anapa in the Kuban region of Russia.[^chart][^kuban]
 
 In 1879, when William was three, the family settled in Hutchinson County, Dakota Territory, southwest of what became Parkston.[^legis][^death][^atlas] Eight children lived on the farm in June 1880.[^census]
 

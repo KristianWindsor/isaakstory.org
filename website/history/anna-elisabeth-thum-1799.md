@@ -2,14 +2,14 @@
 tree: anna1799
 aliases: Anna Elisabeth Tumm; Anna Elisabeth Thumm; Anna Luise Thum; Anna Elisabeth Isaak; Anna Elisabeth Roloff
 facts:
-  Spouses: "[Johann Michael Isaak](johann-michael-isaak-1794.md), m. c. 1818; Georg Roloff, m. 1831"
+  Spouses: "[Johann Michael Isaak](johann-michael-isaak-1794.md), m. c. 1818; [Georg Roloff](georg-roloff-1797.md), m. 1831"
   Children: 7
   Born: c. 1799 · Togarkle or Toperkle, Prussia
   Other names: Anna Elisabeth Tumm, Anna Elisabeth Thumm, Anna Luise Thum, Anna Elisabeth Isaak, Anna Elisabeth Roloff
 ---
 # Anna Elisabeth Thum
 
-Anna Elisabeth Thum (c. 1799–1837) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia. She had four sons with [Johann Michael Isaak](johann-michael-isaak-1794.md) and three with Georg Roloff. Her son [Christian](christian-isaak-1821.md) emigrated to Dakota Territory in 1886.
+Anna Elisabeth Thum (c. 1799–1837) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia. She had four sons with [Johann Michael Isaak](johann-michael-isaak-1794.md) and three with [Georg Roloff](georg-roloff-1797.md). Her son [Christian](christian-isaak-1821.md) emigrated to Dakota Territory in 1886.
 
 ## Origins
 

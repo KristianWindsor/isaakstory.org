@@ -13,7 +13,7 @@ August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teache
 
 ## Early life in Bessarabia
 
-August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. The date corresponds to February 26 in the Gregorian calendar. He was baptized the day after his birth. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md), had moved to Dennewitz.[^birth][^calendar]
+August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. The date corresponds to February 26 in the Gregorian calendar. He was baptized the day after his birth. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md), had moved to [Dennewitz](dennewitz-bessarabia.md).[^birth][^calendar]
 
 August was nineteen when three of his brothers died in Dennewitz between September 4 and October 10, 1852. Karl Ludwig, the eldest, was a week short of 27. His widow gave birth to a son that winter. The two younger boys, Friedrich and Daniel, were eight and eleven.[^brothers]
 
@@ -31,7 +31,7 @@ The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory
 
 ## The Parkston farm
 
-By June 1880 August and Christine were farming southwest of what became Parkston. Their three eldest sons, John, Christian and Frederick, still boarded with them. Farther east, in Milltown Township, Gottlieb’s younger brother [August Isaak](august-isaak-1839.md), born in Kulm in 1839, farmed with his wife Louisa.[^census][^kulm][^farm]
+By June 1880 August and Christine were farming southwest of what became Parkston. Their three eldest sons, John, Christian and Frederick, still boarded with them. Farther east, in [Milltown Township](milltown-south-dakota.md), Gottlieb’s younger brother [August Isaak](august-isaak-1839.md), born in Kulm in 1839, farmed with his wife Louisa.[^census][^kulm][^farm]
 
 John’s quarter section lay directly north of his father’s, Christian’s to the east and Frederick’s diagonally opposite. Together the four farms covered 640 acres. August received title to his 160-acre homestead in 1888 and another 160 acres under the timber culture law in 1890.[^farm]
 
@@ -48,7 +48,7 @@ Eight of the eleven children were living with their parents in 1880. [Gottlieb](
 | Child | Family and later home |
 |---|---|
 | [John](/family-tree/#person/c336) (1856–1938) | Married Elizabeth Mueller and settled near Hazen, North Dakota. He died at Arthur.[^john] |
-| [Christian](/family-tree/#person/c371) (1858–1911) | Married Katharina Weisz and moved to Golden Valley, North Dakota. Their son [Gottlieb](/family-tree/#person/c410) served in both houses of the North Dakota legislature.[^christian] |
+| [Christian](christian-isaak-1858.md) (1858–1911) | Married Katharina Weisz and moved to Golden Valley, North Dakota. Their son [Gottlieb](gottlieb-isaak-1883.md) served in both houses of the North Dakota legislature.[^christian] |
 | [Frederick](/family-tree/#person/c423) (1859–1929) | Married Magdalina Hildebrand. After farming in North Dakota he returned to Parkston and worked in the lumber trade.[^chart][^fred] |
 | [Christina](/family-tree/#person/c439) (1866–1954) | Married Henry Bertsch and lived in Kaylor and Scotland, South Dakota.[^chart][^william] |
 | [Katharina](/family-tree/#person/c453) (1868–1956) | Married David Hildebrand and moved to Texas, first to McAllen and later to San Antonio.[^chart][^family] |

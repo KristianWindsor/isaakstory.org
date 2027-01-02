@@ -13,9 +13,9 @@ Josephine Isaak (1885–1965) was a pianist, organist and music teacher in [Eure
 
 Josephine Maria Magdalena Isaak was born on March 30, 1885, in Hutchinson County, Dakota Territory. She was the eldest child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md).[^birth] Her parents farmed near Stanton in what is now North Dakota before settling in Eureka, where David opened a hardware store. The family’s first house in town had two rooms.[^house]
 
-Josephine went to school in Eureka and completed eighth grade.[^home][^studio] In 1901 she and her younger brothers began helping their father in the [family store](mewing-isaak-hardware.md). In 1904 she and [Albert](albert-isaak-1887.md) attended the first banquet of the town’s school alumni in the parlors of the Knickerbocker Hotel.[^shop][^banquet]
+Josephine went to school in Eureka and completed eighth grade.[^home][^studio] In 1901 she and her younger brothers began helping their father in the [family store](mewing-isaak-hardware.md). In 1904 she and [Albert](albert-isaak-1887.md) attended the first banquet of the town’s school alumni in the parlors of the [Knickerbocker Hotel](knickerbocker-hotel.md).[^shop][^banquet]
 
-When Clara Redmond arranged a concert for her music class at city hall on May 18, 1906, she gave Josie Isaak the opening number. Josie was also to play Eduard Holst’s *Dance of the Demons* in a trio with Miss Little and Mrs. Hooper.[^recital]
+When Clara Redmond arranged a concert for her music class at [city hall](eureka-city-hall.md) on May 18, 1906, she gave Josie Isaak the opening number. Josie was also to play Eduard Holst’s *Dance of the Demons* in a trio with Miss Little and Mrs. Hooper.[^recital]
 
 Thirteen days later Josephine opened the school commencement exercises with a piano solo, *Mercedes*. Her brother [Edward](edward-isaak-1889.md) was the first pupil in Eureka to graduate from tenth grade.[^school] The reviewer for [*Die Eureka Post*](die-eureka-post.md) praised Josephine’s command of the keyboard and pedal and recommended that she study at a conservatory.[^review]
 

@@ -12,7 +12,7 @@ Parkston is a city in Hutchinson County, South Dakota. It was founded in the sum
 
 ## A town on wheels
 
-Alfred Wright started Dakota City in 1883 on land he expected the railroad to cross.[^wright] Its weekly newspaper, the *Dakota City Advance*, was running by September 1885. That fall it printed the legal notices of farmers who were ready to claim title to their homesteads. [August Isaak](august-isaak-1833.md) and his son Christian were among them, and so was [Gottlieb Isaak](gottlieb-isaak-1834.md), who lived to the east near Milltown.[^notices]
+Alfred Wright started Dakota City in 1883 on land he expected the railroad to cross.[^wright] Its weekly newspaper, the *Dakota City Advance*, was running by September 1885. That fall it printed the legal notices of farmers who were ready to claim title to their homesteads. [August Isaak](august-isaak-1833.md) and his son Christian were among them, and so was [Gottlieb Isaak](gottlieb-isaak-1834.md), who lived to the east near [Milltown](milltown-south-dakota.md).[^notices]
 
 By the end of April 1886 the *Advance* knew that the railroad would go elsewhere. It reported that lots in a new town would be on sale within six weeks.[^chamber] “Dakota City will soon be on wheels,” it said on May 7.[^wheels] On May 31 the newspaper’s office became the first building to make the trip of about two miles. Most of the others had followed by the end of June.[^chamber] All that remains of Dakota City is its cemetery.[^wheels]
 

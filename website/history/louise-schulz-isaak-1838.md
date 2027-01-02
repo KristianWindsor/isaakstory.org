@@ -50,7 +50,7 @@ Simon Schulz and Karolina Gross had crossed on the [*Vaderland*](vaderland.md) w
 
 ## Dakota
 
-The family settled in Milltown Township, near what became [Parkston, South Dakota](parkston-south-dakota.md). By June 1880 Louise’s parents lived nearby with Wilhelm and Susanne. Simon and Karolina, the Radkes and the Leischners [farmed in the same township](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
+The family settled in [Milltown Township](milltown-south-dakota.md), near what became [Parkston, South Dakota](parkston-south-dakota.md). By June 1880 Louise’s parents lived nearby with Wilhelm and Susanne. Simon and Karolina, the Radkes and the Leischners [farmed in the same township](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
 
 In 1886 she moved again to follow her grown children to Mercer County in what is now North Dakota.[^move-north] Gottlieb remembered going by train to Hebron. His obituary says the family traveled by ox wagon while the livestock and implements went by rail.[^train] When she and Gottlieb saw the hills there, they agreed: “In this place we do not want to die.”[^memoir] They wintered instead on new land near the Missouri River. So many visitors came through that fall that every meal had to be served in two sittings, and guests slept on hay spread over the floor.[^memoir]
 

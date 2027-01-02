@@ -8,7 +8,7 @@ facts:
 ---
 # Magdalena Isaak Sailer
 
-Magdalena Isaak Sailer (1869–1940) found the handwritten [autobiography](gottlieb-isaak-autobiography.md) of her father, [Gottlieb Isaak](gottlieb-isaak-1834.md), in her parents’ [golden wedding Bible](isaak-family-bible.md). She had come to Dakota Territory from Bessarabia at the age of nine. Nearly forty years later her father came to live with her in Tripp, South Dakota.[^letter][^ship][^ledger]
+Magdalena Isaak Sailer (1869–1940) found the handwritten [autobiography](gottlieb-isaak-autobiography.md) of her father, [Gottlieb Isaak](gottlieb-isaak-1834.md), in her parents’ [golden wedding Bible](isaak-family-bible.md). She had come to Dakota Territory from Bessarabia at the age of nine. Nearly forty years later her father came to live with her in [Tripp, South Dakota](tripp-south-dakota.md).[^letter][^ship][^ledger]
 
 ## From Sofiental to Eureka
 
