@@ -1,0 +1,64 @@
+---
+kind: place
+aliases: Dennwitz; Denevitz; Deneviţ; Denewyz; Priamobalka; Prjamobalka; Прямобалка
+facts:
+  Founded: 1834
+  Parish: Alt Elft, Lutheran
+  Population: 640 Germans and 69 others (1930)[^verein]
+  Today: Priamobalka, Odesa region, Ukraine
+---
+# Dennewitz, Bessarabia
+
+Dennewitz was a German Lutheran colony in southern Bessarabia, founded in 1834 by landless families from the older colonies. [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md) had moved there from [Tarutino](tarutino-bessarabia.md) by the end of 1835, and their son [August](august-isaak-1833.md) raised his first children there before taking his family to the Caucasus and then to Dakota. Johann's descendants were still living in the village when its Germans were resettled in 1940. Today it is the village of Priamobalka, Ukraine.[^kurz][^births30][^koblenz]
+
+## Founding
+
+A tenant named Hamburg had used the southern part of the Teplitz steppe as pasture. In 1834 the government let landless families from Tarutino, [Kulm](kulm-bessarabia.md), Beresina and Wittenberg found a colony there. Fifteen families came in the first year.[^verein][^wp] The settlers called the place Hamburg, after the tenant. The authorities named it Dennewitz, after the village in Brandenburg where the allies had defeated Napoleon's army on September 6, 1813.[^verein] Later settlers came from Württemberg, Baden and Poland, until sixty families lived there.[^wp]
+
+Dennewitz belonged to the Lutheran parish of Alt Elft.[^altelft]
+
+## The village
+
+At first the farmsteads lined one broad street. They were built of stone from nearby quarries of shell limestone, which also supplied stone rollers for threshing. In the nineteenth century the villagers lived more from their herds than from grain. In 1853 they kept about 330 horses, 250 oxen, 340 cows and 1,000 sheep. By 1860 their vineyards covered 70 hectares. In 1873 six dams held water for drinking and for fish. The church was built in 1879.[^wp]
+
+In the 1860s Dennewitz sent settlers to new colonies on rented land. Mannsburg, founded in 1863, drew its settlers mostly from Kulm, Alt-Posttal, Alt Elft and Dennewitz.[^mannsburg] Near [Sofiental](sofiental-bessarabia.md), 22 of the 48 farmers who leased the land of Neu-Posttal from 1864 came from Dennewitz.[^posttal] In Dakota Territory, a Russian-German settlement south of [Tripp](tripp-south-dakota.md) in Hutchinson County was also called Dennewitz.[^bischoff]
+
+## The Isaaks
+
+By December 1835 Johann Isaak and Luise Mueller had moved to Dennewitz with their children. Four more were born there. Their eldest daughter, Rosina, died in 1838 at fourteen.[^births30][^rosina] In the autumn of 1852 three of their sons died within five weeks: Karl Ludwig, a week short of 27, Friedrich, eight, and Daniel, eleven.[^deaths52]
+
+Six of the children married in the parish between 1847 and 1863. Johann and Christian farmed in Dennewitz and raised their families there.[^altelft][^book] August married [Christine Ziegler](christine-ziegler-1834.md) in 1855. Her father also lived in Dennewitz. Their first eight children were born in the village, and in 1868 the family moved to Michaelsfeld in the Kuban region.[^altelft][^early][^august] The youngest daughter, Karolina, married Michael Brost in 1863 and later farmed at [Kulm, North Dakota](kulm-north-dakota.md).[^altelft][^book] Johann died in Dennewitz on May 30, 1865.[^book]
+
+Andreas Isaak, a son of [Karl Isaak](karl-isaak-1796.md) of Kulm, also lived at Dennewitz for about ten years with his wife, Wilhelmina Heim.[^andreas]
+
+Christian Isaak died in Dennewitz in 1889. His daughter Helene married Johann Fischer there in 1890, and Karl Ludwig's daughter Luise married Gottfried Joerke. Both women spent their lives in the village, and their children and grandchildren were among those who left it in 1940.[^book][^koblenz]
+
+## Resettlement
+
+Dennewitz became part of Romania in 1918 and celebrated its centenary in 1934.[^wp] In 1930 it had 640 German and 69 other residents.[^verein] After the Soviet Union occupied Bessarabia in the summer of 1940, the Germans of the village, about 550 people, were resettled in Germany. The women, children and old people left early in October. The men stayed behind to feed the wagon trains passing through from other villages and left on October 20, the last Germans to leave Bessarabia.[^wp]
+
+## Priamobalka
+
+![White church with a square tower and pointed spire behind a fence of gray blocks and red brick pillars](../img/photos/2023-dennewitz-former-church.jpg)
+
+*The former church of Dennewitz in 2023. Photograph by NadinYan, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dennewitz_4.jpg), CC BY-SA 4.0.*
+
+The village is now Priamobalka, in the Bolhrad district of the Odesa region, with about 1,000 people. In Soviet times the church tower was pulled down and the building was used as a club. The tower was rebuilt in 1995 with donations from Germany. About seventy buildings from the German period still stand.[^wp]
+
+## References
+
+[^verein]: Bessarabiendeutscher Verein, [“Dennewitz”](https://www.bessarabien.de/geschichte/heimatgemeinden-in-bessarabien/heimatgemeinde/dennewitz.html) (in German), Heimatgemeinden in Bessarabien. · [Research notes](../../research/dossiers/places/dennewitz-bessarabia.md#founding-and-name)
+[^kurz]: Johann Georg Kurz, [“Early Settlement of Bessarabia”](https://www.blackseagr.org/pdfs/konrad/Early%20Settlement%20of%20Bessarabia.pdf), translated by Allen E. Konrad, Black Sea German Research. · [Transcription](../../research/sources/bessarabia/early-settlement-of-bessarabia.md)
+[^births30]: R. Reuben Drefs, [Bessarabian births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Odessa Digital Library, “Isaac, Justine,” Dennewitz, December 30, 1835, and “Isaak, Wilhelmina,” Dennewitz, 1839.
+[^koblenz]: Elli Wise, [Dennewitz, Bessarabia: a Koblenz extraction](https://www.odessa3.org/collections/bess/koblenz/link/denne.txt), Odessa Digital Library, 2002, resettlement forms of Johann and Emil Fischer and Gottfried Joerke. · [Research notes](../../research/dossiers/places/dennewitz-bessarabia.md#the-isaaks-in-dennewitz)
+[^wp]: “Prjamobalka,” [German Wikipedia](https://de.wikipedia.org/w/index.php?title=Prjamobalka&oldid=272136755), revision of November 13, 2026, citing Albert Kern, ed., *Heimatbuch der Bessarabiendeutschen* (Hannover, 1964), pp. 119–122.
+[^altelft]: Ralph Ruff, [Alt Elft marriages, 1820–99](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), Odessa Digital Library, film 1768314, grooms Isaak, Carl (1847), Johann (1848), Christian (1851) and August (1855), Hensel (1856) and Brost (1863). · [Research notes](../../research/dossiers/people/johann-isaak-1798.md#children)
+[^mannsburg]: Otto Enßlen, [“History of Mannsburg”](https://www.blackseagr.org/pdfs/konrad/history-Mannsburg.pdf), *Deutscher Volkskalender für Bessarabien*, 1938, translated by Allen E. Konrad, pp. 3–4. · [Transcription](../../research/sources/bessarabia/history-of-mannsburg-1938.md)
+[^posttal]: Christian Neth, [“Village Chronicle of Neu-Posttal”](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), translated by Allen E. Konrad, list of the first leaseholders. · [Transcription](../../research/sources/bessarabia/neu-posttal-village-chronicle.md)
+[^rosina]: [Dennewitz deaths, 1838–39](https://www.blackseagr.org/pdfs/st-petes/dennewitz-1838-39-deaths.pdf), Black Sea German Research, “Isaak, Rosina,” February 5, 1838, born at Kulm, aged 14 years 6 months.
+[^deaths52]: Drefs, [Bessarabian deaths, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Isaak,” Dennewitz, film 1883185/1, p. 232, nos. 12, 14 and 15.
+[^book]: Black Sea German Research, [Johann Isaak](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131), Dennewitz F215, films 1766617-1 p. 127 and 1768318-1 p. 56. · [Research notes](../../research/dossiers/people/johann-isaak-1798.md#the-black-sea-german-profiles)
+[^early]: [Dennewitz births, 1850s](https://blackseagr.org/pdfs/st-petes/dennewitz-births-185x.pdf#page=7) and [1860s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-186x.pdf#page=7), Black Sea German Research, p. 7. · [Transcription](../../research/sources/bessarabia/dennewitz-births-1850-1869.md)
+[^august]: See the article on [August Isaak Sr.](august-isaak-1833.md#marriage-and-migration)
+[^andreas]: Black Sea German Research, Dennewitz births, [1850s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-185x.pdf#page=6) and [1860s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-186x.pdf#page=7), children of Andreas Isaak. · [Transcription](../../research/sources/bessarabia/dennewitz-births-1850-1869.md) · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#andreas-born-in-1829)
+[^bischoff]: G. August Bischoff, [“A 1909 Report on Russian-German Settlements in Southern Dakota”](https://www.sdhspress.com/journal/south-dakota-history-11-3/a-1909-report-on-russian-german-settlements-in-southern-dakota/vol-11-no-3-a-1909-report-on-russian-german-settlements-in-southern-dakota.pdf), translated by Anton H. Richter, *South Dakota History* 11, no. 3 (1981), pp. 196–197 and note 12.
