@@ -259,10 +259,10 @@ export class Crash {
     const distance = Math.hypot(p.x - m.x, p.z - m.z);
     const height = Math.max(0, p.y - this.life.h(m.x, m.z)) || 0;
     const yaw = Math.atan2(m.x - p.x, m.z - p.z);
-    // The ride goes on through a tree or a wagon. Once it has left them behind,
-    // look at the road again, unless the visitor asked for them.
+    // The ride goes on past what it hit. Once it has left that behind, look at
+    // the road again, unless the visitor asked for it.
     const ahead = (m.x - p.x) * Math.sin(m.yaw) + (m.z - p.z) * Math.cos(m.yaw);
-    if (this.focus?.plan.thing && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
+    if (this.focus && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
     const track = this.following && !c.touches.size;
     this.mix = lerp(this.mix || 0, track ? 1 : 0, 1 - Math.exp(-dt * 5));
     if (this.mix < .001 || !this.focus) {

@@ -12,6 +12,7 @@ import { HEAVY, piecesOf, thingPlan } from './things.js';
 
 const STEP = 1 / 120;
 export const GRAVITY = 64;
+const FAST = 178; // the top speed of anything loose, in feet a second
 const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8, WALL = 16, GUEST = 32; // a wall belongs to a standing building
 const ALL = STANDING | LOOSE | BUMPER | GROUND | WALL | GUEST;
 
@@ -271,9 +272,15 @@ export class TownPhysics {
     const lever = new Vec3(hit.x - body.position.x, -body.plan.h * .28, hit.z - body.position.z);
     lever.scale(Math.min(.52, 18 / (lever.length() || 1)), lever);
     const carry = hit.car ? .68 : .48, [dx, dz] = aim(hit, body.position.x, body.position.z);
-    const impulse = new Vec3(dx * carry, .98, dz * carry);
-    impulse.scale(power * body.mass, impulse);
-    body.applyImpulse(impulse, lever);
+    const blow = new Vec3(vx / speed * carry, .98, vz / speed * carry);
+    blow.scale(power * body.mass, blow);
+    body.applyImpulse(blow, lever);
+    // That spins it. As in Rocket League, it then flies the way `aim` sends it, and faster across the ground than the
+    // ride goes on, so that the ride doesn't overtake it. Only the fastest cars would send it past the top speed.
+    const up = .98 * power, across = Math.max(carry * power, Math.min(1.1 * speed * keeps(body.mass), Math.sqrt(Math.max(0, FAST ** 2 - up ** 2))));
+    const aimed = new Vec3(dx * across, up, dz * across);
+    aimed.scale(body.mass, aimed);
+    body.applyImpulse(aimed.vsub(blow), new Vec3());
     // A mapped foundation can start below the terrain or inside a shared
     // wall. Keep the launch clear of those contacts until it lifts free.
     this.lift(body, LOOSE);
@@ -349,7 +356,7 @@ export class TownPhysics {
   spin(body) { return body.plan.thing ? Math.min(10, Math.max(5.2, 60 / body.boundingRadius)) : 5.2; }
 
   limit(body) {
-    for (const [vector, max] of [[body.velocity, 178], [body.angularVelocity, this.spin(body)]]) {
+    for (const [vector, max] of [[body.velocity, FAST], [body.angularVelocity, this.spin(body)]]) {
       const speed = vector.length();
       if (speed > max) vector.scale(max / speed, vector);
     }

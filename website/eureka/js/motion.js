@@ -26,7 +26,7 @@ export const LIGHT = .1;
 const gives = mass => mass <= LIGHT ? 0 : Math.min(1, .25 + mass * .5);
 /** The share of its speed that a ride keeps when it knocks something of this mass loose. As in Rocket League, it hits
  *  like something much heavier than what it hits, so it hardly slows: nine tenths through an average building. */
-export const keeps = mass => Math.max(.8, 1 / (1 + .12 * mass));
+export const keeps = mass => 1 / (1 + .12 * mass);
 /** A car bounces back off what it can't knock loose with this share of its speed, unless it came slower than `SOFT`. */
 const BOUNCE = .3, SOFT = 8;
 
