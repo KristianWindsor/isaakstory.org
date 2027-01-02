@@ -20,7 +20,7 @@ places:
 
 # Louise Hass Isaak (1855–1933)
 
-Last researched 2026-12-29.
+Last researched 2026-12-29. Article: [Louise Hass](../../../website/history/louise-hass-isaak-1855.md), 31 December 2026.
 
 Louise was born at Kulm on **23 August 1855** to Gottlieb Hass and Louise Pelz.[^birth] She married [Johann Isaak](johann-isaak-1852.md) about 1874, bore twelve children and saw five grow up. A widow from 1907, she lived in her own house in Parkston. She died in **March 1933**, on the 15th by the memorial for her grave and on the 16th by an online tree.[^memorial][^gedbas] The graves registration of 1940 has [1930](#1930-or-1933).
 

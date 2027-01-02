@@ -50,6 +50,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 3. Implement the complete assignment.
 4. Test the result and [review the changes](#reviewing-changes) against the assignment. Run `scripts/check.sh` once on the finished change, and again only if a later fix could affect what it checks. Fix what the review finds.
    - Never wait for a background task with a fixed `sleep`. You hear when it finishes, so carry on with other work.
+   - Tests must stay silent. Start every browser you launch with `--mute-audio`, headless or not, and never let a page play sound in the user's own browser.
    - To change the tour of the 3D town, use the `edit-tour` skill. Its scripts measure every move in seconds, so film only the moves that changed.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.

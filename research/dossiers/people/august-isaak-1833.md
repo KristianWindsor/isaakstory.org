@@ -7,6 +7,7 @@ aliases:
   - "August Isaak of Parkston"
   - "Christina Ziegler Isaak"
 related_ids:
+  - luise-mueller-isaak-1804
   - august-isaak-1839
   - august-isaak-1870
   - gottlieb-isaak-1834
@@ -21,7 +22,7 @@ related_ids:
 
 # August Isaak Sr. and Christine Ziegler
 
-Last researched 29 December 2026.
+Last researched 1 January 2027. See [Johann](johann-isaak-1798.md), [Luise](luise-mueller-isaak-1804.md) and [William](william-isaak-1876.md) for the family’s sponsors and William’s two House terms. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
 
 **Two different fathers.** August Sr. of Tarutino was Johann’s son. [Gottlieb](gottlieb-isaak-1834.md) and his brother August of Kulm were Karl’s sons. Richard’s chart would make August Sr. and Gottlieb paternal first cousins. The missing proof is one generation above them.[^parents][^marry][^kulm][^chart]
 
@@ -49,7 +50,9 @@ A later introduction calls Gottlieb the elder August’s “first cousin” and 
 | August Jr. | first cousin once removed | second cousin | second cousin once removed | second cousin twice removed |
 | Richard A. | first cousin twice removed | second cousin once removed | third cousin | third cousin once removed |
 
-The [Andreas investigation](andreas-isaak-c1751.md#flegels-reconstruction) reports that Flegel puts Karl under Andreas and leaves Johann separate, without a father. That leaves the brotherhood **unproved**, even if the name of Karl’s father were settled. An unlinked entry does not exclude kinship either. August Jr. remembered an unnamed grandfather from Brandenburg born in 1790. Richard gives Johann 14 August 1798 at Blacka in Poland, Louisa 3 November 1804 at Schadeck. The later family account has 1790–1865. Wahl indexes Johann as 1798 in one Dennewitz book and about 1800 in another. Confirm their identities before choosing between years or identifying Blacka with a modern village.[^flegel][^jr][^chart][^family][^books]
+**Update, 31 December 2026.** The encyclopedia now states plainly that Johann and Karl were brothers, in the [Johann article](../../../website/history/johann-isaak-1798.md) and the August Sr. article. No record names their parents, and the chart and Fred S. Isaak’s tradition may depend on each other. What tipped it: Johann at Kulm in 1823 and as a godfather there in 1834, the founding-family tradition of 1815, and Ernst Isaak, the chart’s fifth son, as godfather to Johann’s son Christian at Tarutino in 1830. Nothing contradicts the brotherhood. See the [Johann dossier](johann-isaak-1798.md#godparents-and-neighbors). The proof one generation up is still missing.
+
+The [Andreas investigation](andreas-isaak-c1751.md#flegels-reconstruction) reports that Flegel puts Karl under Andreas and leaves Johann separate, without a father. That leaves the brotherhood **unproved**, even if the name of Karl’s father were settled. An unlinked entry does not exclude kinship either. August Jr. remembered an unnamed grandfather from Brandenburg born in 1790. Richard gives Johann 14 August 1798 at Blacka in Poland, Louisa 3 November 1804 at Schadeck. The later family account has 1790–1865. Wahl indexes Johann as 1798 in one Dennewitz book and about 1800 in another. The [Dennewitz profiles](johann-isaak-1798.md#the-black-sea-german-profiles) connect the couple with those pages and supply a marriage in 1821 and Johann’s death on 30 May 1865. Keep Blacka unidentified.[^denfamily][^flegel][^jr][^chart][^family][^books]
 
 ## From Tarutino to the Kuban
 
@@ -62,13 +65,13 @@ The church lists give Johann Isaak and Luise Mueller ten children. Ralph Ruff’
 | Rosina | Kulm, about August 1823 | Died at Dennewitz 5 February 1838, aged 14 years 6 months. The entry names both parents |
 | Karl Ludwig | Tarutino, 11 September 1825 | Married Katharina Schmied 22 May 1847. Died 4 September 1852 |
 | Johann | Tarutino, 25 January 1828 | Married Dorothea Hehr 7 October 1848. Eight children at Dennewitz, 1851–64 |
-| Christian | Tarutino, 3 September 1830 | Married Justina Fischer 1 November 1851. Children at Dennewitz, 1853–78 |
+| Christian | Tarutino, 3 September 1830 | Married Justina Fischer 1 November 1851. Children at Dennewitz, 1853–78. Died 13 June 1889[^denfamily] |
 | **August** | Tarutino, 14 February 1833 | Married Christina Ziegler 13 October 1855 |
 | Justina | Dennewitz, 30 December 1835 | Married Christian Hensel of Kulm 23 November 1856. Two sons Friedrich in [the Grossliebental lists](../places/sofiental-bessarabia.md) of 1860 and 1861, then children at Neu-Posttal into the 1870s |
 | Wilhelmina | Dennewitz, 30 August 1839 | Died 21 April 1840 |
 | Daniel | Dennewitz, 21 June 1841 | Died 10 October 1852, aged 11 years 3 months |
 | Friedrich | Dennewitz, 23 January 1844 | Died 5 October 1852, aged 8 years 8 months |
-| Karolina | About 1845 | Married Michael Brost 15 February 1863, aged 17, daughter of Johann |
+| Karolina | 11 March 1846 | Married Michael Brost 15 February 1863, listed as 17, daughter of Johann[^denfamily][^siblings] |
 
 **The family was at Kulm in 1823, at Tarutino by 1825 and at Dennewitz by the end of 1835.** Rosina’s birthplace comes from her death entry. The Kulm birth lists start in 1824, so no birth is on record. It is the only church record found so far that puts Johann in Karl’s village, where Richard also has him settle in 1815.[^siblings][^chart]
 
@@ -76,15 +79,15 @@ The church lists give Johann Isaak and Luise Mueller ten children. Ralph Ruff’
 
 **Where the chart needs correcting.** Richard has Justina die in childhood. The bride of 1856 was Justina, 20, daughter of Johann, born at Dennewitz, which fits the birth of 1835. He lists Daniel and Fred without descendants, and they died as boys. Rosina and Wilhelmina are missing. For Christian’s son Johann he gives 26 January 1869, where the birth lists have 26 February. A Johann, 17, son of Christian, married Christine Jeske on 29 January 1888.[^chart][^sixties][^siblings]
 
-**Christian was dead by February 1890.** His daughter Helene, 17, married Johann Fischer on the 11th of that month, and the index marks her father as deceased. Another daughter, Theresia, born on 22 October 1875, married Heinrich Mueller on 10 November 1891. Either could be one of the chart’s three unnamed daughters. The older girls Christina, Justina, Dorothea, Karolina and Louisa could be too.[^siblings][^seventies]
+**Christian died 13 June 1889.** The Dennewitz and Flegel profiles agree on the day. Both may rely on the same page.[^denfamily] His daughter Helene, 17, married Johann Fischer on 11 February 1890, and the index marks her father as deceased. Another daughter, Theresia, born on 22 October 1875, married Heinrich Mueller on 10 November 1891. Either could be one of the chart’s three unnamed daughters. The older girls Christina, Justina, Dorothea, Karolina and Louisa could be too.[^siblings][^seventies]
 
-**Karolina is the least certain.** The index names her father, which the births of her Brost children didn’t. It gives Katzbach as her birthplace, the same as the groom’s, and no birth entry has turned up in either village.[^siblings]
+**Karolina.** The [family-book comparison](johann-isaak-1798.md#children) places her with Johann and Luise, giving the date and Dennewitz. The marriage index gives Katzbach and age 17. She was a few weeks short of seventeen on the family-book date. No birth entry has turned up in either village.[^siblings][^denfamily]
 
 August, 22, and Christina Ziegler, 21, married in Alt Elft parish on **13 October 1855**. Both fathers are described as from Dennewitz. Adam’s daughter Christine was born on 12 March 1834 at Beresina, baptized 15 March. The mother’s name appears as Catharina Tramnitzkye and Katharina Tramnitsky. The fathers’ names, birth villages and ages fit independently of the later tree.[^marry][^parents][^ziegler]
 
 **Calendar.** In this century a Julian date plus twelve days gives its Gregorian equivalent. This accounts for 14 and 26 February for August, 13 and 25 October for the marriage, and several children’s dates. The March 14 birth on the family page and in parentheses in the GRHS index has no such explanation. The chart mixes styles. It keeps 14 February for August but advances several children’s days.[^calendar][^family][^chart][^ann][^death][^grhs]
 
-**Michaelsfeld.** The last Dennewitz birth found to these parents is 14 August 1868. Richard dates the move and his grandfather’s work assisting surveyors laying out villages to this period. His account calls the place Georgia. The younger August’s 1913 biographical sketch says “Michaelfield, Asiatic Russia.” His memoir gives only South Russia. A descendant put it on the Kuban. Diesendorf’s *Михаэльсфельд* (Джигинское), on the Dzhiga north of Anapa in the Kuban region, matches the name, the 1868 founding, Lutheran affiliation and founders from Bessarabia and Taurida. The village name is well supported despite its spelling variants. The uncertain part is its precise location. The Kuban settlement outside present-day Georgia is the leading candidate. A local account dates a first party’s departure to April 1868, **before** Katharina’s Dennewitz birth. No list here places the Isaaks in that party. No direct evidence yet for a surveying appointment, a route across the sea or a motive.[^sixties][^chart][^blue][^jr][^kuban][^travels]
+**Michaelsfeld.** *Update, 31 December 2026:* William’s biography in the South Dakota legislative directory gives his birthplace in 1876 as **Anapa**, which settles the Kuban location. See the [William dossier](william-isaak-1876.md#birthplace-anapa-michaelsfeld-or-dennewitz). The last Dennewitz birth found to these parents is 14 August 1868. Richard dates the move and his grandfather’s work assisting surveyors laying out villages to this period. His account calls the place Georgia. The younger August’s 1913 biographical sketch says “Michaelfield, Asiatic Russia.” His memoir gives only South Russia. A descendant put it on the Kuban. Diesendorf’s *Михаэльсфельд* (Джигинское), on the Dzhiga north of Anapa in the Kuban region, matches the name, the 1868 founding, Lutheran affiliation and founders from Bessarabia and Taurida. The village name is well supported despite its spelling variants. The uncertain part is its precise location. The Kuban settlement outside present-day Georgia is the leading candidate. A local account dates a first party’s departure to April 1868, **before** Katharina’s Dennewitz birth. No list here places the Isaaks in that party. No direct evidence yet for a surveying appointment, a route across the sea or a motive.[^sixties][^chart][^blue][^jr][^kuban][^travels]
 
 ## Eleven births
 
@@ -114,7 +117,11 @@ In Fred’s family, the county births name Frederic and Magdalene Hildebrand for
 
 ## The farm southwest of Parkston
 
-**Arrival probably in 1878.** The 1913 sketch gives 1878 and Yankton. August Jr. recalled 1878 in 1926 and Richard specifies May 1878 for settlement. The three could all reflect one memory. August Sr.’s obituary gives 3 May **1879** for arrival in Hutchinson County and puts the oldest son two years ahead. William’s obituary gives age three on arrival, consistent with 1879 if his stated birthday is right. Do not borrow the day from one and the year from another. The report of eleven children coming with the couple cannot be literal. At least two were already dead and the account itself sends one ahead.[^blue][^jr][^chart][^death][^will][^lost]
+**Two family pictures.** The [paired portraits](https://ndgenweb.com/mercer/Isaak/AugustSrIsaak_ChristineZiegler.JPG) show Christine in a head covering on the left and August on the right. The separate [group portrait](https://ndgenweb.com/mercer/Isaak/August_Isaak_Sr_family.JPG) shows the couple seated with three children behind them. Fred S. Isaak supplied the pictures. The caption dates the group to about 1885 and names the children from left to right as **Katharina, William and August Jr.** At that date they would have been about seventeen, nine and fifteen. The younger boy stands between the older two. Inspected both on 31 December 2026. The page gives no photographer or earlier publication history. Link to the images.[^family]
+
+**County residence from 1879.** William’s [1910 directory entry](william-isaak-1876.md#the-1910-atlas) changes the balance on settlement. The directory dates his county residence to **1879** and locates him on his father’s section. This is the earliest account found here giving a year for that move. Prefer 1879 for settlement. The crossing itself remains less certain.[^atlas10]
+
+The 1913 sketch gives 1878 and Yankton. August Jr. recalled 1878 in 1926 and Richard specifies May 1878 for settlement. The three could all reflect one memory. August Sr.’s obituary gives 3 May **1879** for arrival in Hutchinson County and puts the oldest son two years ahead. William’s obituary gives age three on arrival, consistent with 1879 if his stated birthday is right. Do not borrow the day from one and the year from another. The report of eleven children coming with the couple cannot be literal. At least two were already dead and the account itself sends one ahead.[^blue][^jr][^chart][^death][^will][^lost]
 
 Neither known *Mosel* party is this family. In April the parents were Gottlieb and Louise. In November August Isaac was 39, with Louise and six boys, led by Johann, 14, and Wilhelm, 12. Compare the older western couple with a much younger Wilhelm and two daughters. The single November 19 first-paper entry fits the November party by timing but supplies no spouse. See [the separate John candidates](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead).[^ships][^papers][^census]
 
@@ -136,7 +143,7 @@ The party notice names **Mrs. Wudel of Roscoe**. That makes the damaged surname 
 
 Christine died at William’s home on **17 September 1926**. Her obituary’s 93 is again one year above the 92 implied by the March 1834 birth. Lambertus conducted her funeral on Monday. August died there **28 December 1927**, a Wednesday, and was buried the following Sunday, 1 January 1928, with the men’s choir singing. Both notices place burial at Eigenfeld. The precise contemporary date and chart outweigh December 29 in the GRHS index.[^christine][^death][^parents][^chart][^grhs]
 
-William’s obituary says he served two terms in the South Dakota House, served on the school board and headed the German Mutual Farmers Insurance Company for 36 years. A political directory has Wilhelm Jr. in 1905–06 and William in 1923–24. The *Advance* names Wm. Isaak **Jr.** for representative on 26 October 1922 and Wm. Isaak on 2 November, on the same ticket with the same running mate, H. F. Harnisch. That connects the two forms in one election. The anniversary notice calls him Jr. and his own obituary Sr. The two terms probably belong to the same man. Neither ad shows a result. Check the two House rosters before fixing both terms.[^election] His obituary places retirement six and a half years earlier, about 1943, against 1940 on the chart.[^will][^ann][^chart]
+William’s obituary says he served two terms in the South Dakota House, served on the school board and headed the German Mutual Farmers Insurance Company for 36 years. **The terms are settled.** The Legislature’s historical listing has one member, William Isaak Jr., born 6 February 1876, Parkston, with House service in 1905–06 (Republican) and 1923–24, and gives his birthplace as Anapa. See the [William dossier](william-isaak-1876.md#the-legislative-record).[^will][^election] His obituary places retirement six and a half years earlier, about 1943, against 1940 on the chart.[^will][^ann][^chart]
 
 The February 1929 visits include a Mrs. Ben Boeh[m?]er who came from Yankton for her uncle Fred’s funeral. Compare the chart’s Wilhelmina Boehmer, daughter of Fred’s sister Katharina Hildebrand. The chart places her in San Antonio and gives no husband’s first name. Check the marriage dated 26 November 1925 before identifying the visitor.[^frednews][^chart]
 
@@ -170,6 +177,9 @@ Checked 27–28 December 2026. Footnotes give the precise editions and entry poi
 - **Press and coverage.** Searched the four source folders including German and Russian variants. The bare August in the [Mannsburg founders](../../sources/bessarabia/history-of-mannsburg-1938.md) has no identifying family there. An August and Louise Wittchen had a son there in 1867.[^sixties] Searched *Advance* page text around the 1925 party, September 1926 and December 1927, February 23, 1928 and February 21 and 28, 1929. Selected March 1929 pages yielded no promised longer obituary for Fred. OCR misses the headline even on known hits. Check the unsearched pages and obtain the GRHS notices before accepting new totals.
 
 ## Citations
+
+[^denfamily]: Black Sea German Research, [Dennewitz F215](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131), Johann, Louisa and their children, S4, 1766617-1 p. 127 and 1768318-1 p. 56. Compare [Flegel F09726](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24004&tree=327), Christian.
+[^atlas10]: Hutchinson County atlas, 1910, [Patrons’ Reference Directory](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), explanation and Wm. Isaak Jr. [Extract](../../sources/dakota/hutchinson-county-isaak-patrons-1910.md). [Susquehanna, p. 53](https://sdgenweb.atwebpages.com/Hutchinson/maps_1910_platmaps.pdf#page=25), section 28.
 
 [^parents]: R. Reuben Drefs and collaborators, Odessa Digital Library, [1833–39 births](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino August 1883193/2 p. 94 no. 14, Beresina Christine 1882643/1 p. 154 no. 100, Kulm Gottlieb on the same film p. 167 no. 323. Compare *Isak* August in 1839, 1882649/3 p. 125 no. 35, mother indexed Steinke.
 [^karl-ludwig]: Drefs, [deaths, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), 1883185/1 p. 232 no. 12 and 1884075/1 p. 373 no. 26, the child of “Karl (deceased)”. BSGR, [Dennewitz births, 1840s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-184x.pdf), 828-14/50 p. 171 no. 33. [Births of 1851 and 1853](../../sources/bessarabia/dennewitz-births-1850-1869.md). [Sarata parish marriages, 1842–91](https://www.blackseagr.org/pdfs/st-petes/sarata-1842-1891.pdf#page=15), film 1768267 p. 94. The marriage names no mother.

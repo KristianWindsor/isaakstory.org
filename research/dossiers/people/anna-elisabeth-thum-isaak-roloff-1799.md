@@ -24,7 +24,7 @@ places:
 
 # Anna Elisabeth Thum Isaak Roloff (c. 1799–1837)
 
-Last researched 2026-12-28.
+Last researched 2026-12-28. Article: [Anna Elisabeth Thum](../../../website/history/anna-elisabeth-thum-1799.md), 31 December 2026. It names no possible relatives.
 
 Anna Elisabeth Thum married [Johann Michael Isaak](johann-michael-isaak-1794.md) and, soon after his death in 1831, the widower [Georg Roloff](georg-roloff-1797.md). She had at least four Isaak children and three Roloff children and died at Kulm aged 38. **The two marriages rest on strong records.** The marriage index calls the bride a widowed Isaak, the three Roloff births name the mother as Thum in several spellings, and her death entry says *née Thum, wife of Georg*.[^marriage][^births][^death] Her parents and birthplace are unknown.
 

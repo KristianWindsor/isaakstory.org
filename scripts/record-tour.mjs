@@ -82,7 +82,7 @@ const timers = new Set(), sleep = (ms) => new Promise((done) => { const t = setT
 // Chrome picks a free port and writes it into its profile, so another browser's port is never used.
 const profile = mkdtempSync(join(tmpdir(), 'tour-chrome-'));
 const gpu = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-gl=angle'];
-const browser = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--remote-allow-origins=*', `--user-data-dir=${profile}`, '--enable-gpu', ...gpu, 'about:blank'], { stdio: 'ignore' });
+const browser = spawn(chrome, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', '--remote-allow-origins=*', `--user-data-dir=${profile}`, '--enable-gpu', ...gpu, 'about:blank'], { stdio: 'ignore' });
 let failed = null, socket;
 const exited = new Promise((done) => browser.on('exit', done));
 browser.on('error', (error) => { failed = error; });
