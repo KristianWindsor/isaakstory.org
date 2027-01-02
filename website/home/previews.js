@@ -1,7 +1,7 @@
-// While the pointer rests on a picture of the homepage, the picture comes to life: the Mosel sails on, a comparison
-// follows the pointer, and the family tree and the border globe play a short film. index.php loads this module only for
-// a mouse, once the page, its pictures and the pages behind its entries are in. Until the pointer arrives, the previews
-// stay out of the page altogether. See docs/homepage.md.
+// A picture of the homepage comes to life while the mouse rests on it, or, without a mouse, while it is the picture in
+// view: the Mosel sails on, a comparison's divider follows the mouse or sweeps across by itself, and the family tree
+// and the border globe play a short film. index.php loads this module once the page, its pictures and the pages behind
+// its entries are in. Until a picture comes to life, its preview stays out of the page. See docs/homepage.md.
 
 // The Mosel in the header painting, in its pixels: the sea and sky behind her, and the ship with her smoke and foam
 const PAINTING = 2100, SEA = [542, 324, 780, 264], SHIP = [555, 337, 750, 235];
@@ -15,22 +15,44 @@ const SHORES = [
     [[1355, 530], [1362, 524], [1405, 511], [1450, 503], [1455, 496], [1520, 497], [1600, 505], [1700, 505], [1700, 640], [1600, 630],
         [1540, 601], [1500, 586], [1460, 566], [1430, 551], [1390, 536]],
 ];
-const wide = matchMedia('(min-width: 761px)'); // the large painting, as in index.php
 const FADE = 450; // the fade back to the still picture in home.css
+// Without a mouse, the picture that plays is the one nearest a line a third of the way down the screen, of those at
+// least 60% in view, once it has been that for a moment, as YouTube does on a phone
+const LINE = 0.3, SEEN = 0.6, DWELL = 400;
 
 let previews, loading = false, stopped;
-// Where the mouse is, checked against the pictures once a frame at most
-let x = -1, y = -1, queued = false;
+// A mouse or a pen follows the pointer, and a finger on the screen, or no pointer at all, the scrolling
+let mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+let x = -1, y = -1, queued = false, candidate = null, since = 0, chosen = null;
+
+/** Which picture is to play: under the mouse, or in view. */
+function look() {
+    if (!mouse) {
+        let best = null, nearest = Infinity;
+        for (const preview of previews) {
+            const r = preview.box.getBoundingClientRect(), off = Math.abs((r.top + r.bottom) / 2 - innerHeight * LINE);
+            if ((Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height >= SEEN && off < nearest) [best, nearest] = [preview, off];
+        }
+        const now = performance.now();
+        if (best !== candidate) {
+            [candidate, since] = [best, now];
+            if (best) setTimeout(follow, DWELL + 20);
+        }
+        chosen = candidate && now - since >= DWELL ? candidate : null;
+    }
+    for (const preview of previews) preview.check();
+}
+// Once a frame at most
 const follow = () => {
     if (queued) return;
     queued = true;
     requestAnimationFrame(() => {
         queued = false;
-        for (const preview of previews) preview.check();
+        look();
     });
 };
 
-/** Start with the pointer where the page last saw it, perhaps already on a picture. */
+/** Start with the mouse where the page last saw it, perhaps already on a picture. */
 export function start(pointer) {
     stopped = new AbortController();
     if (!previews) {
@@ -38,17 +60,28 @@ export function start(pointer) {
             : box.dataset.film ? film(box) : compare(box));
         if (pointer) ({ x, y } = pointer);
         addEventListener('pointermove', e => {
-            if (e.pointerType !== 'mouse') return;
+            if (e.pointerType === 'touch') return;
+            if (!mouse) candidate = chosen = null;
+            mouse = true;
             ({ clientX: x, clientY: y } = e);
             follow();
         }, { passive: true });
-        // The page can also scroll under a pointer that stays where it is, or lose it to another tab
+        addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'touch') return;
+            mouse = false;
+            x = y = -1;
+            follow();
+        }, { passive: true });
+        // The page can also scroll under a mouse that stays where it is, and a hidden tab draws no frames
         addEventListener('scroll', follow, { passive: true });
         document.addEventListener('pointerout', follow);
-        const now = () => { for (const preview of previews) preview.check(); };
-        document.addEventListener('visibilitychange', now);
-        addEventListener('pagehide', () => { x = y = -1; now(); });
-        now();
+        document.addEventListener('visibilitychange', look);
+        addEventListener('pagehide', () => {
+            x = y = -1;
+            candidate = chosen = null;
+            for (const preview of previews) preview.check();
+        });
+        look();
     }
     next();
 }
@@ -119,23 +152,24 @@ function layer(box, ...children) {
 }
 
 /**
- * Each preview watches the pointer over its picture. The link of an entry covers the whole entry, so the pointer is
+ * Each preview plays while its picture is the one chosen. The link of an entry covers the whole entry, so the mouse is
  * compared with the picture's place, as long as it is over the entry or the header at all.
  */
 function watched(box, preview) {
     const area = box.closest('.entry, header');
     preview.check = () => {
         const r = box.getBoundingClientRect();
-        const inside = !document.hidden && area.matches(':hover') && x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+        const inside = !document.hidden && (mouse ? area.matches(':hover') && x >= r.left && x < r.right && y >= r.top && y < r.bottom
+            : chosen === preview);
         const usable = preview.ready && !preview.broken;
         if (inside !== preview.inside) {
             preview.inside = inside;
             if (usable) inside ? preview.enter() : preview.leave();
             else if (inside) next();
         }
-        if (inside && usable) preview.move?.((x - r.left) / r.width);
+        if (inside && usable && mouse) preview.move?.((x - r.left) / r.width);
     };
-    return Object.assign(preview, { inside: false, ready: false });
+    return Object.assign(preview, { box, inside: false, ready: false });
 }
 
 // One loop of frames serves every preview that is moving, and stops when none is
@@ -153,10 +187,13 @@ function tick(now) {
     else last = undefined;
 }
 
-/** The photograph and the 3D town, or the map of 1880 and today: the divider follows the pointer across the picture. */
+/**
+ * The photograph and the 3D town, or the map of 1880 and today: the divider follows the mouse across the picture.
+ * Without a mouse it sweeps slowly to either side and back, starting gently from where it stands.
+ */
 function compare(box) {
-    const rest = +box.dataset.split;
-    let split = rest, aim = rest, left, right, divider, shown;
+    const rest = +box.dataset.split, reach = Math.min(rest, 100 - rest) - 12;
+    let split = rest, aim = rest, left, right, divider, shown, sweep = null;
     const draw = () => {
         left.style.clipPath = `inset(0 ${100 - split}% 0 0)`;
         right.style.clipPath = `inset(0 0 0 ${split}%)`;
@@ -172,24 +209,31 @@ function compare(box) {
         enter() {
             draw();
             shown.show(false);
+            sweep = mouse ? null : performance.now();
             animate(this);
         },
         move(at) {
+            sweep = null;
             aim = Math.min(100, Math.max(0, at * 100));
             animate(this);
         },
         leave() {
+            sweep = null;
             aim = rest;
             animate(this);
         },
-        // The divider glides after the pointer and stops when it has caught up, or goes when it is back at rest
+        // The divider glides after its aim and stops when it has caught up, or goes when it is back at rest
         frame(dt) {
+            if (sweep !== null) {
+                const t = (performance.now() - sweep) / 1000;
+                aim = rest - reach * Math.sin(2 * Math.PI * t / 7) * Math.min(1, t / 0.8);
+            }
             split += (aim - split) * (1 - Math.exp(-dt / 85));
             const there = Math.abs(aim - split) < 0.05;
             if (there) split = aim;
             draw();
             if (there && !this.inside) shown.div.classList.remove('on', 'live');
-            return !there;
+            return sweep !== null || !there;
         },
     });
 }
@@ -266,7 +310,6 @@ function voyage(box) {
     };
     return watched(box, {
         async load(signal) {
-            if (!wide.matches) throw new Error('The small painting has no preview');
             const [sea, ship] = await Promise.all([picture(box.dataset.sea, signal, 'sea'), picture(box.dataset.ship, signal, 'ship')]);
             ships = [ship, ship.cloneNode()];
             place(sea, SEA);
@@ -285,7 +328,6 @@ function voyage(box) {
             moor();
         },
         enter() {
-            if (!wide.matches) return;
             sailing = true;
             shown.show();
             animate(this);

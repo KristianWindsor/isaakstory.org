@@ -414,8 +414,8 @@ if ($contentFile !== null) {
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
         const get = (address, signal) => fetch(address, { priority: 'low', signal });
-        // The moving pictures under the pointer come last, only for a mouse, and not for a visitor who has asked for less motion
-        const pointing = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+        // The moving pictures come last, and not for a visitor who has asked for less motion
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
         let leaving = false, pictures, previews, pointer, fetchedAhead = false;
 
         /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
@@ -451,17 +451,14 @@ if ($contentFile !== null) {
             addEventListener('load', () => {
                 for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link));
             });
-            // Only a moving mouse brings them, and one already resting on a picture starts it as soon as it arrives
             async function preview() {
-                if (leaving || !fetchedAhead || !pointer || !pointing.matches || calm.matches) return;
+                if (leaving || !fetchedAhead || calm.matches) return;
                 previews ??= import('<?= assetUrl('/home/previews.js') ?>');
                 try { (await previews).start(pointer); } catch { previews = undefined; }
             }
+            // A mouse already resting on a picture starts it as soon as it arrives
             addEventListener('pointermove', ({ pointerType, clientX: x, clientY: y }) => {
-                if (pointerType !== 'mouse') return;
-                const first = !pointer;
-                pointer = { x, y };
-                if (first) preview();
+                if (pointerType !== 'touch') pointer = { x, y };
             }, { passive: true });
             // After loading, and again when the visitor comes back to this page
             addEventListener('pageshow', async () => {
