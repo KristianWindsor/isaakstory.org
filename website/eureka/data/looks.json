@@ -74,21 +74,27 @@
     },
     "market-110": {
       "paint": "#e1d9c9", "trim": "#705243", "siding": "clapboard", "until": 1913,
-      "restaurant": [1898, 1904], "plainCornice": [1893, 1898, 1904, 1913],
+      "display": { "1898": "restaurant", "1904": "restaurant" },
+      "plainCornice": [1893, 1898, 1904, 1913],
       "cornice": { "1893": 29, "1898": 29, "1904": 29, "1913": 29 },
-      "awning": { "years": [1898], "top": 11.3, "edge": 9.7, "out": 6, "text": "SIBERIAN RESTAURANT." },
+      "awning": { "years": [1898, 1904], "top": 11.5, "edge": 10.1, "out": 1.45, "text": "SIBERIAN RESTAURANT." },
       "sources": ["museum-siberian", "market-photos", "market-plan", "parkhurst-ad"],
-      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a plain cornice, a recessed entrance, an awning lettered SIBERIAN RESTAURANT. and a second sign at right angles to the wall. Its front rises about 29 feet above the walk. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
+      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a plain cornice, a recessed entrance, an awning lettered SIBERIAN RESTAURANT. and a second sign at right angles to the wall. Its front rises about 29 feet above the walk. The camera angle follows the projecting sign and the slope of the cornice. Both comparisons show the canvas as in the print. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
     },
     "market-109": {
+      "display": { "1898": "northShop", "1904": "northShop", "1913": "northShop" },
+      "siding": "clapboard", "paint": "#ebe3cf", "trim": "#ddcdae", "until": 1913,
+      "awning": { "years": [1898, 1904], "top": 11.8, "edge": 8.3, "out": 4.9, "stripe": "#968066" },
       "cornice": { "1898": 18.4, "1904": 18.4, "1913": 18.4 },
       "sources": ["museum-siberian"],
-      "why": "The Siberian Restaurant print shows the jeweler’s front next door about 18½ feet high, well above the 10 and 12 feet the maps of 1904 and 1913 print for its walls. We keep one front from 1898 to 1913. The narrower cigar factory on the 1893 plan may be another building."
+      "why": "The Siberian Restaurant print shows the jeweler’s front next door about 18½ feet high, well above the 10 and 12 feet the maps of 1904 and 1913 print for its walls. The door is on the left and a broad display on the right. The striped canvas comes from the undated print and is shown in both comparisons. The 1898 map calls the earlier premises vacant. We keep one front from 1898 to 1913. The narrower cigar factory on the 1893 plan may be another building."
     },
     "market-111": {
+      "display": { "1893": "southShop", "1898": "southShop", "1904": "southShop" },
+      "siding": "clapboard", "paint": "#e3dac2", "trim": "#f0e9d8", "until": 1904,
       "cornice": { "1893": 20.8, "1898": 20.8, "1904": 20.8 },
       "sources": ["museum-siberian"],
-      "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
+      "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. The high transom has six lights and the upper wall is plain clapboard. The left half is beyond the edge of the photograph and repeats the right by guess. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
     },
     "main-425": {
       "storefront": [1893, 1898, 1904],
@@ -191,8 +197,16 @@
     },
     "f5-office-1": {
       "storefront": [1898, 1904],
+      "cornice": { "1898": 11.6, "1904": 11.6 },
+      "plainCornice": [1898, 1904], "noAwning": [1898, 1904],
+      "paint": "#e6dfcd", "trim": "#796653", "siding": "clapboard",
       "sources": ["museum-crowd"],
-      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small shop with a false front, a wide window and a door."
+      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small office with a plain false front, a wide window and a door. Its top is just above the ground-floor windows of the agency."
+    },
+    "main-528-529": {
+      "openYard": "s",
+      "sources": ["museum-lumber", "map-1898"],
+      "why": "The yard photograph shows a low, open shed with boards in the shade on the right. The 1898 plan has a longer, two-storey run of sheds backing onto Main. The model keeps that outline and opens the bays toward the lumber stacks. The heights of the loft and the roof overhang are estimates. The lower roof over the piles comes from the print."
     },
     "main-528": {
       "sources": ["museum-lumber"],
@@ -293,8 +307,10 @@
     },
     "f4-elevator-1": {
       "ridgeWithCupola": [1913, 1921], "singleSouthWindow": true,
+      "lettering": { "years": [1913, 1921], "text": "ISAAK GRAIN CO." },
+      "sources": ["life-1937", "isaak-plan", "map-1921", "jubilee-book"],
       "viewFrom": 116,
-      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The 1937 Life photograph and the surviving elevator both show one high window on the south side of the cupola. Its use in 1913 and 1921 is an estimate."
+      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The 1937 Life photograph and the surviving elevator both show one high window on the south side of the cupola. The model borrows the white lettering under the eaves from the 1937 photograph. The company incorporated in 1935. We don’t know when the name was painted on the building."
     },
     "main-310": {
       "inscription": "1892",

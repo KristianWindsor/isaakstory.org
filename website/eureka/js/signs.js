@@ -5,6 +5,7 @@ const STYLES = [
   { back: '#ece3cb', ink: '#3b2a1d' }, { back: '#2f3a33', ink: '#eadfc2' }, { back: '#e8dfc8', ink: '#7a2f22' }, { back: '#3a2b22', ink: '#e6d3a1' }, { back: '#dfd6bf', ink: '#2b3a4a' }, { back: '#6e2e24', ink: '#f0e4c6' },
 ];
 const FIXED = {
+  grain: { back: 'none', ink: '#fffae7', plain: true, cut: true, font: 'Arial, sans-serif' },
   painted: { back: '#efe4c9', ink: '#513727', plain: true, font: '"Arial Narrow", Arial, sans-serif' },
   script: { back: 'none', ink: '#493423', plain: true, cut: true, weight: 'normal', font: 'Georgia, serif' },
   metal: { back: '#cbc7b6', ink: '#8b8776', light: '#f3f0e2' }, white: { back: '#efeadb', ink: '#3a2f26' }, dark: { back: '#4b2a20', ink: '#f0e4c6' }, plow: { back: '#6c5a45', ink: '#f2ead6' }, awning: { back: '#6d736b', ink: '#f7f4ea', plain: true }, letters: { back: 'none', ink: '#f1ecdc', plain: true, cut: true }, stencil: { back: 'none', ink: '#1f1a16', plain: true, cut: true, font: '"Arial Narrow", "Helvetica Neue", Arial, sans-serif' } };

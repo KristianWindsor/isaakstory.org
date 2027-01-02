@@ -64,7 +64,15 @@ await withScripts(async load => {
     if (!same(drawn, state())) fail(`${here}: something moves without time passing`);
 
     /** Is this place inside a wagon or its team? */
-    const inWagon = (q, x, z) => { const a = x - q.x - q.dx * 3.7, b = z - q.z - q.dz * 3.7, idle = q.name === 'idle'; return Math.abs((idle ? x - q.x : a) * q.dx + (idle ? z - q.z : b) * q.dz) < (idle ? 5 : 9.6) && Math.abs(b * q.dx - a * q.dz) < 2.2; };
+    const inWagon = (q, x, z) => {
+      const a = x - q.x, b = z - q.z, along = a * q.dx + b * q.dz;
+      if (Math.abs(b * q.dx - a * q.dz) >= 2.2) return false;
+      // A saddle horse is centered on its mark. A buggy has one horse
+      // 6.4 feet ahead of the seat. Both are shorter than a farm team.
+      if (q.name === 'saddle') return Math.abs(along) < 4;
+      if (q.name === 'buggy') return along > -3.5 && along < 10.5;
+      return q.name === 'idle' ? Math.abs(along) < 5 : Math.abs(along - 3.7) < 9.6;
+    };
     const close = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
     let last = null;
     const watch = (hurry, crowded) => {

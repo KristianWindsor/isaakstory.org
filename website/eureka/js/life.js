@@ -240,7 +240,7 @@ export class Life extends THREE.Group {
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(m, cuts, town) {
     const { year } = this.survey, trees = [];
-    for (const { kind, at: [x, z], height, guard, arm, wide, lean, forks, bare, head = 1 } of town.pictured) {
+    for (const { kind, at: [x, z], height, guard, arm, diameter, wide, lean, forks, bare, head = 1 } of town.pictured) {
       const size = height[year];
       if (!size) continue;
       const y = this.h(x, z);
@@ -252,8 +252,8 @@ export class Life extends THREE.Group {
         trees.push([x, z]);
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
-        const thick = size * .55 / 32, wood = [.9, .82, .7];
-        m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
+        const thick = diameter ? diameter / 2 : size * .55 / 32, wood = [.9, .82, .7];
+        m.cylinder(x, z, y - 1, y + size, thick, diameter ? thick * .72 : size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
       } else if (kind === 'stack') { // a sheet-iron smokestack

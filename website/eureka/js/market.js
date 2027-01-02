@@ -1,6 +1,6 @@
 // Business fronts in the 11 July 1920 Aberdeen feature. Keep uncertain
 // identifications out of the lettering and the survey records.
-import { Frame, bounds, clockwise, rgb, shade, walls, LAYER as L } from './kit.js';
+import { Frame, Wall, bounds, clockwise, rgb, shade, walls, LAYER as L } from './kit.js';
 import { cornice, door, ledge, mutedPane, sash } from './carpentry.js';
 
 const along = (w, x, z) => (x - w.q[0]) * w.r[0] + (z - w.q[1]) * w.r[1];
@@ -125,9 +125,113 @@ function cornerBank(t, b) {
   }
 }
 
+/** Looking west at 109–111 Market. Measure from the south jamb of each
+ *  front, left to right in the Siberian Restaurant print. */
+function restaurantRow(t, info, w) {
+  const { lv, look, grade, cornice: top, display, b } = info;
+  const m = t.m, { trim } = look, y = lv.floor, len = w.len, dark = rgb(0x4a3629);
+  const restaurant = display === 'restaurant', north = display === 'northShop';
+  const rail = (a, c, h, thick, depth = .22) => w.block(m, a, c, y + h, y + h + thick, depth, L.paint, trim);
+  const light = (a, c, base, high, across, rows) => {
+    mutedPane(m, w, a, c, y + base, y + high, .07, .57, .78);
+    for (let i = 0; i <= across; i++) {
+      const s = a + i * (c - a) / across;
+      rail(s - .075, s + .075, base, high - base, .15);
+    }
+    for (let i = 0; i <= rows; i++) rail(a, c, base + i * (high - base) / rows - .065, .13);
+  };
+  const displayCase = (a, c, head, panes) => {
+    w.block(m, a, c, y, y + 1.8, .1, L.paint, trim);
+    w.quad(m, a + .45, c - .45, y + .32, y + 1.28, .12, L.paint, shade(trim, .78));
+    rail(a - .1, c + .1, 1.55, .25, .4);
+    light(a, c, 1.85, head, panes, restaurant ? 2 : 1);
+  };
+  // Keep the door set back between the two display cases.
+  const mid = restaurant ? 10.1 : len / 2, a = mid - (restaurant ? 3.1 : 1.8), c = 2 * mid - a;
+  const head = restaurant ? 10.65 : north ? 10.8 : 11.9;
+  w.quad(m, 0, len, lv.foot, y, 0, L.plank, trim);
+  const back = [w.plan(0), w.plan(len), w.plan(len - .04, -.58), w.plan(.04, -.58)];
+  m.prism(back, y + head, top - .8, L.clapboard, look.wallColor);
+  m.prism(back, top - .8, top, L.paint, trim);
+  cornice(m, w, 0, len, top, 1.15, 1, trim, { brackets: 0 });
+  rail(0, len, head, .38, .4);
+  for (const s of [0, len - .42]) rail(s, s + .42, 0, top - y - 1.2);
+  const hung = t.looks[b.id].awning;
+  if (north) {
+    w.quad(m, 0, len, y, y + head, 0, L.paint, trim);
+    door(m, w, 3.1, y, 2.8, 7.6, { trim, color: shade(trim, .76), transom: 2.3 });
+    t.steps(w, 3.1, lv);
+    displayCase(6.35, len - .7, 9.85, 1);
+    for (const s of [.65, 5.05]) for (const h of [.4, 3.95]) {
+      w.quad(m, s, s + .95, y + h, y + h + 3.15, .08, L.paint, shade(trim, .86));
+    }
+    if (hung.years.includes(t.year)) t.awning(w, .15, len - .15, grade + hung.top, null, hung);
+    return;
+  }
+  for (const [start, end] of [[0, a], [c, len]]) {
+    w.quad(m, start, end, y, y + head, 0, L.paint, trim);
+    if (!restaurant) {
+      displayCase(start + .55, end - .55, 6.5, 1);
+      light(start + .55, end - .55, 8.7, 11.45, 3, 2);
+    }
+  }
+  const inset = 2.6, entry = new Wall(w.plan(c, -inset), w.plan(a, -inset));
+  for (const wall of [new Wall(w.plan(a, -inset), w.plan(a)), new Wall(w.plan(c), w.plan(c, -inset))]) {
+    wall.quad(m, 0, inset, y, y + head, 0, L.paint, shade(trim, .7));
+  }
+  m.prism([w.plan(a), w.plan(c), w.plan(c, -inset), w.plan(a, -inset)], lv.foot, y, L.plank, trim);
+  w.block(m, a, c, y + head - .12, y + head, inset, L.plank, dark, -inset);
+  entry.quad(m, 0, entry.len, y, y + head, 0, L.paint, dark);
+  door(m, entry, entry.len / 2, y, entry.len - .8, 7.25, { trim, color: dark, transom: head - 7.75, double: restaurant });
+  t.steps(w, mid, lv, (c - a) / 2);
+  if (!restaurant) {
+    for (let s = .8; s < len; s += 3.6) rail(s, s + .2, top - y - 2.2, 1.6, .69);
+    return;
+  }
+  displayCase(.5, a - .25, 10, 2);
+  displayCase(c + .25, 20, 10, 2);
+  door(m, w, 22.1, y, 2.85, 7.5, { trim, color: shade(trim, .82), transom: 2.45 });
+  for (const center of [7.45, 17.15]) {
+    for (const side of [-1.36, 1.36]) {
+      sash(m, w, center + side, grade + 13.05, 2.42, 5.95, { trim, bars: 1, glass: 'shade' });
+    }
+    rail(center - 3.16, center + 3.16, grade + 19.36 - y, .23, .55);
+  }
+  // One post supports the projecting board above the walk.
+  const post = 11.95;
+  w.block(m, 7.1, 17.4, grade + 11.65, grade + 13.1, .24, L.paint, trim);
+  t.signs?.board(m, w, 7.15, 17.35, grade + 11.68, grade + 13.07, .26, 'RESTAURANT.', null, 'white');
+  const edge = w.plan(post, 10.35), inner = w.plan(post, 0);
+  m.beam(w.at(post, grade, 8.7), w.at(post, grade + 14.9, 8.7), .24, L.paint, rgb(0xdccca7));
+  for (const side of [-1, 1]) m.beam(w.at(post + side * 2.1, grade + .55, 8.7), w.at(post, grade + 3.65, 8.7), .24, L.weathered, trim);
+  for (const face of [new Wall(inner, edge), new Wall(edge, inner)]) {
+    face.block(m, 0, face.len, grade + 13.12, grade + 14.6, .11, L.paint, trim);
+    t.signs?.board(m, face, .04, face.len - .04, grade + 13.15, grade + 14.57, .13, 'RESTAURANT', null, 'white');
+  }
+  t.awning(w, .44, 20.2, grade + hung.top, null, hung);
+  // Canvas gathered between the uprights, with the ends hanging free.
+  const cloth = rgb(0xe7ddbf);
+  for (const [left, right] of [[.44, a], [a, c], [c, 20.2]]) {
+    const hem = (u, extra) => w.at(left + u * (right - left), grade + hung.edge - extra * Math.sin(Math.PI * u), hung.out - .08);
+    for (let i = 0; i < 10; i++) {
+      const u = i / 10, v = u + .1;
+      const fold = [hem(u, .6), hem(v, .6), hem(v, -.05), hem(u, -.05)];
+      m.face(fold, [[0, 0], [1, 0], [1, 1], [0, 1]], L.stucco, cloth);
+      m.beam(hem(u, .45), hem(v, .45), .085, L.paint, shade(cloth, .88));
+    }
+  }
+  for (const s of [.44, 20.2]) {
+    const inward = s < 1 ? 1 : -1;
+    const tip = [w.at(s, grade + 8.15, hung.out), w.at(s + inward * 2.3, grade + hung.edge, hung.out), w.at(s, grade + hung.edge, hung.out)];
+    if (inward < 0) tip.reverse();
+    m.face(tip, [[0, 0], [1, 1], [0, 1]], L.stucco, cloth);
+  }
+}
+
 /** Three shop fronts on the north card and the Bazaar on the south card.
  *  Keep the surveyed sides, roofs and back rooms from the ordinary shop builder. */
 export function shopDisplay(t, info, w, body, ridge) {
+  if (['northShop', 'southShop', 'restaurant'].includes(info.display)) return restaurantRow(t, info, w);
   const m = t.m, { display, lv } = info, y = lv.floor, len = w.len, mid = len / 2;
   const brick = display === 'bazaar', gabled = display === 'gable';
   const top = gabled ? body : brick ? info.grade + 26.5 : info.cornice;

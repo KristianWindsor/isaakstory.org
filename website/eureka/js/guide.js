@@ -357,7 +357,7 @@ export class Guide {
     const look = this.townData.looks[b?.id];
     const jubilee = look?.jubilee?.years.includes(year);
     const stands = look?.stands?.years.includes(year);
-    const fromPhoto = look?.marketFront?.[year] || look?.restaurant?.includes(year) || look?.onPosts?.includes(year) || look?.ridgeWithCupola?.includes(year);
+    const fromPhoto = look?.marketFront?.[year] || look?.display?.[year] || look?.openYard || look?.onPosts?.includes(year) || look?.ridgeWithCupola?.includes(year);
     if (measured) {
       const visit = b?.records?.includes('visit') && 'Street photographs from August 28, 2026 guide this model. The positions of doors and windows are approximate. Unseen details, people and vehicles are imagined.';
       d.append(note(place?.modernModel || visit || 'Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));

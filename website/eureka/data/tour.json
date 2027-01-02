@@ -199,7 +199,7 @@
       "photo": "grain-house",
       "text": "We’ve come west along Main to the tracks. It’s December 1913. [Solomon Isaak](/history/isaak-grain-company#solomons-elevator), David’s brother, built the tall elevator on the left in 1910. Life published this picture in 1937. Follow the tracks past the engine. That little building in the distance is our next stop.",
       "try": "What name can you read high above the freight cars?",
-      "found": "ISAAK GRAIN CO. runs across the wall just under the roof. We don’t know when the name went up, so the 1913 wall is plain.",
+      "found": "ISAAK GRAIN CO. The model borrows the lettering from this 1937 photograph. We don’t know when the name went up.",
       "ring": [0.12, 0.415, 0.186, 0.049],
       "loupe": [0.403, 0.072, 0.538],
       "next": "Go back to the depot in 1898",

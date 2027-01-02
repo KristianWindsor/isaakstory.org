@@ -1,6 +1,7 @@
 // Everything on the surveys that is not a building: railway, platforms, wagon ramps, stacks of lumber,
 // fences, hydrants, wells, the water tower, reservoir and tanks. Board walks are reconstruction.
 import { LAYER as L, Cuts, rgb, shade, clamp, lerp, centroid, bounds, clockwise, seeded, Frame, gridAngle, walls, area } from './kit.js';
+import { gable } from './carpentry.js';
 import { bulk, drum, post } from './things.js';
 
 const RAW = [1, 0.97, 0.92], TIE = [0.5, 0.42, 0.35], RUST = [0.42, 0.3, 0.24], STEEL = [0.62, 0.62, 0.64], GAUGE = 4.708;
@@ -51,6 +52,48 @@ function bumper(m, line, ground) {
 }
 
 const level = (poly, ground) => Math.max(...poly.map(([x, z]) => ground(x, z)));
+/** The low stack in front of the lumber-yard camera has separate rails
+ *  and courses of boards. Keep each stack together when struck. */
+function stackedBoards(m, f, ground, cuts) {
+  const frame = new Frame(gridAngle(f.poly), ...f.poly[0]), [a, b, c, d] = bounds(frame.poly(f.poly));
+  const y = level(f.poly, ground), rnd = seeded('planks-' + f.poly[0]);
+  const plank = (rect, base, high) => m.prism(frame.rect(rect), y + base, y + high, L.plank,
+    shade([1, .9, .73], rnd.range(.65, 1.08)), { bottom: true });
+  const layers = Math.ceil(f.height / .42), step = f.height / layers;
+  for (let i = 0; i < layers; i++) {
+    const bottom = i * step, top = bottom + step;
+    for (const u of [a + .5, c - 1.1]) plank([u, b, u + .6, d], bottom, bottom + step * .43);
+    const count = f.slats ? 6 : Math.max(2, Math.round((d - b) / 1.05));
+    for (let k = 0; k < count; k++) {
+      const width = f.slats ? .62 : (d - b) / count - .03, v = b + (d - b - width) * k / (count - 1);
+      plank([a + rnd.range(-.3, .25), v, c + rnd.range(-.3, .25), v + width], bottom + step * .43, top);
+    }
+  }
+  cuts.take(block(frame, [a, b, c, d], y, ground, f.height));
+}
+
+/** The nearby roof at the right edge of the yard print. Leave the
+ *  lumber beneath it as separate stacks, just as in the open yard. */
+function lumberCover(m, [west, north, east, south], ground, cuts) {
+  const f = new Frame(), rect = [west, north, east, south], y = level(f.rect(rect), ground);
+  const wood = rgb(0x86674e), eaves = 9, span = east - west, depth = south - north;
+  const peak = gable(m, f, rect, y + eaves, 'u', .62, {
+    roof: L.shingle, roofColor: rgb(0x998a75), edge: wood, soffit: shade(wood, .52),
+  }, { over: 1.2, rake: 1.4, ends: [false, false] });
+  const cover = block(f, rect, y, ground, peak - y);
+  cover.boxes = [[0, eaves + 1.4, 0, span, 3, depth]];
+  const yard = walls(f.rect(rect)).find(w => w.n[1] > .9);
+  yard.quad(m, 0, span, y, y + eaves, .1 - depth, L.batten, shade(RAW, .42));
+  for (const z of [north, south]) {
+    m.beam([west, y + eaves, z], [east, y + eaves, z], .52, L.weathered, RAW);
+    for (const x of [west, (west + east) / 2, east]) {
+      m.beam([x, ground(x, z) - .3, z], [x, y + eaves, z], .48, L.weathered, RAW);
+      cover.boxes.push([x - cover.x, eaves / 2, z - cover.z, .5, eaves, .5]);
+    }
+  }
+  cuts.take(cover);
+}
+
 const make = {
   platform(m, f, ground) { const y = level(f.poly, ground); m.prism(f.poly, y - 2, y + f.height, L.weathered, shade(RAW, 0.8), { topLayer: L.plank, topColor: [0.95, 0.92, 0.88], ao0: 0.5 }); },
   ramp(m, f, ground) {
@@ -59,6 +102,18 @@ const make = {
     for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ha = h[i], hb = h[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); m.face([[b[0], y - 1, b[1]], [a[0], y - 1, a[1]], [a[0], ha, a[1]], [b[0], hb, b[1]]], [[l, 0], [0, 0], [0, ha - y + 1], [l, hb - y + 1]], L.weathered, shade(RAW, 0.75), 0.7); if (low[i] !== low[(i + 1) % p.length]) m.beam([a[0], ha + 1.2, a[1]], [b[0], hb + 1.2, b[1]], 0.35, L.weathered, shade(RAW, 0.7)); }
   },
   pile(m, f, ground, rnd, cuts) {
+    if (f.boards) return stackedBoards(m, f, ground, cuts);
+    if (f.cover) lumberCover(m, f.cover, ground, cuts);
+    if (f.stacks) {
+      const frame = new Frame();
+      for (const [a, b, c, d, height] of f.stacks) {
+        const rect = [a, b, c, d], poly = frame.rect(rect), y = level(poly, ground);
+        const tint = shade(RAW, c < 945 ? .84 : .72);
+        m.prism(poly, y - .5, y + height, L.stack, tint, { topLayer: L.plank, ao0: .5 });
+        cuts.take(block(frame, rect, y, ground, height));
+      }
+      return;
+    }
     const y = level(f.poly, ground), what = f.what || 'lumber';
     if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); const fr = new Frame(gridAngle(f.poly), ...f.poly[0]); cuts.take(block(fr, bounds(fr.poly(f.poly)), y, ground, f.height, .3)); return; }
     // separate stacks inside the outline, with gaps to walk between

@@ -225,6 +225,12 @@ function elevator(t, b, rnd) {
     }
   }
   if (c.roof === 'hip') hip(m, f, cr, cTop, 0.6, style, { over: 0.7 }); else gable(m, f, cr, cTop, crown, 0.6, style, { over: 0.7 });
+  // The name in the 1937 view is painted on the south wall of the crib.
+  const lettering = t.looks[b.id]?.lettering;
+  if (lettering?.years.includes(t.year)) {
+    const south = list.find(w => w.n[1] > .9);
+    t.signs?.board(m, south, 1.2, south.len - 1.2, eave - 6, eave - 3, .12, lettering.text, null, 'grain');
+  }
   // track side: loading spout and a row of small doors; gable windows
   const [tx, tz] = [0.9629, -0.2698], [cx, cz] = centroid(main.poly), d = 0.9629 * (cx - 663) - 0.2698 * cz, sgn = d < 0 ? 1 : -1;
   for (const w of list) {
@@ -406,6 +412,44 @@ function framing(t, b) {
   { const a = along ? [r[0], mid] : [mid, r[1]], c = along ? [lerp(r[0], r[2], 0.62), mid] : [mid, lerp(r[1], r[3], 0.62)]; W(a, top, c, top, 0.17); }
 }
 
+/** The three stretches along Main share a back wall but step in and out
+ *  on the yard side. No one stretch spans the length of the shed. */
+function bowmanSheds(t, p, rnd, look) {
+  const m = t.m, f = new Frame(), { floor, foot } = t.level(p.poly, .25);
+  const wood = rgb(0x84654c), top = floor + 15, loft = floor + 8.3;
+  const style = { ...look, wall: L.batten, wallColor: wood, trim: wood, edge: wood, soffit: shade(wood, .55) };
+  const north = bounds(p.poly)[1];
+  const bays = t.shell(p.poly, foot, floor, top, style, { skip: w => w.n[1] > .9 });
+  for (const w of bays.filter(w => w.n[1] > .9)) {
+    const [x0, south] = w.plan(0), x1 = w.plan(w.len)[0], depth = south - north;
+    // Keep one ridge direction across all three sections.
+    gable(m, f, [x0, north, x1, south], top, 'u', .4, style, { over: 1.8, rake: .2 });
+    m.prism(f.rect([x0, north, x1, south]), foot, floor, L.plank, RAW);
+    m.prism(f.rect([x0, north, x1, south]), loft - .45, loft, L.plank, shade(RAW, .6), { bottom: true });
+    w.quad(m, 0, w.len, floor, top, .08 - depth, L.batten, shade(wood, .47));
+    for (const [s, dir] of [[0, 1], [w.len, -1]]) {
+      const edge = w.plan(s, -.06), end = w.plan(s, .08 - depth);
+      const inner = dir === 1 ? new Wall(end, edge) : new Wall(edge, end);
+      inner.quad(m, 0, inner.len, floor, top, .03, L.batten, shade(wood, .6));
+    }
+    const n = Math.round(w.len / 11), width = w.len / n;
+    for (let i = 0; i <= n; i++) {
+      const s = clamp(i * width, .28, w.len - .28);
+      post(m, ...w.plan(s, -.42), floor, top, wood, .3, true);
+      for (const k of [-1, 1]) if (i + k >= 0 && i + k <= n) {
+        m.beam(w.at(s, top - 2.6, -.42), w.at(s + k * 2.25, top - .35, -.42), .32, L.weathered, RAW);
+      }
+      if (i === n) continue;
+      for (const [base, max] of [[floor, 6.8], [loft, 5.5]]) {
+        const a = width * i + .65, end = a + width - 1.3, inset = rnd.range(.8, 3.2);
+        const pile = [w.plan(a, -inset), w.plan(end, -inset), w.plan(end, 1 - depth), w.plan(a, 1 - depth)];
+        m.prism(pile, base, base + rnd.range(2, max), L.stack, shade(RAW, rnd.range(.55, .88)), { topLayer: L.plank, ao0: .45 });
+      }
+    }
+    w.block(m, 0, w.len, top - .65, top, .45, L.weathered, RAW, -.55);
+  }
+}
+
 /** Long lumber shed, open toward its yard, with boards stacked in the bays. */
 function lumberShed(t, b, rnd) {
   const m = t.m, face = t.facing(b);
@@ -413,6 +457,10 @@ function lumberShed(t, b, rnd) {
     if (p.porch) { t.canopy({ ...b, form: 'warehouse' }, p, rnd, t.look(b, p, rnd)); continue; }
     const look = t.look(b, p, rnd), f = new Frame(gridAngle(p.poly), ...p.poly[0]), rects = rectangles(f.poly(p.poly)), lv = t.level(p.poly, 0.4), h = p.height || ((p.storeys || 1) >= 2 ? 18 : 13), top = lv.floor + h, r = rects[0], u = r[2] - r[0], v = r[3] - r[1], along = u > v ? 'u' : 'v';
     if (!look.masonry && look.wall !== L.corrugated) { look.wall = L.batten; look.wallColor = rnd.pick([rgb(0x8a4a38), rgb(0x9a8a74), rgb(0xa89a84)]); look.trim = rgb(0xe2dac6); }
+    if (t.looks[b.id]?.openYard === 's') {
+      bowmanSheds(t, p, rnd, look);
+      continue;
+    }
     // open side: whichever long side has the clearer yard, never the street front
     const list = walls(p.poly), long = list.filter((w) => w.len > Math.max(u, v) * 0.7), score = (w) => { let s = 0; for (const k of [0.2, 0.5, 0.8]) for (const d of [3, 12, 24]) if (!t.site.at(...w.plan(w.len * k, d))) s++; return s - 6 * Math.max(0, w.n[0] * face[0] + w.n[1] * face[1]); }, openSide = long.length > 1 ? long.reduce((a, w) => (!a || score(w) > score(a) ? w : a), null) : null;
     t.shell(p.poly, lv.foot, lv.floor, top, look, { skip: (w) => openSide && w.p === openSide.p || openSide && Math.abs(w.p[0] - openSide.p[0]) + Math.abs(w.p[1] - openSide.p[1]) < 0.01 });
