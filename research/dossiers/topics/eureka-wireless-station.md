@@ -35,7 +35,7 @@ The **second floor** comes from the Eureka Pioneer Museum’s typed exhibit labe
 | From left | Evidence for the identification |
 |---|---|
 | C. S. Suddarth | The label calls him superintendent. The town school history puts him in charge as principal from September 1913 to May 1916.[^display][^school] |
-| Henry Isaak | Henry on the label, Hank on the mount. [Solomon’s son Richard Henry](../people/solomon-isaak-1865.md#richard-henry-isaak) was known as Henry in Eureka. Jakob’s son Heinrich was also born in 1892. With no initials, occupation or parent on the label, leave the family-tree identity open.[^mount][^display][^henry] |
+| Henry Isaak | Henry on the label, Hank on the mount. [Solomon’s son Richard Henry](../people/solomon-isaak-1865.md#richard-henry-isaak) was known as Henry in Eureka. Jakob’s son Heinrich was also born in 1892. **Revised 31 December 2026:** the doctor’s stone at Zion names him “Richard H. (Hank),” and Albert’s cousin “Hank” of the sleigh ride is the same man, so I now identify the sitter as Richard Henry. Hank was a common short form of Henry, and Jacob’s son married in Eureka in 1915, so this favors him without proving it. See [his dossier](../people/richard-henry-isaak-1892.md#the-wireless-photograph).[^mount][^display][^henry] |
 | John Gardner | Back to the camera, as identified by the museum and Wik.[^display][^wik] |
 | Edward Isaak | At far right. The names, store and pairing with Gardner agree with the prewar license list and 1923–24 directories.[^display][^wik][^license][^last] |
 

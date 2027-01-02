@@ -19,7 +19,7 @@ Edith Allegra Isaak McBirney (1927–2020) was an American writer, illustrator a
 
 ## Above the store in Eureka
 
-Allegra was born in South Dakota on July 2, 1927, the younger daughter of [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch](eva-roesch-isaak-1900.md). Her sister Alice was six years older. The girls grew up in [Eureka](eureka-south-dakota.md), in the [apartment above the hardware store](mewing-isaak-hardware.md#the-home-upstairs) their grandfather [David Isaak](david-isaak-1860.md) had helped found.[^va][^eureka][^store][^shop]
+Allegra was born in South Dakota on July 2, 1927, the younger daughter of [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch](eva-roesch-isaak-1900.md). Her sister [Alice](alice-isaak-1921.md) was six years older. The girls grew up in [Eureka](eureka-south-dakota.md), in the [apartment above the hardware store](mewing-isaak-hardware.md#the-home-upstairs) their grandfather [David Isaak](david-isaak-1860.md) had helped found.[^va][^eureka][^store][^shop]
 
 ![A group stands outside the two-story Mewing and Isaak store beside a stairway leading upstairs](../img/photos/1892-eureka-hardware-store.jpg)
 

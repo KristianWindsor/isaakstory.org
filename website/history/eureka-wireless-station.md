@@ -17,7 +17,7 @@ Isaak worked as a clerk in his father’s store. Gardner managed the local offic
 
 ![Four men seated around a wireless set beneath a Eureka pennant](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg)
 
-*The wireless room on the second floor of the store, about 1914. From left, school principal C. S. Suddarth, Henry Isaak, John Gardner and Edward Isaak. Eureka Pioneer Museum, no. 95.[^photo][^wik]*
+*The wireless room on the second floor of the store, about 1914. From left, school principal C. S. Suddarth, [Henry Isaak](richard-henry-isaak-1892.md), John Gardner and Edward Isaak. Eureka Pioneer Museum, no. 95.[^photo][^wik]*
 
 The station’s aerial tower stood 110 feet high. Edward’s brother [Albert](albert-isaak-1887.md) helped hoist a large light bulb up the tower. People told the Isaaks they could see the light from Bowdle.[^clipping]
 

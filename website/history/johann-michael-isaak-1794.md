@@ -2,7 +2,7 @@
 tree: c58
 aliases: Michel Isaak
 facts:
-  Spouse: "[Anna Elisabeth Thum](#anna-elisabeth-and-georg-roloff)"
+  Spouse: "[Anna Elisabeth Thum](anna-elisabeth-thum-1799.md)"
   Children: 4 known
   Family: Older brother of [Karl Isaak](karl-isaak-1796.md)
 ---
@@ -20,7 +20,7 @@ The Isaaks came to Bessarabia with the settlers from around [Pabianice](pabianic
 
 ## Family in Kulm
 
-Michel married Anna Elisabeth Thum in about 1818.[^flegel] The birthplace in her death record, read as *Togarkle* or *Toperkle* in Prussia, has not been identified.[^thum]
+Michel married [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md) in about 1818.[^flegel] The birthplace in her death record, read as *Togarkle* or *Toperkle* in Prussia, has not been identified.[^thum]
 
 | Child | Born | Later life |
 |---|---|---|
@@ -35,17 +35,7 @@ Michel died in August 1831. Flegel gives August 3 and another family history Aug
 
 ## Anna Elisabeth and Georg Roloff
 
-On October 18, 1831, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md) who had three young children.[^roloff] Her son Gottlieb was ten months old. Georg was born in Poland in about 1797 and belonged to house no. 21 in Kulm.[^georg]
-
-Georg and Anna Elisabeth had three sons:
-
-- **Samuel**, born December 11, 1832
-- **Johann Friedrich**, born February 16, 1835
-- **Georg Adam**, born April 6, 1837
-
-The two families stood as godparents for each other’s children. Georg was a godfather to Karl Isaak’s son Carl in February 1832 and Anna Elisabeth a godmother to Karl’s daughter Justine, born in January 1837. That April a Karl Isaak was godfather to Georg Adam.[^births] The Isaaks and Roloffs shared a household number in the censuses of 1835 and 1850.[^households]
-
-Anna Elisabeth died on August 9, 1837, aged 38, four months after the birth of Georg Adam.[^thum] On September 30 Georg married Karoline Schimke, who was eighteen. Their children were born between 1839 and 1862.[^georg] Karoline died in 1864, and in December 1865 Georg married a widow, Dorothea Marks.[^marks] He died in Kulm on May 3, 1881, at the age of 84.[^georg]
+On October 18, 1831, [Anna Elisabeth](anna-elisabeth-thum-1799.md) married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md) who had three young children.[^roloff] They had three sons before she died in 1837, at the age of 38.[^thum] The Isaaks and Roloffs shared a household number in the censuses of 1835 and 1850, and Michel’s son Christian grew up in his stepfather’s house.[^households]
 
 ## Descendants
 
@@ -67,8 +57,6 @@ Karl’s wife, Wilhelmina, was a daughter of Christian Roloff.[^groom] They had 
 [^johnson]: Diane Johnson, [“My Ahnentafel,”](https://diane-johnson.blogspot.com/2009/01/my-ahnentafel-21-generations.html) 2009, no. 120.
 [^report]: “Community Report of 1848,” [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/kulm-community-homeland-book.md)
 [^roloff]: Index of [Kulm marriages, 1824–32](https://www.blackseagr.org/pdfs/st-petes/kulm-marr-1824-1832.pdf), Black Sea German Research, and [Bessarabian marriages, 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Odessa Digital Library, “Roloff, Georg,” and [births, 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), “Roloff,” Tarutino. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#marriages)
-[^georg]: Odessa Digital Library, Bessarabian [marriages, 1833–39](https://www.odessa3.org/collections/stpete/bess/link/bess183m.txt), births, [1833–39](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), and deaths, [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt) and [1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), “Roloff.” Dale Wahl, [Bessarabian index](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), “Roloff Georg,” Kulm. · [Research notes](../../research/dossiers/people/georg-roloff-1797.md)
-[^marks]: Drefs, *Tarutino, Bessarabia Marriages 1841–1900*, [p. 50](https://www.blackseagr.org/pdfs/st-petes/tarutino%20marriages%201841-1900.pdf#page=50), December 19, 1865. · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#4-dorothea-marks-a-widow)
 [^households]: Germans from Russia Heritage Society, Kulm census indexes, [1835](https://www.grhs.org/store/census-d/kulm35.html) and [1850](https://www.grhs.org/store/census-d/kulm50.html). · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#a-shared-page-with-christian-isaak)
 [^grandchildren]: Black Sea German Research, Kulm births, [1840s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), [1850s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf#page=10), [1860s](https://blackseagr.org/pdfs/st-petes/kulm-births-186x.pdf#page=9) and [other years](https://www.blackseagr.org/pdfs/st-petes/kulm-births-misc.pdf), under Isaak. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births) · [Research notes](../../research/dossiers/people/johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff)
 [^eigenheim]: Eigenheim deaths, [1874](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), nos. 9 and 10, and [1882](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), no. 4, Odessa Digital Library. · [Research notes](../../research/dossiers/people/johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff)

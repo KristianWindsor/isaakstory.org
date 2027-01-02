@@ -72,10 +72,10 @@ Two of the twelve children, both boys, died in Russia.[^obituary] One, Simon, li
 
 | Child | Life |
 |---|---|
-| Regina | February 7, 1856 – December 12, 1921. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
-| Jacob | December 7, 1858 – November 17, 1920. Married Katharina Almer and farmed near Mound City and Pollock, South Dakota |
+| [Regina](regina-isaak-klein-1856.md) | February 7, 1856 – December 12, 1921. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
+| [Jacob](jacob-isaak-1858.md) | December 7, 1858 – November 17, 1920. Married Katharina Almer and farmed near Mound City and Pollock, South Dakota |
 | [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
-| Daniel | May 11, 1862 – October 18, 1928. Homesteaded in Mercer County and later carried the mail from Jewell to Ashley, North Dakota[^mail] |
+| [Daniel](daniel-isaak-1862.md) | May 11, 1862 – October 18, 1928. Homesteaded in Mercer County and later carried the mail from Jewell to Ashley, North Dakota[^mail] |
 | [Solomon](solomon-isaak-1865.md) | February 28, 1865 – December 29, 1941. Farmed in Mercer County, then dealt in grain in Eureka |
 | Wilhelmine | About 1866 – January 9, 1899. Married Samuel Sprecher, a doctor |
 | [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |

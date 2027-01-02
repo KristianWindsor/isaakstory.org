@@ -30,7 +30,7 @@ places:
 
 # Solomon Isaak and his family
 
-Last researched 2026-12-29.
+Last researched 2026-12-29. The findings of 31 December on Richard Henry are in [his own dossier](richard-henry-isaak-1892.md).
 
 Solomon Isaak was thirteen when he crossed the Atlantic in 1878 with his parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz. In Dakota Territory he helped find the family’s next farm. Later, his willingness to leave it helped Gottlieb decide to join Solomon’s older brother David in Eureka. Solomon invested in the family store that David’s son **Albert** would one day manage.[^ship][^kin][^scouts][^business][^allegra][^albert30]
 
