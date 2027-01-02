@@ -1,7 +1,7 @@
 // The ambient figures share instanced meshes. Only the visitor's own ride
 // needs separate parts for steering, suspension or the four legs of a horse.
 import * as THREE from 'three';
-import { Figure, figure, wheelFigure, person, RIGS, loft } from './figures.js';
+import { Figure, figure, wheelFigure, person, RIGS, loft, detail } from './figures.js';
 import { clamp, smooth, LAYER, rgb } from './kit.js';
 import { air } from './materials.js';
 
@@ -91,7 +91,9 @@ export class Mount extends THREE.Group {
     super();
     this.life = life;
     const material = life.plain, car = ride.car;
+    detail.fine = true; // the visitor's own horse is seen close up
     const m = figure(car ? 'auto' : 'saddle', false);
+    detail.fine = false;
     this.body = mesh(m, material, ride.actor.own);
     this.add(this.body);
     const rider = new Figure();
