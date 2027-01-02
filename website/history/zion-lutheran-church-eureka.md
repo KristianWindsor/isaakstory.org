@@ -34,6 +34,12 @@ It was a plain wooden building at Main and Fourth, about 28 by 40 feet, with a s
 
 [Heinrich Reinhardt](heinrich-reinhardt.md) became pastor in 1893 and stayed for twenty years. Eureka was the end of the railroad, and immigrants arrived by the trainload. One Sunday he found the church crowded with strangers who had come to give thanks for a safe journey.[^reinhardt] Zion had grown enough by 1896 to become a parish of its own.[^1937] For 1904 Reinhardt reported twenty-nine births, eight deaths and six weddings.[^report] Wings were added in 1907 and 1908, giving the church the shape of a cross.[^1937][^maps]
 
+![A wooden church with a tall spire and a side wing behind a picket fence, and a low house with a hipped roof at the left](../img/photos/1910s-zion-lutheran-church-and-parsonage.jpg)
+
+*Zion with its wings and the old parsonage at the left, between 1908 and 1910. Photograph postcard marked PH, [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/zionlutheraneurekaOld.jpg). [In the 3D model](/eureka/#1913/photo/zion-wings).*
+
+The parsonage had stood east of the church since 1902. In 1910 the congregation sold it to the Lutheran college as a home for one of the instructors and built a new one in its place.[^1937][^1964]
+
 ## Music
 
 Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’s daughter Regina, to read music. Klein became the church’s organist and choir leader.[^klein] David’s daughter [Josephine Isaak](josephine-isaak-1885.md), a music teacher, began playing the organ at Zion about 1903. The congregation honored her for forty-five years of service in 1948.[^1964]

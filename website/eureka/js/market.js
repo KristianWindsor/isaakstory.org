@@ -3,6 +3,8 @@
 import { Frame, bounds, clockwise, rgb, walls, LAYER as L } from './kit.js';
 import { cornice, door, ledge, sash } from './carpentry.js';
 
+const along = (w, x, z) => (x - w.q[0]) * w.r[0] + (z - w.q[1]) * w.r[1];
+
 /**
  * 229 Market, the brick bank of 1907, measured on the postcard of about 1910 (`german-bank` in views.json).
  * Openings are in feet along each street from the corner of Main and Market, and heights in feet above the sidewalk there.
@@ -139,9 +141,13 @@ export function marketBuilding(t, b, rnd, kind) {
   m.prism(f.rect(r), top - .6, top, L.composition, [.78, .76, .73]);
   for (const w of list) cornice(m, w, 0, w.len, top, 1.2, .75, trim, { brackets: 0 });
   if (kind === 'arches') {
-    entrance(front, front.len / 2);
-    for (const s of [3.7, front.len / 2, front.len - 3.7]) {
-      if (s !== front.len / 2) window(front, s, 3.5, 4.2, 6.1, 2);
+    // Three arches, the middle one over the entrance. Where the front is shared with the next building, as in 1921,
+    // `archSpan` in looks.json gives its two ends, and each building draws the arches that fall on its own wall.
+    const span = t.looks[b.id]?.archSpan?.[t.year], [s0, s1] = span ? span.map(([x, z]) => along(front, x, z)).sort((a, c) => a - c) : [0, front.len], mid = (s0 + s1) / 2;
+    if (mid >= 0 && mid < front.len) entrance(front, mid);
+    for (const s of [s0 + 3.7, mid, s1 - 3.7]) {
+      if (s < 0 || s >= front.len) continue;
+      if (s !== mid) window(front, s, 3.5, 4.2, 6.1, 2);
       const point = i => front.at(s + 2.45 * Math.cos(i * Math.PI / 12), y + 10 + 2.45 * Math.sin(i * Math.PI / 12), .22);
       const arc = Array.from({ length: 13 }, (_, i) => point(i));
       m.face(arc, arc.map(() => [0, 0]), L.paint, dark);

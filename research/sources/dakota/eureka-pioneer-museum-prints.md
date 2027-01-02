@@ -27,6 +27,7 @@ related:
   - "eureka-1887-1937.md: the jubilee book, with halftones of ten of these pictures on pp. 24, 34, 71, 107, 113, 153, 204, 205, 229 and 267, and of the other exposure of the Presbyterian church on p. 199."
   - "eureka-grain-market-1893.md: the whole 1891 bandstand view, printed in 1893, of which the album print is a part."
   - "eureka-market-street.md: smaller copies of the Siberian Restaurant mount and the 1920 creamery picture."
+  - "eureka-photographs-museum-and-county-library.md: twelve more pictures from the same museum collection and the county library, with pp. 6, 11 and 13 of the same album."
   - "eureka-primary-wheat-market-1898.md: the grain buyers, printed in February 1898."
   - "eureka-south-dakota-northwestern-miller-1900.md: oval halftones of the farmers unloading wheat and of the 1891 bandstand view, printed in February 1900."
   - "eureka-views.md: the earlier copy of the hardware-store interior and the CardCow copy of the Main Street postcard."

@@ -118,52 +118,92 @@ export function eurekaBank(t, b, rnd) {
   t.steps(side, along(side, 278, r[1]), { floor: up(1.2) }, 1.6);
 }
 
+/** The frame German Bank of 1891 at 201 Market, measured from the museum's photograph of its corner and checked
+ *  against the crowd at Main and Market. Heights are feet above the ground at the corner door. */
 export function bank(t, b, rnd) {
-  const m = t.m, [main, rear] = b.parts, lv = t.level(main.poly, .88), y = lv.floor;
-  const german = b.faces === 'w';
-  const look = { ...t.look(b, main, rnd), wallColor: rgb(german ? 0xe5dfcf : 0xd9ceb0), trim: rgb(german ? 0x495547 : 0x554338) };
-  const top = y + (main.height || main.height_from[1]);
-  const list = t.shell(main.poly, lv.foot, y, top, look);
-  const entry = list.find(w => Math.abs(w.n[0]) > .5 && w.n[1] < -.5), c = entry.len / 2;
-  const [x0, z0, x1, z1] = bounds(main.poly);
-  const north = list.find(w => w.n[1] < -.9);
-  const market = list.find(w => w.p[0] === (german ? x0 : x1) && Math.abs(w.n[0]) > .9);
-  // The small south projection lies outside the convex main roof.
-  const south = Math.max(market.p[1], market.q[1]);
-  const roof = main.poly.filter(([x, z]) => z < south || x === x0 || x === x1);
-  m.prism(roof, top - .25, top, L.tin, [.82, .82, .8]);
-  if (z1 > south) {
-    const xs = main.poly.filter(([, z]) => z === z1).map(([x]) => x);
-    m.prism(f.rect([Math.min(...xs), south, Math.max(...xs), z1]), top - .25, top, L.tin, [.82, .82, .8]);
+  const m = t.m, [main] = b.parts, lv = t.level(main.poly, 1.9), corner = w => Math.abs(w.n[0]) > .5 && w.n[1] < -.5;
+  const entry = walls(main.poly).find(corner), g = t.ground(...entry.plan(entry.len / 2, 1)), up = h => g + h;
+  const white = rgb(0xf1ede2), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xebe6d9), trim: white };
+  const list = t.shell(main.poly, lv.foot, lv.floor, up(20.3), look, { base: L.clapboard });
+  const [x0, z0] = bounds(main.poly);
+  const north = list.find(w => w.n[1] < -.9), market = list.find(w => w.p[0] === x0 && w.n[0] < -.9), chamfer = list.find(corner);
+  m.prism(main.poly, up(20.05), up(20.3), L.tin, [.8, .8, .78]);
+  // A bracketed cornice and a plain frieze run round both fronts and the corner.
+  for (const w of [north, chamfer, market]) {
+    cornice(m, w, 0, w.len, up(21.3), 1.9, 1.1, white, { brackets: 2.3 });
+    w.block(m, 0, w.len, up(18.6), up(19.1), .2, L.paint, white);
   }
-  for (const w of [market, entry, north]) {
-    cornice(m, w, 0, w.len, top + 1.6, 1.7, .94, look.trim, { brackets: 3 });
-    w.block(m, 0, w.len, top - .1, top + 1, .22, L.paint, look.trim);
-    if (w !== entry) {
-      // A single sash and a pair on the Bank of Eureka's Market wall.
-      const positions = w === market && !german ? [3.6, w.len - 7.1, w.len - 3.7] : spaced(w.len, 8.2, 4.2);
-      for (const s of positions) sash(m, w, s, y + 2.4, 2.65, 5.9, { trim: look.trim, bars: 1, glass: 'shade' });
+  for (const w of list) if (w !== north && w !== chamfer && w !== market) w.block(m, 0, w.len, up(19.9), up(20.5), .2, L.paint, white);
+  // Diagonal boards close the wall under the windows, down to the walk.
+  for (const w of [north, market]) {
+    const y0 = up(.7), y1 = up(4.5), uv = [[0, y0], [w.len, y0], [w.len, y1], [0, y1]].map(([a, c]) => [(a + c) * .7, (c - a) * .7]);
+    w.quad(m, .4, w.len - .4, y0, y1, .06, L.clapboard, shade(white, .97), 1, uv);
+    w.block(m, .4, w.len - .4, y1, y1 + .3, .14, L.paint, white);
+  }
+  const window = (w, s) => sash(m, w, s, up(4.9), 3.1, 4.4, { trim: white, bars: 1, glass: 'shade' });
+  for (const x of [428.5, 419.9, 411.1]) window(north, along(north, x, z0));
+  for (const z of [64.6, 70]) window(market, along(market, x0, z));
+  // The corner: pilasters, a narrow window beside the door, a tall panel with a diamond, and over the cornice
+  // a pediment dated 1891 with a roundel. The steps rise about two feet from the walk.
+  const s = (x, z) => along(chamfer, x, z);
+  for (const [a, c] of [[0, .75], [chamfer.len - .75, chamfer.len]]) chamfer.block(m, a, c, lv.floor, up(18.6), .35, L.paint, white);
+  sash(m, chamfer, s(403.7, 52.2), up(5.2), 1.6, 3.2, { trim: white, bars: 1, glass: 'dark' });
+  door(m, chamfer, s(401.9, 54), lv.floor, 2.8, 7.2, { trim: white, color: rgb(0x3a2c23), transom: 1.6 });
+  t.steps(chamfer, s(401.9, 54), lv, 2.2);
+  chamfer.block(m, 1, chamfer.len - 1, up(12.4), up(18.3), .12, L.paint, shade(white, .96));
+  const cap = new Frame(Math.atan2(chamfer.r[1], chamfer.r[0]), ...chamfer.plan(chamfer.len / 2, .3)), half = chamfer.len / 2 + .2;
+  m.prism(cap.rect([-half, -.5, half, .5]), up(21.3), up(24.4), L.paint, white);
+  gable(m, cap, [-half, -.5, half, .5], up(24.4), 'v', 2.1 / half, { ...look, roof: L.paint, roofColor: white, edge: white, wall: L.paint, wallColor: white, barge: true }, { over: .35, rake: .3 });
+  const face = walls(cap.rect([-half, -.5, half, .5])).find(w => w.n[0] * chamfer.n[0] + w.n[1] * chamfer.n[1] > .9);
+  face.block(m, 0, face.len, up(22.2), up(22.6), .35, L.paint, white);
+  t.signs?.board(m, face, .6, face.len - .6, up(22.75), up(24.2), .06, '1  8  9  1', null, 'white');
+  m.cylinder(...face.plan(face.len / 2, .1), up(24.9), up(25.5), .32, .32, 10, L.paint, shade(white, .8));
+  m.cylinder(...cap.from(0, 0), up(26.3), up(28.2), .05, .04, 6, L.paint, dark);
+  // The name stands on the cornice of the Main Street front, as in both pictures.
+  const [from, to] = [431.6, 411.2].map(x => along(north, x, z0));
+  north.block(m, Math.min(from, to), Math.max(from, to), up(21.3), up(24.5), .2, L.paint, rgb(0x2f2a25));
+  t.signs?.board(m, north, Math.min(from, to) + .2, Math.max(from, to) - .2, up(22.4), up(24.3), .22, 'GERMAN BANK', null, 'letters');
+}
+
+/** Mitschrich & Marcks and the Eureka Collection Agency, two joined two-storey fronts at 426 and 427 Main, measured
+ *  from the museum's photograph taken across Main. Heights are feet above the walk, which is 0.6 above the ground.
+ *  Each front keeps its own map's outline. The 1893 map draws the two as one building, divided here where the later maps divide it. */
+export function agency(t, b, rnd) {
+  const main = b.parts[0], [x0, z0, x1, z1] = bounds(main.poly), rect = (a, c) => [[a, z0], [c, z0], [c, z1], [a, z1]];
+  const halves = b.id === 'main-426' && x1 > 470 ? [[x0, 462.1], [462.1, x1]] : [[x0, x1]];
+  for (const [a, c] of halves) agencyFront(t, b, rnd, a < 462, rect(a, c));
+  const lv = t.level(main.poly, .9), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim: rgb(0xa89a82) };
+  for (const p of b.parts.slice(1)) t.wing({ b, main, look, lv, top: lv.floor + 17, face: t.facing(b), rnd }, p);
+}
+function agencyFront(t, b, rnd, west, plan) {
+  const m = t.m, [x0, z0, x1] = bounds(plan);
+  const g = t.ground((x0 + x1) / 2, z0), up = h => g + .6 + h, lv = t.level(plan, .9);
+  const trim = rgb(0xa89a82), look = { ...t.look(b, b.parts[0], rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim };
+  const list = t.shell(plan, lv.foot, lv.floor, up(17.05), look);
+  const front = list.find(w => w.n[1] < -.9), at = x => along(front, x, z0);
+  m.prism(plan, up(16.8), up(17.05), L.tin, [.78, .78, .76]);
+  for (const w of list) if (w !== front) w.block(m, 0, w.len, up(16.5), up(17.05), .15, L.paint, trim);
+  // One deep cornice runs across both fronts. Over the east front it juts past the corner.
+  const [s0, s1] = [at(x1), at(x0)].sort((a, c) => a - c);
+  cornice(m, front, s0 - (west ? 0 : 1.1), s1, up(18.5), 1.45, 1.2, trim, { brackets: 0 });
+  for (const [a, c] of [[s0, s0 + .45], [s1 - .45, s1]]) front.block(m, a, c, lv.floor, up(17.05), .12, L.paint, trim);
+  const window = (x, wide) => sash(m, front, at(x), up(10.9), wide, 5.55, { trim, bars: 1, glass: 'shade' });
+  if (west) {
+    for (const x of [457.65, 453.5]) window(x, 2.6);
+    if (t.year >= 1898) { // the sign in both photographs, which are later than the map of 1893
+      front.block(m, at(461.4), at(449.6), up(18.5), up(19.9), .3, L.paint, rgb(0xe8e1cf));
+      t.signs?.board(m, front, at(461.2), at(449.8), up(18.55), up(19.85), .31, 'MITSCHRICH & MARCKS', null, 'white');
+      t.signs?.board(m, front, at(458.6), at(452.7), up(9.4), up(10.6), .02, 'EUREKA', null, 'stencil');
+      t.signs?.board(m, front, at(460.6), at(450.4), up(8.05), up(9.2), .02, 'COLLECTION AGENCY.', null, 'stencil');
     }
+    sash(m, front, at(457.65), up(1.4), 5.4, 6.1, { trim, bars: 2, glass: 'goods' });
+    door(m, front, at(452.15), up(0), 2.5, 7.36, { trim, color: rgb(0x2e241d) });
+  } else {
+    for (const x of [470.2, 465.1]) window(x, 2.45);
+    sash(m, front, at(465.9), up(1.4), 7.3, 6.5, { trim, bars: 2, glass: 'goods' });
+    door(m, front, at(471.4), up(0), 2.2, 7.4, { trim, color: rgb(0x5a4a3b), transom: 1.3 });
   }
-  door(m, entry, c, y, 3.6, 7.3, { trim: look.trim, transom: 1.65 });
-  if (german) {
-    // The pediment faces the intersection. Leave the indistinct date off.
-    const cap = new Frame(Math.atan2(entry.r[1], entry.r[0]), ...entry.plan(c, -1.4));
-    const crest = [-c, -1.6, c, 1.6];
-    m.prism(cap.rect(crest), top, top + 3, L.paint, cream);
-    gable(m, cap, crest, top + 3, 'v', .52, { ...look, edge: dark, wall: L.paint, wallColor: cream, barge: true }, { over: .3, rake: .36 });
-    for (const s of [1.3, entry.len - 1.3]) entry.block(m, s - .23, s + .23, y, top - .1, .44, L.paint, look.trim);
-    entry.block(m, c - 3, c + 3, y + 9.8, y + 10.4, .54, L.paint, look.trim);
-    t.signs?.board(m, north, north.len - 10, north.len - 1, top - .12, top + 1.55, 1.01, 'BANK', null, 'dark');
-    return;
-  }
-  if (b.kind === 'bank') t.signs?.board(m, north, 1.5, 17.5, y + 9.6, y + 11.35, .17, 'BANK OF EUREKA', null, 'dark');
-  const [x, z] = entry.plan(c, -3);
-  m.cylinder(x, z, top, top + 13, .16, .09, 8, L.paint, dark);
-  for (const [u, v] of [[x1 - 1, z0 + 9], [x1 - 9, z0 + 1], [x1 - 8, z0 + 8]]) {
-    m.beam([u, top, v], [x, top + 6.5, z], .16, L.paint, dark);
-  }
-  t.wing({ b, main, look, lv, top, face: t.facing(b), rnd }, rear);
+  t.steps(front, at(west ? 452.15 : 471.4), { floor: up(0) }, 1.5);
 }
 
 /** Frey and Straub's furniture store, p. 34: two mirrored shops under one cornice. Heights are feet above the street.

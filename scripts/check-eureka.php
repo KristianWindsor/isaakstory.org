@@ -168,8 +168,8 @@ function onCar(array $view): bool {
     return false;
 }
 foreach (townData('town')['pictured'] as $item) {
-    checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard'], true) && numbers($item['at'], 2) && !empty($item['why']) && in_array($item['forks'] ?? 4, range(3, 7), true)
-        && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
+    checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard', 'stack'], true) && numbers($item['at'], 2) && !empty($item['why']) && in_array($item['forks'] ?? 4, range(3, 7), true)
+        && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole, lamp or stack from a photograph');
     foreach (['wide', 'guard', 'head', 'arm'] as $size) {
         checkEureka(!isset($item[$size]) || ((is_int($item[$size]) || is_float($item[$size])) && $item[$size] > 0), "Invalid $size on a {$item['kind']} from a photograph");
     }
