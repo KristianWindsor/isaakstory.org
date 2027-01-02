@@ -341,7 +341,10 @@ export class Life extends THREE.Group {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first, pins);
     }
-    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); run([[388, 60], [388, 800]], 134, 26, 1); }
+    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); if (survey.year === 1913) run([[388, 60], [388, 800]], 134, 26, 1); }
+    // The card of Market Street looking north, compared with 1921, has no poles on the east curb south of Main.
+    // Market Street looking south, compared with 1913: three tall poles on the west curb north of Main, about 98 feet apart.
+    if (survey.year === 1913) run([[342, -266], [342, -69]], 98.5, 30, 2);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */

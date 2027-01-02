@@ -148,15 +148,26 @@
       "sources": ["german-bank"],
       "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
     },
-    "market-240-241": {
-      "cornice": { "1893": 18.3, "1898": 18.3, "1904": 18.3, "1913": 18.3, "1921": 18.3 },
+    "market-237": {
+      "cornice": { "1898": 20.5, "1904": 20.5, "1913": 20.5, "1921": 20.5 },
+      "fronts": { "1921": [1] },
       "sources": ["county-market-north"],
-      "why": "The card of Market Street looking north shows the two fronts of this store about 18 feet high, where the maps print 12 for its walls. The store at 241 is on every map and the one at 240 joins it in 1898, so the fronts keep this height in every year."
+      "why": "The card of Market Street looking north shows the front of this store, the second on the left, about 20½ feet high, where the maps print 10 to 14 for its walls. The store stands on every map from 1898, so the front keeps this height. In 1921 the map draws it in two parts, and the card shows one front across both."
+    },
+    "market-240-241": {
+      "cornice": { "1893": 20, "1898": 20, "1904": 20, "1913": 20, "1921": 20 },
+      "sources": ["county-market-north"],
+      "why": "The card of Market Street looking north shows the two fronts of this store about 20 feet high, where the maps print 12 for its walls. The store at 241 is on every map and the one at 240 joins it in 1898, so the fronts keep this height in every year."
     },
     "market-16": {
-      "sign": { "years": [1898], "wall": "n", "high": 2, "text": "EUREKA SEPARATOR CREAMERY CO." },
+      "sign": { "years": [1898], "wall": "n", "high": 3.1, "text": "EUREKA SEPARATOR CREAMERY CO." },
       "sources": ["mehlhaff-11"],
       "why": "The photograph on p. 11 of Lillian Mehlhaff’s album shows the name on a board along the top of the front. By February 1904 the building was Redwing’s creamery, so the board is shown only in 1898."
+    },
+    "f5-office-1": {
+      "storefront": [1898, 1904],
+      "sources": ["museum-crowd"],
+      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small shop with a false front, a wide window and a door."
     },
     "main-528": {
       "pitch": 0.93,
