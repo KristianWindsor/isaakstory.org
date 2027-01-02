@@ -153,6 +153,8 @@ The fire insurance maps and two photographs give enough for a good model.[^sanbo
 
 **So the golden wedding of December 1904 was held in the small church**, before the wings. The map of February 1904 still shows stove heat and oil lamps. About 200 people went on to supper, and the report says the church was full to the last seat.
 
+**The church with its wings.** A photograph postcard marked PH, in the McPherson County photo library, shows the spire, the west wing with a pair of tall pointed windows in its end, a white picket fence along Main and, at left, a low house with a hipped roof. That house fits the old parsonage, moved east of the church in 1902 and sold to the college in 1910, so the card dates from 1908–10. The card of the water tank carries the same mark. In the model only the west wing gets the pair of pointed windows, because the card doesn’t show the east one. Its camera and what it changed in the model are in the [Eureka dossier](eureka-south-dakota.md#twelve-museum-and-county-photographs).[^wings-card]
+
 Camera positions for both early photographs are in the [Eureka dossier](eureka-south-dakota.md#cameras-matched-to-the-jubilee-book). A third picture, of the Reformed church on [p. 199](../../sources/dakota/eureka-1887-1937.md), probably shows Zion behind it.
 
 The 1964 history says it cost $1,000, and the 1987 book less than that. It was sold for $600 to Karl Silver in March 1926 instead of being pulled down.[^h1964] What he did with it is unknown.
@@ -281,6 +283,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^mission-1905]: *Die Eureka Post*, 4 October 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-10-04/ed-1/?sp=4), “Das am Sonntag im großen Stadthaus Saale abgehaltene Missionsfest”, out of focus.
 [^paint-1905]: *Die Eureka Post*, 14 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-14/ed-1/?sp=5), “Die deutsche lutherische Kirche ist frisch angestrichen worden.”
+[^wings-card]: [“Ger. Luth. Ch. and Parsonage, Eureka, So. Dak.”](../../sources/dakota/eureka-photographs-museum-and-county-library.md#ger-luth-ch-and-parsonage-eureka-so-dak), [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/zionlutheraneurekaOld.jpg).
 [^h1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), Eureka, 1964, transcribed by Elaine Becker Morrison, Odessa Digital Library, 2003.
 
 [^h1987]: [Eureka's 1987 centennial book](https://www.odessa3.org/collections/towns/link/eureka87.txt), “Zion American Lutheran Church,” Odessa Digital Library transcription.

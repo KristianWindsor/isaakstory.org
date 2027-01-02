@@ -7,6 +7,14 @@ eureka: 1921/market-242-b; 1913/market-242-b
 
 The Eureka Creamery made butter in a former schoolhouse on Market Street in [Eureka, South Dakota](eureka-south-dakota.md). In 1933 the company built a brick plant beside the railroad depot with cold storage for four carloads of butter.[^school][^market][^plant]
 
+## The Separator Creamery
+
+An earlier creamery stood at the south end of Market Street. Farmers brought their milk there in cans to the Eureka Separator Creamery, whose name ran along its front. In October 1898 it was not in operation. In February 1904 the building was the creamery of the Redwing Butter & Egg Company.[^separator]
+
+![Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front](../img/photos/eureka-separator-creamery.jpg)
+
+*The Eureka Separator Creamery at 16 Market, before 1904. Lillian Mehlhaff’s album, p. 11, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199236?seq=11).*
+
 ## The wooden school
 
 Henry Straub helped build Eureka’s first large wooden school at Third and Pfeffer. At first it had two classrooms, one upstairs and one down. Both were later divided in two. In the winter the school also held evening classes in English for adults.[^school]
@@ -33,6 +41,7 @@ At the new plant, workers could make a million pounds of butter a year with two 
 
 ## References
 
+[^separator]: Sanborn maps of Eureka, [October 1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3) and [February 1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3), 16 Market. [Lillian Mehlhaff Photo Views](https://www.jstor.org/stable/community.43199236?seq=11), p. 11, Eureka Pioneer Museum, JSTOR. · [Transcription of the album page](../../research/sources/dakota/eureka-photographs-museum-and-county-library.md#lillian-mehlhaff-photo-views-p-11)
 [^school]: “Henry Straub and Family” and “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 149 and 181–184. · [Straub biography](../../research/sources/dakota/eureka-1887-1937.md#henry-straub-and-family) · [School history](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools)
 [^market]: “Eureka Creamery Co.,” *The Aberdeen Sunday American*, July 11, 1920, “Eureka is Center of Rich Grain and Dairying Region,” lower left. Sanborn maps of Eureka, [1904, sheet 2](https://www.loc.gov/resource/g4184em.g082301904/?sp=2), [1913, sheet 3](https://www.loc.gov/resource/g4184em.g082301913/?sp=3) and [1921, sheet 4](https://www.loc.gov/resource/g4184em.g082301921/?sp=4). · [Clipping](../../research/sources/dakota/eureka-market-street.md) · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-school-and-the-creamery)
 [^plant]: “The Eureka Creamery,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 272. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-creamery)

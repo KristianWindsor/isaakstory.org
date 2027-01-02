@@ -256,6 +256,11 @@ export class Life extends THREE.Group {
         m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
+      } else if (kind === 'stack') { // a sheet-iron smokestack
+        const iron = rgb(0x3b3835);
+        m.cylinder(x, z, y - .5, y + size, .9, .8, 10, L.paint, iron);
+        m.cylinder(x, z, y + size - .4, y + size + .3, 1.05, 1.05, 10, L.paint, shade(iron, .8));
+        cuts.take(post(x, z, .9, size, .3));
       } else if (kind === 'standard') { // one globe on a tapered iron post
         const iron = rgb(0x4d4a44), glass = rgb(0xf1ecda);
         for (const [a, b, r, s] of [[-.5, .35, .75, .75], [.35, 1.5, .6, .3], [1.5, size - 1.75, .26, .17], [size - 1.75, size - 1.45, .17, .3]]) m.cylinder(x, z, y + a, y + b, r, s, 10, L.paint, iron);
@@ -291,8 +296,8 @@ export class Life extends THREE.Group {
     };
     // The 1922 street photograph shows a longer row on Market's west curb.
     const market = seeded('market-trees');
-    if (year >= 1913) for (const z of [-185, -151, -121]) plant(338, z, 'market' + z, market.range(23, 29) * (year === 1913 ? .85 : 1), true);
-    if (year === 1898 || year === 1904) plant(404, 41, 'bank', 16, true); // German Bank portrait
+    // Market Street looking south, compared with 1913, has no trees yet in front of the Bazaar.
+    if (year >= 1921) for (const z of [-185, -151, -121]) plant(338, z, 'market' + z, market.range(23, 29), true);
     // A sample of the college's 1912 planting (p. 241). Leave the west
     // approach and both flights of steps clear in the postcard view.
     const college = buildings.find(b => b.id === 'g2-school-1');
@@ -336,7 +341,10 @@ export class Life extends THREE.Group {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first, pins);
     }
-    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); run([[388, 60], [388, 800]], 134, 26, 1); }
+    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); if (survey.year === 1913) run([[388, 60], [388, 800]], 134, 26, 1); }
+    // The card of Market Street looking north, compared with 1921, has no poles on the east curb south of Main.
+    // Market Street looking south, compared with 1913: three tall poles on the west curb north of Main, about 98 feet apart.
+    if (survey.year === 1913) run([[342, -266], [342, -69]], 98.5, 30, 2);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */
