@@ -26,7 +26,7 @@ The family papers span the years 1847 to 2007. They include Friedrich’s passpo
 
 The collection also preserves everyday objects. There are two shawls made from the wool of the family’s sheep, Rosina’s glasses and crochet work, and [John Roesch’s](john-roesch-1892.md) wartime pay book. Among the photographs are an aerial view of her brother Edward’s farm and more than a hundred folders of family pictures, many with notes on the backs.[^objects]
 
-One folder is devoted to Eva, Albert and their daughters Alice and Allegra. Another holds [Allegra McBirney’s](allegra-mcbirney-1927.md) memories of the Roesches.[^isaaks]
+One folder is devoted to Eva, Albert and their daughters [Alice](alice-isaak-1921.md) and Allegra. Another holds [Allegra McBirney’s](allegra-mcbirney-1927.md) memories of the Roesches.[^isaaks]
 
 ## References
 

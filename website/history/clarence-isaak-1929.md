@@ -1,7 +1,7 @@
 ---
 tree: c81
 facts:
-  Parents: "[John T. Isaak](john-t-isaak-1900.md) and [Helen Schneider](john-t-isaak-1900.md#marriage-and-family)"
+  Parents: "[John T. Isaak](john-t-isaak-1900.md) and [Helen Schneider](helen-schneider-isaak-1906.md)"
   Spouse: "[Dorothy Vignolo](dorothy-vignolo-isaak-1931.md)"
 ---
 # Clarence J. Isaak

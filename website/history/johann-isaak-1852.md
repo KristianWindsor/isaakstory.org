@@ -3,7 +3,7 @@ aliases: John K. Isaak; John Isaak
 tree: c99
 facts:
   Parents: "[Christian Isaak](christian-isaak-1821.md) and [Wilhelmine Selcho](christian-isaak-1821.md#wilhelmine-selcho)"
-  Spouse: "[Louise Hass](#louise-hass)"
+  Spouse: "[Louise Hass](louise-hass-isaak-1855.md)"
   Children: 12
   Occupation: Farmer
 ---
@@ -13,7 +13,7 @@ Johann Isaak (1852–1907), known in America as John K. Isaak, was a farmer from
 
 ## Bessarabia
 
-Johann was born in [Kulm](kulm-bessarabia.md) on June 27, 1852.[^birth][^flegel] He was fourteen when his mother died. About 1874 he married Louise Hass, and they moved to the village of Mannsburg. Their first four children, all daughters, were born and buried there between December 1875 and September 1879. None lived six weeks.[^mannsburg]
+Johann was born in [Kulm](kulm-bessarabia.md) on June 27, 1852.[^birth][^flegel] He was fourteen when his mother died. About 1874 he married [Louise Hass](louise-hass-isaak-1855.md), and they moved to the village of Mannsburg. Their first four children, all daughters, were born and buried there between December 1875 and September 1879. None lived six weeks.[^mannsburg]
 
 ## Dakota Territory
 
@@ -21,15 +21,13 @@ The youngest, Rosalia, died on September 28, 1879. Johann and Louise left for Am
 
 Johann homesteaded 160 acres in what became Kulm Township, Hutchinson County, and received the patent in 1888. Four years later he gained title to a tree claim of the same size on the adjoining quarter section.[^patents]
 
-The farm had a two-story frame house and a separate summer kitchen. In May 1886 Christian arrived from Bessarabia with Gottlieb, Gottfried, and Gottlieb’s wife and two children. Christian and Gottlieb’s family lived in the summer kitchen until they left for the north in May 1887.[^memoir]
+The farm had a two-story frame house and a separate summer kitchen. In May 1886 Christian arrived from Bessarabia with Gottlieb, Gottfried, and Gottlieb’s wife and two children. Christian stayed in the summer kitchen with Gottlieb’s wife and children. In May 1887 he went north with Gottlieb and his family.[^memoir]
 
 Johann became a citizen. In 1900 he could read and write but spoke no English.[^census00] In the fall of 1906 he went to Rochester, Minnesota, for an operation, but the doctors declared his case hopeless and didn’t operate. He died on the farm on January 13, 1907, at the age of 54.[^death] He was buried at Hoffnungsberg Cemetery, two miles away.[^cemetery] His sons John and Nathaniel went on farming the land.[^sons]
 
 ## Louise Hass
 
-Louise was born in Kulm on August 23, 1855, a daughter of Gottlieb Hass and Louise Pelz.[^louise] Her father died when she was nine.[^father] Her sister Justina and her brother David also settled in Dakota. Justina and her husband, Johann Leischner, farmed twelve miles east of Louise and Johann, and Gottlieb Isaak worked for them in the summer of 1886.[^memoir][^siblings]
-
-Louise outlived Johann by more than twenty years. She moved to Parkston, where she owned her house and her daughter Martha worked as a dressmaker.[^census10] In 1930 she was living alone on Ash Street at 74. After fifty years in Dakota she spoke no English.[^census30] She died in March 1933 and was buried at Hoffnungsberg.[^louise-death]
+[Louise Hass](louise-hass-isaak-1855.md) was born in Kulm on August 23, 1855, a daughter of Gottlieb Hass and Louise Pelz.[^louise] She outlived Johann by 26 years and died in Parkston in March 1933.[^louise-death]
 
 ## Children
 
@@ -63,10 +61,6 @@ Louise bore twelve children, five of whom grew up.[^census00][^mannsburg][^cemet
 [^cemetery]: [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Odessa Digital Library, Hoffnungsberg Cemetery.
 [^sons]: 1920 U.S. census, Kulm Township, Hutchinson County, enumeration district 102, sheets [6B](https://archive.org/details/14thcensusofpopu1720unit/page/n917/mode/1up) and [7A](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up). Richard A. Isaak, [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), 1952.
 [^louise]: [Bessarabian births, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Odessa Digital Library, “Hass, Louise,” p. 582, no. 45.
-[^father]: [Miscellaneous Kulm deaths](https://www.blackseagr.org/pdfs/st-petes/Kulm-deaths-misc.pdf), 1865, film 1768271, item 1, p. 188. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
-[^siblings]: [Bessarabian marriages, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Odessa Digital Library, “Leischner, Johann,” p. 59, no. 32. · [Research notes](../../research/dossiers/people/louise-hass-isaak-1855.md#her-family)
-[^census10]: [1910 U.S. census](https://archive.org/details/13thcensus1910po1482unit/page/n231/mode/1up), Parkston, South Dakota, enumeration district 231, sheet 13A. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-dwelling-27)
-[^census30]: [1930 U.S. census](https://archive.org/details/15thcensus2225unit/page/n197/mode/1up), Parkston, enumeration district 34-18, sheet 6B. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-ash-street-dwelling-181-family-150)
 [^louise-death]: [Louise Hass Isaak](https://www.findagrave.com/memorial/98821903/louise-isaak), Hoffnungsberg Cemetery, Find a Grave, as cited on [WikiTree](https://www.wikitree.com/wiki/Hass-730). · [Research notes](../../research/dossiers/people/louise-hass-isaak-1855.md#1930-or-1933)
 [^dates]: [Hutchinson County births](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Genealogy Trails, John K. and Mathilda Isaak. Germans from Russia Heritage Society, obituary index, [Emilie (Isaak) Walter Hildebrand](https://www.grhs.org/Documents/Uploads/obit_h_1_may_2024.pdf#page=799) and [Johann Isaak (1880–1952)](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=39). · [Transcription](../../research/sources/dakota/grhs-obituary-indexes-isaak-family-tree.md) · [Research notes](../../research/dossiers/people/johann-isaak-1852.md#children)
 [^later]: Richard A. Isaak, [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952. [Louisa Haase](https://gedbas.genealogy.net/person/show/1445133210), GEDBAS. [John K.](https://www.wikitree.com/wiki/Isaak-275), [Mathilda](https://www.wikitree.com/wiki/Isaak-285), [Mary](https://www.wikitree.com/wiki/Isaak-286), [Nathaniel](https://www.wikitree.com/wiki/Isaak-287), [Martha](https://www.wikitree.com/wiki/Isaak-288), [Gottlob](https://www.wikitree.com/wiki/Isaak-289) and [Solomon](https://www.wikitree.com/wiki/Isaak-290), WikiTree. · [Research notes](../../research/dossiers/people/johann-isaak-1852.md#children)

@@ -302,6 +302,8 @@ const photos = {
     store: ['1892-eureka-hardware-store','David’s hardware store, Eureka, 1892. The handwritten D. Isaak marks the man at the left.',true],
     band: ['1922-eureka-band','Albert kneels at the far left of the front row in the Eureka City Band, 1922.',true],
     eva: ['eva-roesch-portrait','Eva Roesch as a girl. Stanton Photo Novelty Co., McBirney family collection.',true],
+    william: ['william-isaak-1910','William Isaak Jr. of Parkston. Hutchinson County atlas, 1910, p. 79.'],
+    henry: ['/eureka/archive/p011-richard-henry-isaak.jpg','Richard Henry Isaak, entertainment chairman. Eureka 1887–1937, p. 11.'],
     alice: ['alice-isaak-child','Alice Isaak as a child. McBirney family collection.',true],
     allegra: ['1930-allegra-roesch-grandparents','Allegra with her Roesch grandparents near Eureka, 1930.'],
     jack: ['jack-mcbirney-portrait','Jack McBirney. McBirney family collection.',true]
@@ -345,7 +347,7 @@ function profile(p,mode='family',back=false) {
     content.append(heading,button(action,()=>revise(included ? group : [...group,p]),'action comparePerson'),family);
     if (p.photo) {
         const [file,desc,hasScreenCopy] = photos[p.photo];
-        const a = link('', '/img/photos/'+file+'.jpg');
+        const a = link('', file.startsWith('/') ? file : '/img/photos/'+file+'.jpg');
         a.className = 'photo '+p.photo;
         const img = node('img');
         img.alt = desc;

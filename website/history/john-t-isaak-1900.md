@@ -1,8 +1,8 @@
 ---
 tree: c80
 facts:
-  Parents: "[Gottfried Isaak](gottfried-isaak-1868.md) and [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner)"
-  Spouse: "[Helen Schneider](#marriage-and-family) (m. c. 1929)"
+  Parents: "[Gottfried Isaak](gottfried-isaak-1868.md) and [Caroline Leischner](caroline-leischner-isaak-1871.md)"
+  Spouse: "[Helen Schneider](helen-schneider-isaak-1906.md) (m. c. 1929)"
   Occupation: Painter
 ---
 # John T. Isaak
@@ -15,7 +15,7 @@ John was born on December 26, 1900, on his parents’ homestead southwest of [Ku
 
 ## Marriage and family
 
-Around 1929 John married Helen Schneider, who was born in Canada on July 8, 1906. She came to the United States in 1929.[^helen][^c30] Their son Clarence was born on December 4 that year.[^b29] They also had two daughters.[^chart] By April 1930 the family lived in Ellendale, North Dakota, where they paid $12 a month in rent and owned a radio. John worked for himself as a painter.[^c30] His brother Ernest painted interiors, grain elevators and churches around Kulm.[^ernest]
+Around 1929 John married [Helen Schneider](helen-schneider-isaak-1906.md), who was born in Canada on July 8, 1906. She came to the United States in 1929.[^helen][^c30] Their son Clarence was born on December 4 that year.[^b29] They also had two daughters.[^chart] By April 1930 the family lived in Ellendale, North Dakota, where they paid $12 a month in rent and owned a radio. John worked for himself as a painter.[^c30] His brother Ernest painted interiors, grain elevators and churches around Kulm.[^ernest]
 
 ## Baker and Stockton
 

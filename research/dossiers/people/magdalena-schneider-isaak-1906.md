@@ -24,7 +24,7 @@ places:
 
 # Helen Schneider Isaak (1906–1998)
 
-Last researched 2026-12-29.
+Last researched 2026-12-29. Article: [Helen Schneider](../../../website/history/helen-schneider-isaak-1906.md), 31 December 2026. It leaves out her parents and the name Magdalena until a record supports them.
 
 **Helen** is the name in three censuses, including the one she answered in Baker, Montana, in 1940.[^c30][^c40][^c50] The best match for [John’s](john-t-isaak-1900.md) wife is Helen A. Isaak, born in Canada on 8 July 1906, died 9 February 1998. The dates come from a later listing.[^ss] The family’s Canadian home, her full birth name and her parents remain open.
 
