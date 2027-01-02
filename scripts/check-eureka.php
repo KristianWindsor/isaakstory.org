@@ -78,6 +78,10 @@ $checkLook = function (string $id, array $look, array $known) use ($years): void
     foreach ($used as $year) {
         checkEureka(in_array($year, $years, true) && in_array($year, $known, true), "Missing $year building $id for its measurements");
     }
+    foreach ($look['display'] ?? [] as $year => $front) {
+        checkEureka(in_array($year, $known, true) && in_array($front, ['store', 'gable', 'bazaar'], true), "Invalid $year shop display for $id");
+        checkEureka($front !== 'store' || isset($look['cornice'][$year]), "Missing $year cornice for $id");
+    }
     checkEureka(min([1, ...array_values($look['cornice'] ?? [])]) > 0, "Invalid cornice on $id");
     checkEureka(!isset($look['until']) || in_array($look['until'], $known, true), "Paint on $id ends in a year without it");
     if (isset($look['awning'])) {
@@ -364,6 +368,9 @@ foreach (townData('scenes')['scenes'] as $scene) {
         $who = $person['who'] ?? '';
         $on = $person['on'] ?? 0;
         checkEureka($who !== '' && numbers($person['at'], 2), "Invalid person in $id");
+        foreach ($person['positions'] ?? [] as $year => $at) {
+            checkEureka(in_array($year, $sceneYears, true) && numbers($at, 2), "Invalid $year position for $who in $id");
+        }
         foreach ($person['hands'] ?? [] as $hand) {
             checkEureka(is_string($hand) ? preg_match('/\b' . preg_quote($hand, '/') . ': \[/', $poses) : numbers($hand, 3), "Unknown pose for $who in $id");
         }

@@ -313,7 +313,9 @@ export function stage(life, scenes, views) {
       }
     }
     // A phone shows a crowd with fewer people in it.
-    for (const o of [...(s.people || []), ...(life.density < 1 ? [] : s.others || [])]) {
+    for (const person of [...(s.people || []), ...(life.density < 1 ? [] : s.others || [])]) {
+      const at = person.positions?.[life.survey.year];
+      const o = at ? { ...person, at } : person;
       const [x, z] = o.at, y = level(o), face = o.face === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.face), c = Math.cos(face), d = Math.sin(face);
       // Most people look at the camera. Otherwise `look` gives the compass heading of the face.
       const aim = o.look === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.look), look = Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(aim - face), Math.cos(aim - face))));

@@ -67,18 +67,31 @@ function zion(t, b, look, floor, foot) {
   const list = t.shell(plan, foot, floor, up(12.33), look, { base: L.stucco });
   const light = (w, s) => { if (t.open(w, s)) lancet(m, w, s, up(3.5), 3.5, 7.5, { trim: look.casing, bars: look.edge }); };
   gable(m, f, [W, N, E, back], up(12.33), 'v', .824, look, { over: 1, rake: 1.43 });
-  if (wings) gable(m, f, [r[0], nook, r[2], back], up(12.33), 'u', .824, look, { over: 1, rake: 1.2 });
+  if (wings) {
+    // The cross ridge on the county card falls below the nave. Two
+    // short stacks and a narrow shaft break the skyline in front of it.
+    gable(m, f, [r[0], nook, r[2], back], up(12.33), 'u', .57, look, { over: 1, rake: 1.2 });
+    chimney(m, -674, 91, up(20), up(25.6), 1.25);
+    chimney(m, -683.8, 92, up(17), up(24.4), 1.4);
+    m.cylinder(-672, 85, up(22), up(26.1), .36, .36, 8, L.paint, BRONZE);
+    m.cylinder(-672, 85, up(26), up(31.8), .09, .06, 6, L.paint, BRONZE);
+  } else chimney(m, -672, back - 1.6, up(22), up(28.6), 1.5);
   for (const w of toward(list, 0, -1)) {
     if (w.p[1] < N + 1) for (const x of [-681.85, -663.35]) light(w, along(w, x, N));
-    else light(w, w.len / 2);
+    else light(w, w.q[0] <= W ? w.len * .67 : w.len / 2);
   }
   for (const w of [...toward(list, 1, 0), ...toward(list, -1, 0)]) {
     const middle = (w.p[1] + w.q[1]) / 2;
     // A photograph postcard of 1908–10 shows a pair of tall pointed windows in the end of the west wing. The east wing isn't in it.
-    if (wings && w.len >= 20 && w.n[0] < 0) { for (const d of [-1.5, 1.5]) if (t.open(w, along(w, w.p[0], middle + d))) lancet(m, w, along(w, w.p[0], middle + d), up(3.3), 2.3, 8.3, { trim: look.casing, bars: look.edge }); continue; }
+    if (wings && w.len >= 20 && w.n[0] < 0) {
+      for (const d of [-1.65, 1.65]) {
+        const s = along(w, w.p[0], middle + d);
+        if (t.open(w, s)) lancet(m, w, s, up(3.3), 2.8, 10.8, { trim: look.casing, bars: look.trim, casing: .26 });
+      }
+      continue;
+    }
     for (const z of wings ? (w.len < 20 ? [74.4] : [middle - 7, middle, middle + 7]) : [74.4, 85.4, 96.3]) light(w, along(w, w.p[0], z));
   }
-  chimney(m, -672, back - 1.6, up(22), up(28.6), 1.5);
 
   // South end: canted walls to the full height, under a hip that dies against the gable.
   if (t.year < 1921) {

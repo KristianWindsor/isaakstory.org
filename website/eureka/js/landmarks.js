@@ -12,7 +12,7 @@ import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornic
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
 const jubileeForms = {
-  hotel, bank, eurekaBank, straub, agency, mill: rollerMill, brickSchool, frameSchool,
+  hotel, bank, eurekaBank, straub, agency, bowman, fireHall, mill: rollerMill, brickSchool, frameSchool,
   zion: church, catholic: church, congregational: church, baptist: church, reformed: church,
 };
 
@@ -216,6 +216,7 @@ function elevator(t, b, rnd) {
   const cp = walls(f.rect(cr)), from = eave - 1.5;
   for (const w of cp) {
     w.quad(m, 0, w.len, from, cTop, 0, look.wall, look.wallColor); for (const [a, q] of [[-0.05, 0.36], [w.len - 0.36, w.len + 0.05]]) w.block(m, a, q, from, cTop, 0.08, L.paint, look.trim, 0, { under: false });
+    if (t.looks[b.id]?.blankEastGable && w.n[0] > .9) continue;
     const single = t.looks[b.id]?.singleSouthWindow && w.n[1] > .9;
     const wy = Math.max(cTop - (single ? 8.2 : 5.2), ridge + .6);
     if (w.len > 4.5 && cTop - wy > 3) {
@@ -282,6 +283,64 @@ function depot(t, b, rnd) {
   t.ridge = null;
 }
 
+/** Bowman's yard office from the southeast. The window high in the gable and
+ *  the outside door beside it distinguish the south end from the street front. */
+function bowman(t, b, rnd) {
+  const m = t.m, f = new Frame(), [main, wing] = b.parts, plan = bounds(main.poly);
+  const [x0, z0, x1, z1] = plan, x = (x0 + x1) / 2, lv = t.level(main.poly, .75);
+  const grade = t.ground(x, z1), up = h => grade + h, trim = rgb(0xf1e9d6);
+  const look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xe1d6ba),
+    trim, edge: trim, soffit: shade(trim, .8), roofColor: rgb(0x968775) };
+  const list = t.shell(main.poly, lv.foot, lv.floor, up(9.3), look);
+  const wall = (a, c) => list.find(w => w.n[0] * a + w.n[1] * c > .9);
+  const south = wall(0, 1), east = wall(1, 0), north = wall(0, -1);
+  const window = (w, s, y, wide, high) => sash(m, w, s, up(y), wide, high, { trim, bars: 2, glass: 'dark' });
+  const entry = (w, s) => {
+    door(m, w, s, lv.floor, 2.8, 7.1, { trim, color: rgb(0x543829) });
+    t.steps(w, s, lv);
+  };
+  gable(m, f, plan, up(9.3), 'v', .93, look, { over: .55, rake: .6 });
+  window(south, south.len / 2, 3.4, 2.1, 4.7);
+  window(south, south.len / 2, 10.6, 1.8, 2.8);
+  window(south, south.len - 4.1, 4, 1, 1.8);
+  entry(east, 2.8);
+  window(east, 13.2, 3, 1.8, 4.3);
+  entry(north, 4);
+  window(north, north.len - 5, 2.6, 4, 5.1);
+  chimney(m, x + 1, z0 + 11, up(15), up(21), 1.5);
+  const side = bounds(wing.poly), slope = .14, low = up(7.9);
+  const room = t.shell(wing.poly, lv.foot, lv.floor, low, look, { skip: w => w.n[0] < 0 });
+  leanTo(m, f, side, low + slope * (side[2] - x1), 'u-', slope, look);
+  for (const w of room) {
+    if (w.n[1] > 0) window(w, w.len / 2, 1.8, 2.1, 5.5);
+    if (w.n[0] > 0) window(w, w.len / 2, 2.1, 4.6, 4.9);
+  }
+}
+
+/** The hose house beside City Hall, seen up close from the north. */
+function fireHall(t, b, rnd) {
+  const m = t.m, f = new Frame(), main = b.parts[0], r = bounds(main.poly), lv = t.level(main.poly, .85);
+  const trim = rgb(0xefe7d3), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xded2b8),
+    trim, edge: trim, soffit: shade(trim, .7), roofColor: rgb(0x867967) };
+  const top = t.ground(r[0], r[1]) + (t.year === 1913 ? 18.5 : main.height ?? main.height_from[1]);
+  const list = t.shell(main.poly, lv.foot, lv.floor, top, look);
+  hip(m, f, r, top, .54, look, { over: 1.35 });
+  chimney(m, r[0] + 11, r[1] + 7, top + 1, top + 7.8, 1.5);
+  for (const w of list) {
+    w.block(m, 0, w.len, top - .6, top, .6, L.paint, trim);
+    const west = w.n[0] < -.9;
+    for (const s of west ? spaced(w.len, 7, 4) : [w.len / 2 - 4, w.len / 2 + 4]) {
+      if (t.open(w, s)) sash(m, w, s, top - 8, 2.9, 5.9, { trim, bars: 1, glass: 'dark' });
+    }
+    if (west) {
+      barnDoor(m, w, w.len * .32, lv.floor - .45, 10, 9, { color: rgb(0x864638), trim });
+      door(m, w, w.len * .76, lv.floor, 3.2, 7.4, { trim, color: look.door, transom: 1.2 });
+      t.steps(w, w.len * .76, lv);
+    }
+  }
+  for (const p of b.parts.slice(1)) t.wing({ b, main, look, lv, top, face: t.facing(b), rnd }, p);
+}
+
 /** City Hall and Opera House. The hip roof is a probable match in the 1892 wheat market view. */
 function cityHall(t, b, rnd) {
   const m = t.m, solid = b.parts.filter((p) => !p.porch), u = solid.map((p) => bounds(p.poly)).reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]), f = new Frame(0), h = solid[0].height || (solid[0].height_from && solid[0].height_from[1]) || 28;
@@ -296,12 +355,12 @@ function cityHall(t, b, rnd) {
   m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 10.5, L.clapboard, look.wallColor);
   for (const a of [-3, 3]) for (const c of [-3, 3]) post(m, x + a, mz + c, top + 10.5, top + 17.8, look.trim, .28);
   hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 17.8, 1.3, style, { over: .7 });
-  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 17.8, top + 19.4, look.trim, .2);
-  m.cylinder(x, mz, top + 22.2, top + 36.5, .12, .04, 6, L.paint, look.trim);
-  if (later) {
-    bell(m, x, mz, top + 15.2, 1.25, top + 17.6);
-    chimney(m, u[0] + 10, u[1] + 10, top + 2, top + 12, 1.8);
-    chimney(m, u[0] + 10, u[3] - 10, top + 2, top + 12, 1.8);
+  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 17.8, top + 21, look.trim, .32);
+  m.cylinder(x, mz, top + 22.2, top + 36.5, .17, .07, 6, L.paint, look.trim);
+  if (later) bell(m, x, mz, top + 15.2, 1.25, top + 17.6);
+  // Three stacks in the yard print. The pair at the east is nearest the photographer.
+  for (const [cx, cz] of [[u[0] + 10, u[3] - 10], [u[2] - 6, u[3] - 8], [u[2] - 6, u[1] + 9]]) {
+    chimney(m, cx, cz, top + 1, top + 11, 1.9);
   }
   for (const w of list) {
     const street = w.n[0] < -0.8 || w.n[1] > 0.8, west = w.n[0] < -0.8;
@@ -325,8 +384,7 @@ function cityHall(t, b, rnd) {
     w.block(m, 0, w.len, lv.floor + 13, lv.floor + 13.6, 0.3, L.paint, look.trim);
   }
   if (t.signs && !later) { const w = list.find((q) => q.n[0] < -0.8); t.signs.board(m, w, w.len / 2 - 8, w.len / 2 + 8, lv.floor + 11.2, lv.floor + 12.9, 0.2, t.year >= 1898 && t.year < 1920 ? 'OPERA HOUSE' : t.year < 1898 ? 'CITY HALL' : 'TOWN HALL', rnd, 'white'); }
-  if (!later) chimney(m, u[2] - 6, u[3] - 8, top, top + 11, 2);
-  t.smoke.push({ x: later ? u[0] + 10 : u[2] - 6, y: top + (later ? 12.2 : 11.2), z: u[3] - (later ? 10 : 8), size: 1.1, id: t.index });
+  t.smoke.push({ x: u[2] - 6, y: top + 11.2, z: u[3] - 8, size: 1.1, id: t.index });
 }
 
 function bandstand(t, b) {

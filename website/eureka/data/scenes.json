@@ -552,18 +552,18 @@
       "people": [
         { "who": "Man in a bowler and a dark suit", "why": "The mount names Boettcher as president, with an arrow ending above the print. Taking him for this man is our reading.", "at": [404.5, 47.8], "on": 0.6, "tall": 5.8, "hat": "black bowler", "coat": "black jacket", "vest": "black", "legs": "charcoal trousers", "hands": ["down", "hip"], "stay": true },
         { "who": "Young man seated on the steps", "why": "The mount names him John Nipolt.", "at": [400.9, 48.6], "on": 1.2, "seated": true, "face": 315, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "tie": "bow", "legs": "charcoal trousers", "hands": ["lap", "lap"] },
-        { "who": "Man in a vest and a soft hat", "why": "The mount names him Bill Frankhauser.", "at": [400.9, 53.0], "on": 1.74, "tall": 5.8, "hat": "black brim", "vest": "black", "shirt": "white", "legs": "charcoal trousers", "hands": ["down", "down"], "stay": true },
+        { "who": "Man in a vest and a soft hat", "why": "The mount names him Bill Frankhauser.", "at": [398.9, 53.8], "on": 1.36, "tall": 5.8, "hat": "black brim", "vest": "black", "shirt": "white", "legs": "charcoal trousers", "hands": ["down", "down"], "stay": true },
         { "who": "Man with a hand inside his coat", "at": [396.4, 54.4], "on": 0.6, "tall": 5.7, "hat": "black bowler", "coat": "black overcoat", "legs": "black trousers", "tie": "bow", "hands": ["down", "folded"], "stay": true },
         { "who": "Man half hidden in the doorway", "at": [401.7, 53.8], "on": 2.4, "tall": 5.6, "coat": "black jacket", "shirt": "white", "legs": "black trousers", "stay": true },
-        { "who": "Man in a straw hat on the walk", "at": [441.5, 46.2], "on": 0.6, "tall": 5.7, "hat": "straw brim", "coat": "black jacket", "tie": "bow", "legs": "black trousers", "hands": ["folded", "down"] }
+        { "who": "Man in a straw hat on the walk", "at": [433.6, 46.2], "on": 0.6, "tall": 5.7, "hat": "straw brim", "coat": "black jacket", "tie": "bow", "legs": "black trousers", "hands": ["folded", "down"] }
       ]
     },
     {
       "view": "collection-agency",
-      "why": "The man in the doorway of the collection agency. We don’t know who he was.",
+      "why": "The man in the doorway of the collection agency follows its threshold, 3.2 feet farther north on the 1904 plan. We don’t know who he was.",
       "clear": [[[446, -44], [480, -44], [480, 53], [446, 53]]],
       "people": [
-        { "who": "Man in a cap and vest", "at": [452.2, 53.1], "on": 0.6, "tall": 5.7, "hat": "grey cap", "vest": "black", "shirt": "white", "legs": "grey trousers", "hands": ["pocket", "pocket"], "stay": true }
+        { "who": "Man in a cap and vest", "at": [452.2, 53.1], "positions": { "1904": [452.2, 49.9] }, "on": 0.6, "tall": 5.7, "hat": "grey cap", "vest": "black", "shirt": "white", "legs": "grey trousers", "hands": ["pocket", "pocket"], "stay": true }
       ]
     },
     {
@@ -797,7 +797,7 @@
     {
       "view": "market-north",
       "why": "The everyday traffic is kept off Market, where the card has a few people and cars in the distance.",
-      "clear": [[[335, 160], [400, 160], [400, 410], [335, 410]]]
+      "clear": [[[335, 160], [400, 160], [400, 448], [335, 448]]]
     }
   ]
 }

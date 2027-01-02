@@ -1,7 +1,7 @@
 // Business fronts in the 11 July 1920 Aberdeen feature. Keep uncertain
 // identifications out of the lettering and the survey records.
-import { Frame, bounds, clockwise, rgb, walls, LAYER as L } from './kit.js';
-import { cornice, door, ledge, sash } from './carpentry.js';
+import { Frame, bounds, clockwise, rgb, shade, walls, LAYER as L } from './kit.js';
+import { cornice, door, ledge, mutedPane, sash } from './carpentry.js';
 
 const along = (w, x, z) => (x - w.q[0]) * w.r[0] + (z - w.q[1]) * w.r[1];
 
@@ -125,12 +125,79 @@ function cornerBank(t, b) {
   }
 }
 
+/** Three shop fronts on the north card and the Bazaar on the south card.
+ *  Keep the surveyed sides, roofs and back rooms from the ordinary shop builder. */
+export function shopDisplay(t, info, w, body, ridge) {
+  const m = t.m, { display, lv } = info, y = lv.floor, len = w.len, mid = len / 2;
+  const brick = display === 'bazaar', gabled = display === 'gable';
+  const top = gabled ? body : brick ? info.grade + 26.5 : info.cornice;
+  const trim = rgb(0xe7dcc5), frame = rgb(0x6c5846), wall = brick ? L.brick : L.clapboard;
+  const color = brick ? [1, .94, .87] : rgb(0xe3ddce);
+  const band = (a, b, h, thick, depth, paint = trim) => w.block(m, a, b, h, h + thick, depth, L.paint, paint);
+  // The back of the parapet shows above both rooflines at 237. Run it
+  // down behind the entire display, with the returns just inside the sides.
+  w.quad(m, 0, len, lv.foot, y, .02, L.stone, [.85, .8, .72]);
+  if (gabled) w.quad(m, 0, len, y, body, 0, wall, color);
+  else m.prism([w.plan(0), w.plan(len), w.plan(len - .03, -.6), w.plan(.03, -.6)], y, top, wall, color);
+  const head = y + (brick ? 15.3 : gabled ? 8.9 : 11.7), sill = y + 1.65;
+  const jamb = brick ? 2 : .65, doorHalf = brick ? 3.7 : 2.3;
+  for (const [a, c] of [[jamb, mid - doorHalf - .4], [mid + doorHalf + .4, len - jamb]]) {
+    // Tall display glass with narrow lights above and diagonal braces behind it.
+    const panes = Math.max(2, Math.round((c - a) / 2.8)), width = (c - a) / panes;
+    for (let i = 0; i < panes; i++) {
+      const s = a + width * i;
+      mutedPane(m, w, s, s + width, sill, head, .06, .53, .42);
+      if (!brick && !gabled) m.beam(w.at(s, sill + 3.2, .1), w.at(s + width, head - 2.8, .1), .1, L.paint, trim);
+    }
+    for (let i = 0; i <= panes; i++) band(a + width * i - .08, a + width * i + .08, sill, head - sill, .2);
+    for (const h of [sill, head - 2.8, head]) band(a - .1, c + .1, h, .2, .24);
+    if (!brick && !gabled) band(a, c, sill + 3.15, .14, .21);
+    if (brick) t.awning(w, a, c, y + 10.5, null, { top: 10.5, edge: 7.8, out: 3.1 });
+    else {
+      band(a, c, head - .22, .55, .64, rgb(0xcfc3a7));
+      for (let s = a + .5; s < c; s += 3) band(s - .09, s + .09, head - .36, .77, .68, frame);
+    }
+  }
+  door(m, w, mid, y, doorHalf * 2, 7.25, { double: true, trim, color: frame, transom: head - y - 7.5 });
+  t.steps(w, mid, lv, doorHalf + .4);
+  if (brick) {
+    // The 1921 sheet specifies a brick front on the concrete block building.
+    for (const s of [1.2, mid - 7.5, mid + 7.5, len - 1.2]) {
+      w.block(m, s - 1.15, s + 1.15, y, top + .55, 1, L.brick, color);
+      band(s - 1.4, s + 1.4, top + .55, .45, 1.2);
+    }
+    for (const h of [head, top - 5.4, top - 3.3, top - .4]) band(0, len, h, .48, 1.05);
+    w.block(m, mid - 7.5, mid + 7.5, top - 5, top + 3.5, 1.2, L.brick, color);
+    band(mid - 8, mid + 8, top + 3.5, .55, 1.45);
+    band(mid - 6.5, mid + 6.5, top - 3.8, 6.3, 1.25, shade(trim, .77));
+    for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const s = mid + side * (10.5 + i * 5.45);
+      band(s - 1.1, s + 1.1, head + 1.8, 1.7, .34, shade(trim, .61));
+    }
+  } else if (gabled) {
+    for (const s of [mid - 5, mid + 5]) sash(m, w, s, y + 10.4, 2.65, 6.5, { trim: frame, bars: 1, glass: 'screen' });
+    sash(m, w, mid, body + 1.2, 1.6, Math.min(3.5, ridge - body - 2.6), { trim: frame, bars: 1, glass: 'dark' });
+  } else {
+    for (const s of [.35, mid, len - .35]) band(s - .3, s + .3, head + .3, top - head - 1, .28);
+    band(0, len, head + .35, .38, .65, frame);
+    band(0, len, top - 1.5, 1.1, .36, shade(trim, .8));
+    cornice(m, w, 0, len, top, 1.7, 1, trim, { brackets: 0 });
+  }
+}
+
 export function marketBuilding(t, b, rnd, kind) {
   if (kind === 'cornerBank') return cornerBank(t, b);
   const m = t.m, p = b.parts[0], f = new Frame(), r = bounds(p.poly);
-  const look = t.look(b, p, rnd), lv = t.level(p.poly, .95), y = lv.floor, top = y + (p.height || 22);
+  const look = t.look(b, p, rnd), lv = t.level(p.poly, .95);
+  // A common sill and cornice even where two surveyed buildings divide the bank.
+  if (kind === 'arches') lv.floor = t.ground(r[2], -228) + .95;
+  const y = lv.floor, top = y + (kind === 'arches' ? 20 : p.height || 22);
   const trim = rgb(0xe5d8bb), dark = rgb(0x4c3731);
-  const list = t.shell(p.poly, lv.foot, y, top, look);
+  // The bank door is recessed on both maps. Stop the body at the door
+  // and bring the masonry on either side forward to the surveyed line.
+  const depth = kind === 'arches' ? 2.5 : 0;
+  const list = depth ? walls(p.poly) : t.shell(p.poly, lv.foot, y, top, look);
+  if (depth) t.shell(f.rect([r[0], r[1], r[2] - depth, r[3]]), lv.foot, y, top, look);
   const front = list.find(w => w.len > 12 && (b.faces === 'w' ? w.n[0] < -.9 : w.n[0] > .9));
   const window = (w, s, base, width, height, bars = 1) =>
     sash(m, w, s, y + base, width, height, { bars, trim, frame: dark, glass: 'dark' });
@@ -141,21 +208,55 @@ export function marketBuilding(t, b, rnd, kind) {
   m.prism(f.rect(r), top - .6, top, L.composition, [.78, .76, .73]);
   for (const w of list) cornice(m, w, 0, w.len, top, 1.2, .75, trim, { brackets: 0 });
   if (kind === 'arches') {
-    // Three arches, the middle one over the entrance. Where the front is shared with the next building, as in 1921,
-    // `archSpan` in looks.json gives its two ends, and each building draws the arches that fall on its own wall.
-    const span = t.looks[b.id]?.archSpan?.[t.year], [s0, s1] = span ? span.map(([x, z]) => along(front, x, z)).sort((a, c) => a - c) : [0, front.len], mid = (s0 + s1) / 2;
-    if (mid >= 0 && mid < front.len) entrance(front, mid);
-    for (const s of [s0 + 3.7, mid, s1 - 3.7]) {
+    const span = t.looks[b.id].archSpan?.[t.year];
+    const [left, right] = span ? span.map(([x, z]) => along(front, x, z)).sort((a, c) => a - c) : [0, front.len];
+    const bay = (right - left) / 3, radius = bay * .37, spring = y + 10.35;
+    // The 1921 plan divides the front through the doorway. Each part owns
+    // the openings whose centers it contains, and its own run of stone bands.
+    const stone = rgb(0xd3bf9e), frame = rgb(0x5c4433);
+    const middle = (left + right) / 2, jamb = radius - .3;
+    front.block(m, 0, front.len, spring, top, depth, L.brick, look.wallColor, -depth);
+    for (const [a, c] of [[0, middle - jamb], [middle + jamb, front.len]]) {
+      if (c <= a) continue;
+      front.block(m, a, c, lv.foot, spring, depth, L.brick, look.wallColor, -depth);
+      front.block(m, a, c, y + .8, y + 1.25, .3, L.stucco, stone);
+      front.block(m, a, c, y + 3, y + 3.52, .57, L.stucco, stone);
+    }
+    for (const [h, high, out] of [[15.9, .42, .62], [16.55, .23, .45], [19, .35, .52]]) {
+      front.block(m, 0, front.len, y + h, y + h + high, out, L.stucco, stone);
+    }
+    for (let i = 0; i <= 3; i++) {
+      const s = left + i * bay;
+      if (s < 0 || s > front.len) continue;
+      const outer = i === 0 || i === 3, center = s + (i === 0 ? 1 : i === 3 ? -1 : 0);
+      const block = (width, a, c, out, layer, color) => front.block(m, center - width, center + width, a, c, out, layer, color);
+      block(1, y, top + (outer ? .6 : -.6), .73, L.brick, look.wallColor);
+      block(1.26, y, y + 3, .86, L.stucco, stone);
+      block(1.25, spring - .35, spring + .32, .9, L.stucco, stone);
+      if (outer) block(1.35, top + .6, top + 1, 1, L.stucco, stone);
+    }
+    for (let i = 0; i < 3; i++) {
+      const s = left + bay * (i + .5);
       if (s < 0 || s >= front.len) continue;
-      if (s !== mid) window(front, s, 3.5, 4.2, 6.1, 2);
-      const point = i => front.at(s + 2.45 * Math.cos(i * Math.PI / 12), y + 10 + 2.45 * Math.sin(i * Math.PI / 12), .22);
-      const arc = Array.from({ length: 13 }, (_, i) => point(i));
-      m.face(arc, arc.map(() => [0, 0]), L.paint, dark);
-      for (let i = 1; i < arc.length; i++) m.beam(arc[i-1], arc[i], .41, L.paint, trim);
-      for (const side of [-1, 1]) {
-        const c = s + side * 2.45;
-        front.block(m, c - .22, c + .22, y, y + 10, .42, L.paint, trim);
+      const point = (j, r, off) => front.at(s + r * Math.cos(j * Math.PI / 16), spring + r * Math.sin(j * Math.PI / 16), off);
+      const arc = Array.from({ length: 17 }, (_, j) => point(j, radius, .25));
+      m.face(arc, arc.map(() => [0, 0]), L.paint, rgb(0x262321));
+      for (let j = 1; j <= 16; j++) {
+        m.beam(point(j - 1, radius, .52), point(j, radius, .52), .57, L.stucco, stone);
+        if (j % 4 === 0 && j < 16) m.beam(front.at(s, spring, .34), point(j, radius, .34), .14, L.paint, frame);
       }
+      if (i === 1) {
+        front.block(m, s - jamb, s + jamb, lv.foot, y, depth, L.stucco, stone, -depth);
+        front.quad(m, s - jamb, s + jamb, y, spring, .06 - depth, L.paint, rgb(0x302720));
+        door(m, front, s, y, 5, 7.4, { double: true, trim: frame, color: dark, transom: 2.55, off: .1 - depth });
+        t.steps(front, s, lv, 3.35);
+      } else {
+        sash(m, front, s, y + 3.65, 2 * jamb - .65, 6.35, { trim: stone, frame, bars: 2, glass: 'screen', off: .22, ao: .35 });
+        front.block(m, s - jamb, s + jamb, y + 3.2, y + 3.65, .85, L.stucco, stone);
+      }
+      front.block(m, s - radius, s + radius, spring - .32, spring, .65, L.paint, frame);
+      front.block(m, s - .58, s + .58, spring + radius - .7, spring + radius + .65, .94, L.stucco, stone);
+      front.block(m, s - .82, s + .82, y + 17.2, y + 18.6, .3, L.stucco, stone);
     }
   } else {
     entrance(front, 3.8);

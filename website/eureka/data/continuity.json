@@ -250,7 +250,7 @@
   {"ids":{"1898":"market-122","1904":"market-122"},"kind":"lumber","faces":"w","drawn":{"1904":{"0":{"poly":[[262.9,-748.8],[284.2,-750.8],[286.8,-723.1],[265.5,-721.1]]}}}},
   {"ids":{"1898":"market-128-quarter","1904":"market-128-quarter"},"kind":"office","faces":"w","drawn":{"1898":{"0":{"laid":"shingle"}}}},
   {"ids":{"1898":"market-128-threequarter","1904":"market-128-threequarter","1913":"market-128-threequarter","1921":"market-128-threequarter"},"kind":"coal","faces":"w","drawn":{"1898":{"0":{"height_from":[1913,12]}}}},
-  {"ids":{"1898":"market-129","1904":"market-129","1913":"market-129"},"kind":"office","faces":"w"},
+  {"ids":{"1898":"market-129","1904":"market-129","1913":"market-129"},"kind":"office","special":true,"faces":"w"},
   {"ids":{"1898":"market-16","1904":"market-16"},"kind":"creamery","faces":"e"},
   {"ids":{"1898":"market-20","1904":"market-20","1913":"market-20"},"kind":"dwelling","faces":"e"},
   {"ids":{"1898":"market-210","1904":"market-210","1913":"market-210"},"kind":"store","faces":"w","drawn":{"1898":{"0":{"poly":[[399.3,250.6],[450,250.6],[450,273.6],[399.3,273.6]]}}}},

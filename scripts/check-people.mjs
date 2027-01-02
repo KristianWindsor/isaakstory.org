@@ -40,6 +40,7 @@ await withScripts(async load => {
     // `on` counts from the ground, so a change to the ground or to a floor leaves people in the air or up to their ankles in a step
     if (density === 1) {
       const placed = scenes.flatMap(view => { const s = place.scenes.find(q => q.view === view); return ['people', 'others', 'things'].flatMap(k => (s[k] || []).filter(o => o.on > 0 && !o.seated && (o.building || o.on < 3)).map(o => ({ view, o, benches: (s.things || []).filter(b => b !== o && b.kind === 'bench') }))); });
+      for (const q of placed) if (q.o.positions?.[year]) q.o = { ...q.o, at: q.o.positions[year] };
       const above = new Map(placed.map(q => [q, []]));
       for (const { geometry } of town.children) if (geometry?.index) {
         const { array: p } = geometry.attributes.position, { array: index } = geometry.index;

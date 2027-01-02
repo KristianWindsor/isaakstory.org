@@ -304,7 +304,7 @@
       "found": "It hangs in the open tower above the fire hall, on the left.",
       "ring": [0.165, 0.12, 0.07, 0.29],
       "next": "Look west along Main",
-      "sources": ["county-market-south", "map-1913", "photo-finds"]
+      "sources": ["county-market-south", "map-1913", "map-1921", "photo-finds"]
     },
     {
       "id": "west",
@@ -408,7 +408,7 @@
       "title": "Lamps down the middle of Market",
       "year": 1921,
       "photo": "market-north",
-      "text": "From Pfeffer, look north up Market to the grain elevator at the far end. A row of lamps runs down the middle of the street.",
+      "text": "From just south of Pfeffer, look north up Market to the grain elevator at the far end. A row of lamps runs down the middle of the street.",
       "try": "How many lamps can you count?",
       "found": "Four, one behind the other. The farthest stands at the crossing with Main.",
       "ring": [0.41, 0.22, 0.08, 0.5],

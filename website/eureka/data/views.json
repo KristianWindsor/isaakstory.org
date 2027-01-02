@@ -104,6 +104,7 @@
       "src": "/img/photos/1890s-eureka-collection-agency.jpg", "size": [3607, 2494], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-agency",
       "alt": "A man in a cap and vest stands in the doorway of two joined two-storey shops under a sign reading Mitschrich & Marcks and the painted words Eureka Collection Agency.",
       "text": "Two joined fronts on Main, two doors east of the German Bank, photographed from across the street. They are in the crowd photograph too, left of the bank. Match the sign board, the painted lettering and the two doors. In 1898 the map calls the west half an office and the east half a dwelling, and in 1904 the east half is a jeweler’s. We don’t know who the man in the doorway was.",
+      "cameras": { "1904": { "position": [463.25, -48.55, 5], "fov": 14.42 } },
       "position": [463.25, -45.35, 5.0], "bearing": 180, "pitch": 0, "roll": -0.02, "fov": 14.42, "center": 0.5, "shift": 0.783
     },
     {
@@ -111,7 +112,7 @@
       "title": "City Hall from Bowman’s lumber yard", "date": "Between 1893 and 1904", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-bowman-lumber-yard.jpg", "size": [3551, 2534], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-lumber",
       "alt": "Men, dogs and a team with a wagon in a lumber yard, with the yard office, a grain elevator and the two-storey City Hall behind.",
-      "text": "S. H. Bowman’s lumber yard on Main, east of the tracks, looking west past the yard office. City Hall, finished in June 1893, stands beyond the boxcar of the Wisconsin Central, with Vorlander’s elevator at the left. Match the office’s steep south gable, City Hall’s hipped roof and belfry and the elevator’s cupola. The picket fence with its gate stands on the line of the fence on the map, and the photograph gives its height. At the right the photograph has a low open shed close to the camera that isn’t on the map, and the map’s two-storey lumber sheds behind it aren’t built yet. City Hall has three chimneys where the model has one. We don’t know who the men were.",
+      "text": "S. H. Bowman’s lumber yard on Main, east of the tracks, looking west past the yard office. City Hall, finished in June 1893, stands beyond the boxcar of the Wisconsin Central, with Vorlander’s elevator at the left. Match the office’s steep south gable, City Hall’s hipped roof and belfry and the elevator’s cupola. The picket fence with its gate stands on the line of the fence on the map, and the photograph gives its height. At the right the photograph has a low open shed close to the camera that isn’t on the map, and the map’s two-storey lumber sheds behind it aren’t built yet. Look for the chimneys on City Hall’s roof. We don’t know who the men were.",
       "position": [977.34, 173.24, 12.01], "bearing": 306.41, "pitch": -2.87, "roll": -1.38, "fov": 47.54, "center": 0.5, "shift": 0.5,
       "print": [0.028, 0.045, 0.955, 0.82]
     },
@@ -129,7 +130,7 @@
       "title": "Market Street, looking south", "date": "Between 1907 and 1922", "match": "Camera matched to the map",
       "src": "/img/photos/1910s-eureka-market-street-south.jpg", "size": [503, 326], "credit": "McPherson County photo library", "source": "county-market-south",
       "alt": "A wide dirt street with a belfry over a two-storey frame building at the left and brick store fronts with round arches at the right.",
-      "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the Bazaar’s concrete front. Match the belfry, the arches and the long row of poles. The bank’s arches are of 1907, and there are no trees yet in front of the Bazaar, where a photograph of 1922 has a row.",
+      "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the two awnings on the Bazaar’s brick front. Match the belfry, the arches and the long row of poles. By June 1921 the fire department was at Fourth and Main. The fire hall beside City Hall was gone.",
       "position": [361.29, -344.48, 3.71], "bearing": 180.25, "pitch": 5.72, "roll": -0.65, "fov": 22.52, "center": 0.5, "shift": 0.5
     },
     {
@@ -137,8 +138,8 @@
       "title": "Market Street, looking north", "date": "1920s", "match": "Camera matched to the map",
       "src": "/img/photos/1920s-eureka-market-street-north.jpg", "size": [820, 490], "credit": "McPherson County photo library · card 90444", "source": "county-market-north",
       "alt": "A dirt street with a lamp standard in the middle, shop fronts along the left, large trees and houses at the right and a grain elevator at the far end.",
-      "text": "Looking up Market from Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The elevator stands a little farther right on the card than on the 1921 map.",
-      "position": [369.22, 408, 4.5], "bearing": 0.08, "pitch": 2.51, "roll": 0, "fov": 34.97, "center": 0.5, "shift": 0.5
+      "text": "Looking up Market from just south of Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The elevator stands a little farther right on the card than on the 1921 map.",
+      "position": [369, 442.2, 3.85], "bearing": 0.42, "pitch": 2.54, "roll": 0.08, "fov": 27.78, "center": 0.5, "shift": 0.5
     },
     {
       "id": "mill", "place": "mill", "building": "highway-538", "years": [1898],
@@ -180,7 +181,7 @@
       "src": "/img/photos/1910s-zion-lutheran-church-and-parsonage.jpg", "size": [515, 320], "credit": "McPherson County photo library", "source": "county-zion",
       "alt": "A wooden church with a tall spire and a west wing, a picket fence along the street and a low house with a hipped roof at the left.",
       "text": "The wings of 1907–08 are on. The low house with a hipped roof at the left is the old parsonage, which the congregation sold to the college in 1910 and moved away, so the town here has the two-storey parsonage of the 1913 map in its place. Match the spire, the pair of pointed windows in the end of the west wing and the picket fence along Main. The card is marked PH.",
-      "position": [-740.26, -9.01, 3], "bearing": 136.27, "pitch": 12.13, "roll": 0.98, "fov": 36.64, "center": 0.5, "shift": 0.5
+      "position": [-740.26, -9.01, 3], "bearing": 136.27, "pitch": 12.13, "roll": 0.98, "fov": 36.64, "center": 0.494, "shift": 0.519
     },
     {
       "id": "firemen", "place": "water", "years": [1898],

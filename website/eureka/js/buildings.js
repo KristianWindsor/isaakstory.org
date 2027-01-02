@@ -7,6 +7,7 @@ import {
 } from './kit.js';
 import { bell, gable, clippedGable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
 import { landmark } from './landmarks.js';
+import { shopDisplay } from './market.js';
 
 const WHITE = rgb(0xf1eee4), OLD_WHITE = rgb(0xe2ddd0);
 const HOUSE_PAINT = [WHITE, WHITE, WHITE, OLD_WHITE, rgb(0xe9dfc3), rgb(0xd8c79d), rgb(0xc9b27c), rgb(0xb9bfb8), rgb(0xa9b2a6), rgb(0xc7b7a0), rgb(0xaeb6bd)];
@@ -195,10 +196,19 @@ export class Builder {
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
     // `storefront` in looks.json gives a small office the false front a photograph shows, and `fronts` the other parts along the street that have one.
     const set = this.looks[b.id], more = set?.fronts?.[this.year] || [];
+    info.display = set?.display?.[this.year];
+    // The two contiguous parts of 237 Market have different walls and roofs but share one street front.
+    if (info.display && more.length) {
+      const [, north, east, south] = bounds([main, ...more.map(i => b.parts[i])].flatMap(p => p.poly));
+      info.shared = new Wall([east, north], [east, south]);
+    }
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
     else if (k === 'office' && (Math.abs(area(main.poly)) > 330 || set?.storefront?.includes(this.year))) this.shop(info, main);
     else this.mass(info, main, true);
-    for (const p of solid) if (p !== main) { if (more.includes(b.parts.indexOf(p))) this.shop({ ...info, main: p }, p); else this.wing(info, p); }
+    for (const p of solid) if (p !== main) {
+      if (more.includes(b.parts.indexOf(p))) this.shop({ ...info, main: p, look: this.look(b, p, rnd) }, p);
+      else this.wing(info, p);
+    }
     const bells = this.looks[b.id]?.bells;
     if (bells?.years.includes(this.year)) this.bells(info, bells);
     for (const p of porches) this.porch(info, p);
@@ -539,9 +549,12 @@ export class Builder {
       leanTo(m, f, r, g.floor + 13 + depth * 0.3, side, 0.3, { ...look, edge: shade(look.wallColor, 0.8) }, { over: 0.8 });
       return;
     }
-    const slope = 0.12; leanTo(m, f, r, y + depth * slope, side, slope, { roof: L.plank, roofColor: [0.9, 0.88, 0.85], wall: L.paint, wallColor: look.trim, edge: look.trim, soffit: rgb(0x9a9184) }, { over: 0.3 });
+    const awning = this.looks[b.id]?.awning;
+    const canvas = awning?.years.includes(this.year) && awning.posts;
+    const slope = .12;
+    if (!canvas) leanTo(m, f, r, y + depth * slope, side, slope, { roof: L.plank, roofColor: [0.9, 0.88, 0.85], wall: L.paint, wallColor: look.trim, edge: look.trim, soffit: rgb(0x9a9184) }, { over: 0.3 });
     const w = walls(p.poly).filter((q) => { const [x, z] = q.plan(q.len / 2, 1); return !this.site.at(x, z); }).reduce((a, q) => (!a || q.len > a.len ? q : a), null);
-    if (w) { const n = Math.max(1, Math.round(w.len / 9)); for (let i = 0; i <= n; i++) { const [x, z] = w.plan(clamp((w.len * i) / n, 0.4, w.len - 0.4), -0.5); post(m, x, z, this.ground(x, z) - 0.3, y - 0.1, look.trim, 0.19); } }
+    if (w) { const n = Math.max(1, Math.round(w.len / 9)); for (let i = 0; i <= n; i++) { const [x, z] = w.plan(clamp((w.len * i) / n, 0.4, w.len - 0.4), -0.5); post(m, x, z, this.ground(x, z) - .3, canvas ? g.floor + awning.edge + .8 : y - .1, look.trim, .19); } }
   }
 
   /** An open bell turret on a ridge. `at` is its place and `top` its peak, in feet above the floor. */
@@ -572,8 +585,15 @@ export class Builder {
     if (look.flat || wide > 46) {
       for (const r of rects) { const dd = dir[0] === 'u' ? r[2] - r[0] : r[3] - r[1], s = Math.min(0.04, 2.4 / dd); leanTo(m, f, r, body + 0.9, dir, s, { ...roofLook, roof: look.flat ? look.roof : L.composition }, { over: 0.4 }); }
       crest = body + 0.9;
-    } else for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(0.42, 7.5 / (wide / 2)), roofLook, { over: 0.6, rake: 0.5, cut: dir === 'u+' || dir === 'v+' ? [0, 0.52] : [0.52, 0], inset: dir === 'u+' || dir === 'v+' ? [0, 0.3] : [0.3, 0] }));
-    for (const w of fronts) this.front(info, w, w === front, crest, body, n);
+    } else if (info.display === 'gable') {
+      crest = gable(m, f, main, body, dir[0], .7, { ...roofLook, barge: true }, { over: .85, rake: .9 });
+    } else {
+      const rise = info.display && info.cornice ? clamp(info.cornice - body - .3, .5, 7.5) : 7.5;
+      for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(.42, rise / (wide / 2)), roofLook, { over: .6, rake: .5, cut: dir === 'u+' || dir === 'v+' ? [0, .52] : [.52, 0], inset: dir === 'u+' || dir === 'v+' ? [0, .3] : [.3, 0] }));
+    }
+    if (info.display) {
+      if (!info.shared || p === b._main) shopDisplay(this, info, info.shared || front, body, crest);
+    } else for (const w of fronts) this.front(info, w, w === front, crest, body, n);
     // rear and side openings
     for (const w of list) {
       if (fronts.includes(w) || w.len < 5) continue;

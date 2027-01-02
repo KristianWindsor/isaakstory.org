@@ -39,6 +39,7 @@
   {"type": "hydrant", "at": [-721, 715]},
   {"type": "hydrant", "at": [851, 40]},
   {"type": "hydrant", "at": [-703, 37]},
+  {"type": "fence", "height": 3.6, "rail": true, "line": [[408, 38], [425, 38]], "note": "The German Bank photograph shows a hitching rail in front of the walk on Main. Its length and distance from the curb are estimates."},
   {"type": "watertower", "at": [-640, -33.5], "tower": 70, "tank": [25, 18], "note": "The label beside the tower makes the tank 20 ft across and 26 ft high. The note on sheet 1 has it the other way round. Two photographs show a wide tank, about 25 ft across and 18 ft high, as the 1913 survey drew it. The tower is drawn at the sheet edge, so its exact position also comes from that survey."},
   {"type": "windmill", "at": [-640, -90], "height": 40, "note": "The sheet puts the windmill and 60 ft well “beyond” its north edge. The 1913 survey gives the place, and an 1896 photograph gives the height."}
  ],
