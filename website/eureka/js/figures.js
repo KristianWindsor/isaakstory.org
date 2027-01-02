@@ -1,7 +1,9 @@
 // Horses, oxen, wagons, sleds, autos, townspeople and rolling stock. These are period types, not portraits of
 // particular ones: nothing here is on the fire maps. Every model faces +x and stands on y = 0; units are feet.
-import { LAYER as L, Mesher, rgb, shade, seeded } from './kit.js';
+import { LAYER as L, Mesher, rgb, shade, seeded, smooth } from './kit.js';
 import { FORD } from './motion.js';
+import { sitter, PART } from './posed.js';
+import { modelT, tires } from './model-t.js';
 
 /** Tinted by each instance's own colour (see materials.js); anything darker than 1 in `ao` keeps its colour. */
 const OWN = 1, KEEP = 0.985, P = L.paint;
@@ -44,12 +46,21 @@ const box = (m, x0, x1, y0, y1, z0, z1, layer, c, ao = KEEP, o = {}) => { m.pris
 const fixed = (m, from) => { for (let i = from; i < m.n; i++) if (m.col[i * 4 + 3] === 255) m.col[i * 4 + 3] = 251; m.fill(); };
 const bar = (m, a, b, w, c, h = w, layer = P) => { const n = m.n; m.beam(a, b, w, layer, c, h); fixed(m, n); };
 
+// A work horse of about 16 hands, in feet: [x, y, half-width, half-height] along the body, x forward. The top line runs from the
+// buttock over the croup, a dip behind the withers and the withers; the bottom line from the thigh under the belly to the brisket.
 const HORSE = {
-  body: [[-2.6, 4.25, 0.12, 0.16], [-2.48, 4.2, 0.55, 0.62], [-2, 4.1, 0.86, 1], [-1.1, 3.95, 0.88, 1.02], [0, 3.86, 0.92, 1.08], [0.9, 3.95, 0.84, 1.14], [1.45, 4.1, 0.68, 1.1], [1.9, 4.18, 0.45, 0.8], [2.05, 4.2, 0.15, 0.35]],
-  neck: [[1.25, 4.5, 0.52, 1], [1.85, 5.15, 0.36, 0.74], [2.35, 5.85, 0.27, 0.52], [2.72, 6.4, 0.2, 0.36], [2.8, 6.55, 0.1, 0.2]],
-  head: [[2.5, 6.62, 0.1, 0.12], [2.65, 6.52, 0.24, 0.32], [2.95, 6.22, 0.3, 0.42], [3.35, 5.75, 0.2, 0.29], [3.68, 5.36, 0.18, 0.21], [3.8, 5.2, 0.08, 0.1]],
-  fore: [[1.3, 3.5, 0.27, 0.36], [1.36, 2.6, 0.19, 0.22], [1.42, 1.8, 0.15, 0.17], [1.42, 1, 0.09, 0.11], [1.42, 0.45, 0.13, 0.13], [1.55, 0.02, 0.19, 0.22]], hind: [[-1.85, 3.6, 0.34, 0.56], [-1.72, 2.7, 0.24, 0.32], [-2.1, 1.95, 0.14, 0.2], [-2, 1, 0.1, 0.13], [-1.95, 0.42, 0.13, 0.14], [-1.8, 0.02, 0.19, 0.22]],
-  tail: [[-2.5, 4.75, 0.1, 0.1], [-2.85, 4.2, 0.17, 0.17], [-2.95, 3.2, 0.2, 0.18], [-2.88, 2, 0.05, 0.05]],
+  body: [[-2.86, 4.25, .14, .18], [-2.76, 4.26, .44, .5], [-2.56, 4.28, .68, .72], [-2.22, 4.29, .86, .88], [-1.72, 4.28, .97, .97], [-1.1, 4.1, 1.03, 1.05],
+    [-.4, 3.95, 1.07, 1.07], [.3, 3.93, 1.07, 1.07], [.9, 4.02, 1.01, 1.1], [1.35, 4.15, .9, 1.15], [1.75, 4.22, .77, 1.03], [2.05, 4.22, .6, .78], [2.25, 4.18, .4, .44], [2.33, 4.15, .14, .16]],
+  // the crest arches over a deep base, and the throat narrows under the jowl
+  neck: [[1.3, 4.55, .6, 1.0], [1.75, 5.05, .51, .88], [2.15, 5.6, .42, .7], [2.5, 6.1, .34, .54], [2.74, 6.5, .27, .42], [2.86, 6.72, .15, .22]],
+  // poll, the wide jowl, the flat face, the swell of the muzzle and the lips
+  head: [[2.6, 6.8, .1, .12], [2.72, 6.72, .26, .36], [2.92, 6.46, .33, .5], [3.15, 6.12, .3, .42], [3.38, 5.8, .22, .3], [3.58, 5.5, .2, .27], [3.75, 5.28, .23, .27], [3.86, 5.12, .19, .2], [3.91, 5.04, .08, .1]],
+  // forearm, knee, cannon, fetlock and pastern down to the coronet, then the hoof; for the hind leg gaskin and hock instead
+  fore: [[1.35, 3.72, .3, .42], [1.4, 3.0, .24, .31], [1.43, 2.35, .17, .2], [1.45, 1.96, .165, .2], [1.45, 1.72, .125, .155], [1.45, 1.05, .105, .13], [1.46, .64, .14, .175], [1.52, .44, .115, .13], [1.6, .31, .135, .15]],
+  hind: [[-1.85, 3.8, .36, .6], [-1.8, 3.0, .27, .41], [-1.95, 2.46, .19, .27], [-2.12, 2.06, .15, .24], [-2.05, 1.76, .13, .17], [-2.0, 1.05, .11, .14], [-1.98, .64, .14, .175], [-1.9, .44, .115, .13], [-1.82, .31, .135, .15]],
+  hoof: [[.0, .31, .14, .155], [.03, .16, .17, .19], [.06, .02, .19, .22]],
+  dock: [[-2.5, 4.98, .14, .14], [-2.72, 4.82, .13, .13], [-2.86, 4.56, .1, .1]],
+  tail: [[-2.74, 4.86, .1, .1], [-2.9, 4.5, .16, .15], [-3.02, 3.95, .21, .17], [-3.06, 3.2, .24, .18], [-3.02, 2.45, .2, .15], [-2.96, 1.95, .08, .06]],
 };
 const OX = {
   body: [[-2.9, 4, 0.12, 0.2], [-2.75, 3.9, 0.7, 0.75], [-2.1, 3.7, 1, 1.12], [-1, 3.45, 1.08, 1.2], [0.2, 3.4, 1.08, 1.25], [1.2, 3.65, 0.94, 1.3], [1.8, 3.85, 0.72, 1.12], [2.2, 3.9, 0.35, 0.6]],
@@ -60,41 +71,111 @@ export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } 
   if (!ox && m.unhitched?.has(z)) return;
   m.begin(ox ? 'ox' : 'horse', x, z);
   const parts = m.parts = {};
-  const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
+  // The parts come in a fixed order, which mount.js relies on: body, neck and head, tail, four legs, what the head carries, then tack.
+  const K = ox ? OX : HORSE, at = (r, dz = 0, dx = 0) => r.map(([a, b, w, h]) => [a + x + dx, b, z + dz, w, h]); loft(m, at(K.body), ox ? 10 : 16, P, HIDE);
   parts.neck = m.n;
-  loft(m, at(K.neck), 8, P, HIDE); loft(m, at(K.head), 8, P, HIDE);
+  loft(m, at(K.neck), ox ? 8 : 12, P, HIDE); loft(m, at(K.head), ox ? 8 : 12, P, HIDE);
   const pivot = ox ? [x + 1.7, 4, z] : [x + 1.45, 4.6, z];
   m.turns?.('neck', parts.neck, ...pivot);
   parts.tail = m.n;
-  loft(m, at(K.tail), 5, P, ox ? HIDE : MANE, ox ? OWN : KEEP);
+  if (ox) loft(m, at(K.tail), 5, P, HIDE, OWN);
+  else { loft(m, at(K.dock), 8, P, HIDE); loft(m, at(K.tail), 9, P, MANE, KEEP, { across: [1, 0, 0] }); }
   m.turns?.('tail', parts.tail, x + K.tail[0][0], K.tail[0][1], z);
   parts.legs = [];
-  [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => { parts.legs.push(m.n); const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, { tag: [1, 3.4, ph + phase] }); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, { tag: [1, 3.4, ph + phase] }); });
+  [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => {
+    parts.legs.push(m.n); const tag = { tag: [1, 3.4, ph + phase] };
+    if (ox) { const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, tag); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, tag); return; }
+    loft(m, at(r, dz), 8, P, HIDE, OWN, tag); loft(m, at(K.hoof, dz, r.at(-1)[0]), 8, P, HOOF, KEEP, tag);
+  });
   parts.ears = m.n;
   if (ox) { for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] }); m.turns?.('neck', parts.ears, ...pivot); return; }
-  for (const s of [-1, 1]) loft(m, [[x + 2.62, 6.7, z + s * 0.14, 0.07, 0.09], [x + 2.6, 7.02, z + s * 0.17, 0.015, 0.02]], 4, P, HIDE, OWN, { across: [0, 0, 1] });
-  loft(m, [[x + 1.35, 5.5, z, 0.05, 0.12], [x + 1.75, 5.95, z, 0.06, 0.18], [x + 2.3, 6.5, z, 0.06, 0.16], [x + 2.62, 6.82, z, 0.04, 0.05]], 4, P, MANE, KEEP);
-  // Bridle, eyes and browband
-  for (const side of [-1, 1]) {
-    const cheek = z + side * .29;
-    loft(m, [[x + 2.98, 6.24, cheek, .08], [x + 3.05, 6.25, cheek, .06]], 6, P, MANE, KEEP);
-    bar(m, [x + 2.59, 6.68, cheek], [x + 3.57, 5.23, z + side * .22], .055, LEATHER);
+  // pricked ears, eyes, nostrils, a forelock and a mane along the crest
+  for (const s of [-1, 1]) {
+    loft(m, [[x + 2.66, 6.84, z + s * .15, .075, .1], [x + 2.64, 7.06, z + s * .18, .055, .065], [x + 2.6, 7.27, z + s * .19, .012, .015]], 5, P, HIDE, OWN, { across: [0, 0, 1] });
+    loft(m, [[x + 3.1, 6.2, z + s * .27, .02], [x + 3.13, 6.2, z + s * .3, .055, .045], [x + 3.16, 6.2, z + s * .27, .02]], 6, P, rgb(0x1c1512), KEEP, { across: [1, 0, 0] });
+    loft(m, [[x + 3.82, 5.22, z + s * .1, .02], [x + 3.86, 5.21, z + s * .13, .05, .035], [x + 3.88, 5.2, z + s * .1, .02]], 5, P, rgb(0x2a1e1a), KEEP, { across: [1, 0, 0] });
   }
-  bar(m, [x + 3.67, 5.61, z - .22], [x + 3.67, 5.61, z + .22], .075, LEATHER);
+  loft(m, [[x + 2.74, 6.9, z, .07, .05], [x + 2.95, 6.66, z, .09, .06], [x + 3.07, 6.42, z, .05, .03]], 5, P, MANE, KEEP);
+  const crest = K.neck.map(([a, b, , h], i, l) => { const p = l[Math.max(0, i - 1)], q = l[Math.min(l.length - 1, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy); return [x + a - dy / d * h * .92, b + dx / d * h * .92]; });
+  loft(m, [[crest[0][0] - .2, crest[0][1] - .05, z, .06, .1], ...crest.map(([a, b], i) => [a, b, z, .11, i === crest.length - 1 ? .1 : .27]), [x + 2.7, 6.98, z, .05, .05]], 6, P, MANE, KEEP);
+  // bridle: crownpiece, browband, cheekpieces, noseband and bit; blinkers on a work horse
+  for (const side of [-1, 1]) {
+    const cheek = z + side * .3;
+    bar(m, [x + 2.62, 6.78, z + side * .2], [x + 3.55, 5.3, z + side * .22], .055, LEATHER);
+    bar(m, [x + 2.6, 6.8, z + side * .24], [x + 2.82, 6.82, z + side * .02], .05, LEATHER);
+    if (!saddle) m.prism([[x + 2.95, cheek], [x + 3.32, cheek], [x + 3.32, cheek + side * .05], [x + 2.95, cheek + side * .05]], 6.02, 6.36, P, LEATHER, { bottom: true, ao0: KEEP, ao1: KEEP });
+    loft(m, [[x + 3.72, 5.2, z + side * .26, .035], [x + 3.74, 5.2, z + side * .3, .035]], 6, P, IRONWORK, KEEP, { across: [1, 0, 0] });
+    // reins from the bit to the hames, or up to the rider's hands
+    bar(m, [x + 3.73, 5.2, z + side * .28], saddle ? [x + .88, 6.05, z + side * .44] : [x + 1.66, 5.55, z + side * .52], .035, LEATHER);
+  }
+  bar(m, [x + 2.84, 6.58, z - .27], [x + 2.84, 6.58, z + .27], .05, LEATHER);
+  bar(m, [x + 3.6, 5.58, z - .25], [x + 3.6, 5.58, z + .25], .07, LEATHER);
   m.turns?.('neck', parts.ears, ...pivot);
   parts.back = m.n;
   if (saddle) {
-    loft(m, [[x - 1.26, 4.85, z, .82, .3], [x - .92, 4.95, z, .94, .36],
-      [x + .1, 4.85, z, .9, .31], [x + .68, 5.04, z, .78, .36]], 10, P, LEATHER, KEEP);
+    // A stock saddle over a blanket: skirts down the barrel, a deep seat between the cantle and the horn, fenders and stirrups.
+    drape(m, x, z, -1.55, .95, 1.12, () => .03, rgb(0x5d3d34));
+    drape(m, x, z, -1.32, .72, 1.0, (u, a) => .07 + .26 * smooth(.62, 1, Math.abs(u - .47) * 2) * Math.cos(a) ** 6 * (u < .5 ? 1.25 : .9), LEATHER);
+    loft(m, [[x + .62, 5.42, z, .07], [x + .68, 5.66, z, .06], [x + .72, 5.72, z, .12, .1], [x + .74, 5.76, z, .05]], 8, P, LEATHER, KEEP);
+    strap(m, x, z, Array.from({ length: 19 }, (_, i) => [.28, 1.0 + i / 18 * (Math.PI * 2 - 2)]), .3, shade(LEATHER, .85)); // cinch
     for (const side of [-1, 1]) {
-      bar(m, [x - .4, 4.95, z + side * .74], [x + .06, 3.15, z + side * 1.1], .12, LEATHER);
-      bar(m, [x - .2, 3.15, z + side * 1.1], [x + .35, 3.15, z + side * 1.1], .09, IRONWORK);
+      bar(m, [x - .3, 4.7, z + side * 1.03], [x - .1, 3.5, z + side * 1.12], .22, shade(LEATHER, 1.1), .04);
+      bar(m, [x - .3, 3.4, z + side * 1.13], [x + .2, 3.4, z + side * 1.13], .12, IRONWORK, .08);
     }
     return;
   }
-  // harness: collar, back strap, traces
-  loft(m, [[x + 1.28, 4.42, z, 0.62, 1.14], [x + 1.42, 4.5, z, 0.8, 1.22], [x + 1.56, 4.58, z, 0.62, 1.1]], 10, P, LEATHER, KEEP);
-  for (const s of [-1, 1]) { bar(m, [x + 1.4, 4.15, z + s * 0.92], [x - 2.7, 3.5, z + s * 0.95], 0.09, LEATHER, 0.13); bar(m, [x + 0.1, 4.96, z + s * 0.12], [x + 0.1, 3.6, z + s * 0.97], 0.1, LEATHER, 0.05); } bar(m, [x + 1.3, 5.2, z], [x - 2.4, 4.95, z], 0.12, LEATHER, 0.05);
+  // Work harness: the collar and hames with their brass knobs, a back pad and belly band, traces to the singletree, breeching and hip straps
+  loft(m, [[x + 1.42, 4.6, z, .64, 1.07], [x + 1.55, 4.78, z, .74, 1.16], [x + 1.68, 4.95, z, .62, 1.04]], 14, P, LEATHER, KEEP);
+  for (const s of [-1, 1]) {
+    bar(m, [x + 1.34, 4.0, z + s * .74], [x + 1.82, 5.66, z + s * .38], .07, IRONWORK);
+    loft(m, [[x + 1.85, 5.72, z + s * .37, .02], [x + 1.88, 5.78, z + s * .37, .07], [x + 1.91, 5.84, z + s * .37, .02]], 6, P, rgb(0xb99050), KEEP, { across: [0, 1, 0] });
+    bar(m, [x + 1.42, 4.2, z + s * .96], [x + .9, 4.02, z + s * 1.13], .09, LEATHER, .13);
+    bar(m, [x + .9, 4.02, z + s * 1.13], [x - 2.7, 3.5, z + s * 1.13], .09, LEATHER, .13);
+  }
+  drape(m, x, z, -.25, .55, .62, (u, a) => .05 + .06 * Math.cos(a) ** 2, LEATHER);
+  strap(m, x, z, Array.from({ length: 25 }, (_, i) => [.15, (i / 24 - .5) * Math.PI * 2]), .2, LEATHER); // belly band
+  strap(m, x, z, Array.from({ length: 13 }, (_, i) => [.3 - i / 12 * 2.75, 0]), .1, LEATHER); // back strap to the crupper
+  for (const s of [-1, 1]) {
+    const low = Array.from({ length: 9 }, (_, i) => -1.15 - i / 8 * 1.62).map((u) => { const [yc, , h] = barrel(u); return [u, s * Math.acos(Math.max(-1, Math.min(1, (3.98 - yc) / h)))]; });
+    strap(m, x, z, low, .14, LEATHER); // breeching round the quarters
+    strap(m, x, z, Array.from({ length: 7 }, (_, i) => [-1.85, i / 6 * low[4][1]]), .08, LEATHER); // hip strap
+  }
+}
+
+/** The horse's barrel at `u` feet along it: [height of the middle, half-width, half-height]. */
+function barrel(u) {
+  const b = HORSE.body, i = Math.max(1, Math.min(b.length - 1, b.findIndex((r) => r[0] >= u))), p = b[i - 1], q = b[i], t = Math.max(0, Math.min(1, (u - p[0]) / (q[0] - p[0])));
+  return [1, 2, 3].map((k) => p[k] + (q[k] - p[k]) * t);
+}
+/** A strap on the hide through [feet along, radians from the top] points, `width` feet wide. */
+function strap(m, x, z, points, width, color) {
+  const at = ([u, a], d) => { const [yc, w, h] = barrel(u); return [x + u, yc + Math.cos(a) * (h + d), z + Math.sin(a) * (w + d)]; };
+  for (const face of [1, -1]) {
+    const o = m.n;
+    points.forEach((p, i) => {
+      const q = points[Math.min(points.length - 1, i + 1)], r = points[Math.max(0, i - 1)], a = at(p, .025), t = at(q, .025).map((v, k) => v - at(r, .025)[k]), n = at(p, .1).map((v, k) => v - a[k]);
+      let b = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]]; const l = Math.hypot(...b) || 1; b = b.map((v) => v / l * width / 2);
+      const nl = Math.hypot(...n) * face;
+      for (const k of [-1, 1]) m.v(a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k, n[0] / nl, n[1] / nl, n[2] / nl, i / 4, k, P, face > 0 ? color : shade(color, .7), KEEP);
+    });
+    for (let i = 0; i + 1 < points.length; i++) { const p = o + i * 2; if (face > 0) { m.t(p, p + 1, p + 2); m.t(p + 1, p + 3, p + 2); } else { m.t(p, p + 2, p + 1); m.t(p + 1, p + 2, p + 3); } }
+  }
+  m.fill?.();
+}
+/** Leather or cloth laid over the back from `x0` to `x1` feet and `reach` radians down each side, `lift(share along, angle)` feet clear of the hide. */
+function drape(m, x, z, x0, x1, reach, lift, color) {
+  const nu = 10, na = 10, first = m.n;
+  for (const face of [1, -1]) {
+    const o = m.n;
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= na; j++) {
+      const u = i / nu, a = (j / na - .5) * 2 * reach, along = x0 + (x1 - x0) * u, [yc, w, h] = barrel(along), d = lift(u, a) + (face < 0 ? -.015 : 0);
+      const ny = Math.cos(a) / h, nz = Math.sin(a) / w, l = Math.hypot(ny, nz) * face;
+      m.v(x + along, yc + Math.cos(a) * (h + d), z + Math.sin(a) * (w + d), 0, ny / l, nz / l, u, j / na, P, face > 0 ? color : shade(color, .7), KEEP);
+    }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < na; j++) { const p = o + i * (na + 1) + j, q = p + na + 1; if (face > 0) { m.t(p, p + 1, q); m.t(q, p + 1, q + 1); } else { m.t(p, q, p + 1); m.t(q, q + 1, p + 1); } }
+  }
+  m.fill?.();
+  return first;
 }
 
 /** A spoked wheel standing in the x-y plane, centred on the origin. */
@@ -109,44 +190,59 @@ export function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood 
   m.fill(); loft(m, [[x, y, z - 0.24, 0.17, 0.17], [x, y, z + 0.24, 0.17, 0.17]], 8, P, shade(wood, 0.8), KEEP, { across: [1, 0, 0] });
 }
 
-/** Someone in everyday clothes of the time. coat is tinted per person. */
-export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, focusing = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+/**
+ * The dress of the everyday town, from what the photographs of Eureka show (see scenes.json): dark jackets over charcoal vests,
+ * caps and brimmed hats, moustaches and full beards, and women in dark skirts with shawls. Faces and exact colors are illustrative.
+ * "own" is the color that each person of a crowd gets from life.js for their coat or dress.
+ */
+export const FOLK = {
+  man: { tall: 5.75, coat: 'own jacket', vest: 'charcoal', tie: 'black', chain: true, hat: 'black bowler', beard: 'moustache', hair: 'brown', legs: 'charcoal trousers' },
+  farmer: { tall: 5.7, coat: 'own jacket', open: .5, vest: 'charcoal', shirt: 'grey', hat: 'charcoal cap', beard: 'full', hair: 'black', legs: 'black trousers' },
+  woman: { tall: 5.25, woman: true, coat: 'own blouse', legs: 'own skirt', shawl: 'cream', hair: 'brown' },
+  child: { tall: 4.15, coat: 'own jacket', buttoned: true, hat: 'black cap', hair: 'tan', legs: 'charcoal trousers' },
+  driver: { tall: 5.7, coat: 'own jacket', vest: 'charcoal', hat: 'black brim', beard: 'moustache', hair: 'brown', legs: 'black trousers' }, // on a wagon, a horse or in a car
+};
+/** How much less detail an everyday figure gets than one of the photographs, who are seen close up. */
+export const PLAIN = .62;
+
+/**
+ * Draw one figure with the clothes of `o` (the vocabulary of scenes.json) and hand it to the everyday town's way of moving:
+ * the legs and arms swing when it walks and the head turns (see materials.js). `swing` is false for whoever sits or holds still,
+ * `arms` gives the height that raised arms swing from. It stands at x, y, z facing +x, turned by `turn`.
+ */
+export function dressed(m, o, hands, { x = 0, y = 0, z = 0, turn = 0, phase = 0, swing = true, arms = null, nod = true } = {}) {
   m.begin('person', x, z);
-  const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = tint === KEEP ? rgb(0x4d4740) : HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
-  if (riding) {
-    for (const s of [-1, 1]) {
-      loft(m, [[0, .25, s * .3, .31], [.28, .02, s * .83, .26], [.74, -.62, s * 1.06, .22],
-        [.42, -1.1, s * 1.13, .18], [.33, -1.87, s * 1.1, .14]], 8, P, dk, KEEP);
-      loft(m, [[.19, -1.85, s * 1.1, .18], [.43, -1.89, s * 1.1, .18],
-        [.88, -1.88, s * 1.1, .12]], 7, P, LEATHER, KEEP);
-    }
-  } else if (seated) { for (const s of [-1, 1]) { loft(m, R([[0, 0.25, s * 0.3, 0.28], [1.4, 0.35, s * 0.32, 0.24], [1.5, 0.3, s * 0.32, 0.2], [1.55, -1.3, s * 0.32, 0.17]]), 6, P, dk, KEEP); } }
-  else if (woman) loft(m, R([[0, 0.02, 0, 1.02, 0.98], [0, 0.5, 0, 0.95, 0.9], [0, 1.7, 0, 0.7, 0.64], [0, 2.9, 0, 0.5, 0.42], [0, 3.45, 0, 0.42, 0.32]]), 12, P, rgb(0x4a4048), KEEP);
-  else for (const s of [-1, 1]) { loft(m, R([[0, 2.9, s * 0.27, 0.27, 0.3], [0, 1.6, s * 0.28, 0.21, 0.23], [0, 0.3, s * 0.3, 0.17, 0.19]]), 7, P, dk, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); loft(m, R([[-0.12, 0.3, s * 0.3, 0.16, 0.14], [0.05, 0.12, s * 0.3, 0.17, 0.14], [0.45, 0.06, s * 0.32, 0.15, 0.1], [0.55, 0.05, s * 0.32, 0.05, 0.05]]), 6, P, HOOF, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); }
-  const b = seated ? -2.75 : 0, coat = woman ? [[0, 3.1, 0, 0.62, 0.5], [0, 3.5, 0, 0.47, 0.36], [0, 4.1, 0, 0.6, 0.45], [0, 4.6, 0, 0.66, 0.4], [0, 4.86, 0, 0.36, 0.28], [0, 4.95, 0, 0.15, 0.16]] : [[0, 2.45, 0, 0.6, 0.44], [0, 3.2, 0, 0.55, 0.4], [0, 4, 0, 0.66, 0.44], [0, 4.6, 0, 0.7, 0.38], [0, 4.86, 0, 0.42, 0.28], [0, 4.98, 0, 0.17, 0.17]];
-  loft(m, R(coat.map((r) => [r[0], r[1] + b, r[2], r[3], r[4]])), 10, P, c, tint);
-  if (focusing) {
-    for (const s of [-1, 1]) {
-      loft(m, [[0, 4.57, s * .59, .2], [.19, 3.87, s * .92, .19],
-        [.91, 4.56, s * .81, .145]], 8, P, c, tint);
-      loft(m, [[.91, 4.56, s * .81, .14], [1.1, 4.78, s * .63, .11]], 7, P, SKIN, KEEP);
-    }
-  } else if (alarmed) {
-    for (const s of [-1, 1]) {
-      const tag = [.52, 6.35, s > 0 ? 0 : 1];
-      loft(m, R([[0, 4.58, s * .56, .19], [.2, 5.12, s * 1.18, .17],
-        [.02, 5.98, s * 1.41, .12]]), 7, P, c, tint, { tag });
-      loft(m, R([[.02, 5.98, s * 1.41, .14], [.04, 6.26, s * 1.45, .1]]), 6, P, SKIN, KEEP, { tag });
-    }
-  } else for (const s of [-1, 1]) { const f = riding ? 1.15 : seated ? 1.28 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.1], [f + (seated ? .2 : .06), (seated ? 3.66 : 2.65) + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
-  const top = m.n;
-  loft(m, R([[0, 4.92 + b, 0, 0.16], [0.02, 5.1 + b, 0, 0.17], [0.05, 5.2 + b, 0, 0.26, 0.29], [0.05, 5.45 + b, 0, 0.31, 0.35], [0.02, 5.68 + b, 0, 0.27, 0.31], [0, 5.8 + b, 0, 0.1, 0.12]]), 9, P, SKIN, KEEP);
-  if (woman) loft(m, R([[-0.08, 5 + b, 0, 0.3, 0.32], [-0.1, 5.3 + b, 0, 0.37, 0.36], [-0.06, 5.62 + b, 0, 0.34, 0.36], [-0.04, 5.86 + b, 0, 0.13, 0.15]]), 9, P, hat ? rgb(0x5c4a3c) : rgb(0x39363a), KEEP);
-  else { const h = hat ? rgb(0x2b2725) : rgb(0x6b5a46); loft(m, R([[0, 5.6 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.64 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.66 + b, 0, 0.33, 0.37], [0, 6.05 + b, 0, 0.3, 0.33], [0, 6.12 + b, 0, 0.16, 0.18]]), 10, P, h, KEEP); }
-  if (!alarmed && !focusing) m.turns?.('head', top, x, y, z);
-  // place and turn
-  const ct = Math.cos(turn), st = Math.sin(turn); for (let i = first; i < m.n; i++) { const q = i * 3, n = i * 4, px = m.pos[q], pz = m.pos[q + 2], nx = m.nor[n], nz = m.nor[n + 2]; m.pos[q] = x + px * ct + pz * st; m.pos[q + 1] += y; m.pos[q + 2] = z - px * st + pz * ct; m.nor[n] = nx * ct + nz * st; m.nor[n + 2] = -nx * st + nz * ct; }
   m.fill();
+  const first = m.n, coarse = m.coarse, limbs = m.limbs = [];
+  m.coarse = PLAIN * (coarse || 1); m.eyes = true;
+  const scale = sitter(m, { ...o, holds: true }, hands);
+  m.coarse = coarse; m.eyes = false; delete m.limbs;
+  limbs.push([m.n, PART.body]);
+  const tag = (from, to, t) => { for (let i = from; i < to; i++) for (let k = 0; k < 3; k++) m.gait[i * 3 + k] = t[k]; };
+  let head = null;
+  for (let i = 0; i + 1 < limbs.length; i++) {
+    const [from, code] = limbs[i], to = limbs[i + 1][0], right = code % 2 === 0; // left limbs have the lower code
+    if (code === PART.head) head = [from, to];
+    if (!swing) continue;
+    if (code === PART.leg || code === PART.leg + 1) tag(from, to, [.8, 2.95 * scale, (code === PART.leg + 1 ? 1 : 0) + phase]);
+    if (code === PART.arm || code === PART.arm + 1) tag(from, to, arms ? [.52, arms * scale, (code === PART.arm ? 1 : 0)] : [.45, 4.55 * scale, (right ? 0 : 1) + phase]);
+  }
+  // what is "own" takes the person's color, keeping the shading of folds and linings
+  for (let i = first; i < m.n; i++) { const c = i * 4; if (m.col[c + 1] === 0 && m.col[c] > 0 && m.col[c] === m.col[c + 2]) { m.col[c + 1] = m.col[c]; m.col[c + 3] = 255; } }
+  const ct = Math.cos(turn), st = Math.sin(turn);
+  for (let i = first; i < m.n; i++) { const q = i * 3, n = i * 4, px = m.pos[q], pz = m.pos[q + 2], nx = m.nor[n], nz = m.nor[n + 2]; m.pos[q] = x + px * ct + pz * st; m.pos[q + 1] += y; m.pos[q + 2] = z - px * st + pz * ct; m.nor[n] = nx * ct + nz * st; m.nor[n + 2] = -nx * st + nz * ct; }
+  if (head && nod) m.moves?.push({ code: 5, from: head[0], to: head[1], pivot: [x, y, z] });
+  m.fill();
+  return scale;
+}
+
+/** Someone in everyday clothes of the time. The coat or dress is tinted per person unless `tint` keeps it. */
+export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, focusing = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+  const kind = child ? 'child' : woman ? 'woman' : seated ? (hat ? 'driver' : 'farmer') : hat ? 'man' : 'farmer', o = { ...FOLK[kind], seated: seated || riding, astride: riding };
+  // A driver whose colors are kept wears the same dark clothes in every wagon.
+  if (tint === KEEP) for (const k of ['coat', 'legs']) if (o[k]?.startsWith('own')) o[k] = o[k].replace('own', k === 'legs' ? 'black' : woman ? 'charcoal' : 'brown');
+  const hands = alarmed ? [[.12, 6.05, -1.2], [.12, 6.05, 1.2]] : focusing ? [[1.0, 4.72, -.5], [1.0, 4.72, .5]] : riding || (seated && !woman) ? ['reins', 'reins'] : seated ? ['lap', 'lap'] : ['down', 'down'];
+  dressed(m, o, hands, { x, y, z, turn, phase, swing: !seated && !riding, arms: alarmed ? 6.35 : null, nod: !alarmed && !focusing });
 }
 
 function sack(m, x, y, z, long, turn, tone, cloth = 0xcbb58c) { const c = Math.cos(turn) * long, s = Math.sin(turn) * long; loft(m, [[x - c, y, z - s, 0.18, 0.12], [x - c * 0.85, y, z - s * 0.85, 0.5, 0.34], [x, y, z, 0.58, 0.4], [x + c * 0.85, y, z + s * 0.85, 0.5, 0.34], [x + c, y, z + s, 0.18, 0.12]], 7, L.stucco, shade(rgb(cloth), tone), KEEP, { across: [-Math.sin(turn), 0, Math.cos(turn)] }); }
@@ -171,54 +267,6 @@ function buggy(m) {
   const top = [[-2.7, y + 2.2], [-2.75, y + 4.3], [-2.2, y + 5], [0.4, y + 5.15], [0.9, y + 4.9]]; for (let i = 0; i + 1 < top.length; i++) { const [a, p] = top[i], [c, q] = top[i + 1], f = [[a, p, 1.35], [a, p, -1.35], [c, q, -1.35], [c, q, 1.35]], uv = [[0, 0], [1, 0], [1, 1], [0, 1]]; m.face(f, uv, P, b, KEEP); m.face(f.slice().reverse(), uv, P, shade(b, 0.8), KEEP); } for (const s of [-1.33, 1.33]) { bar(m, [-1.6, y + 1.2, s], [-2.6, y + 4.3, s], 0.07, IRONWORK); bar(m, [-1.4, y + 1.2, s], [0.6, y + 5, s], 0.07, IRONWORK); }
   bar(m, [-2.6, 2.1, 0], [2.4, 2, 0], 0.2, b); for (const s of [-1.1, 1.1]) bar(m, [2.3, 2.2, s], [9, 3.3, s], 0.14, rgb(0x5c3a28), 0.16);
 }
-/** Open touring car of the 1910s. */
-function auto(m) {
-  const b = rgb(0x1e1d1e), glossy = P;
-  loft(m, [[-4.7, 2.7, 0, 1.6, 0.5], [-4.6, 2.75, 0, 1.95, 0.85], [-3, 2.8, 0, 2.05, 0.98], [0, 2.8, 0, 2.05, 0.95], [1.6, 2.8, 0, 1.9, 0.92], [2.4, 2.85, 0, 1.35, 0.9]], 14, glossy, b, KEEP); // tub
-  loft(m, [[2.3, 2.85, 0, 1.15, 0.92], [3.6, 2.85, 0, 1, 0.86], [4.95, 2.8, 0, 0.95, 0.84]], 12, glossy, b, KEEP); box(m, 4.9, 5.1, 1.9, 3.75, -0.98, 0.98, P, rgb(0x3a3734)); box(m, 5.1, 5.13, 2.05, 3.55, -0.84, 0.84, P, rgb(0x55504a));
-  box(m, -4.4, 2.2, 3.5, 3.62, -1.55, 1.55, P, rgb(0x2a2422)); for (const x of [-3.6, -0.4]) { loft(m, [[x, 3.75, -1.6, 0.8, 0.35], [x, 3.75, 1.6, 0.8, 0.35]], 7, P, rgb(0x342b28), KEEP, { across: [1, 0, 0] }); box(m, x - 1, x - .7, 3.64, 4.83, -1.65, 1.65, P, rgb(0x342b28)); }
-  for (const s of [-1, 1]) { // fenders, running board, lamps
-    const f = [[-5.6, 2.1], [-5, 2.95], [-4, 3.2], [-3, 2.9], [-2.4, 1.5], [2, 1.5], [2.9, 2.7], [3.8, 3.15], [4.8, 3], [5.6, 2.3]]; for (let i = 0; i + 1 < f.length; i++) bar(m, [f[i][0], f[i][1], s * 2.35], [f[i + 1][0], f[i + 1][1], s * 2.35], 0.95, b, 0.08);
-    loft(m, [[4.75, 3.2, s * 1.35, 0.2, 0.2], [5.05, 3.2, s * 1.35, 0.42, 0.42], [5.35, 3.2, s * 1.35, 0.42, 0.42]], 10, P, rgb(0x5d564b), KEEP, { across: [0, 0, 1] }); loft(m, [[5.35, 3.2, s * 1.35, 0.37, 0.37], [5.37, 3.2, s * 1.35, 0.37, 0.37]], 10, P, rgb(0xd9d4c4), KEEP, { across: [0, 0, 1] });
-    bar(m, [2.05, 3.7, s * 1.75], [1.9, 5.7, s * 1.75], 0.09, IRONWORK); for (const [a, c] of [[-4.6, -4.9], [-1.8, -2.2]]) bar(m, [a, 3.7, s * 1.9], [c, 6.25, s * 1.85], 0.09, IRONWORK); bar(m, [2.05, 5.3, s * 1.75], [1.1, 6.35, s * 1.8], 0.08, IRONWORK);
-  }
-  for (const h of [3.75, 4.7, 5.68]) bar(m, [2.05 - (h - 3.7) * 0.075, h, -1.75], [2.05 - (h - 3.7) * 0.075, h, 1.75], 0.09, IRONWORK); // windscreen frame
-  { const r = [[-5, 6.05], [-4.6, 6.35], [-2, 6.55], [0.6, 6.5], [1.3, 6.3]], uv = [[0, 0], [1, 0], [1, 1], [0, 1]]; for (let i = 0; i + 1 < r.length; i++) { const [a, p] = r[i], [c, q] = r[i + 1], f = [[a, p, 1.95], [c, q, 1.95], [c, q, -1.95], [a, p, -1.95]]; m.face(f, uv, P, rgb(0x2c2a28), KEEP); m.face(f.map(([u, v, w]) => [u, v - 0.06, w]).reverse(), uv, P, rgb(0x4a443c), KEEP); for (const s of [-1.95, 1.95]) { const g = [[a, p - 0.35, s], [c, q - 0.35, s], [c, q, s], [a, p, s]]; m.face(g, uv, P, rgb(0x2c2a28), KEEP); m.face(g.slice().reverse(), uv, P, rgb(0x2c2a28), KEEP); } } }
-  // Rear axle, differential, canvas back with a narrow window and a spare.
-  for (const axle of [-4.15, 4.15]) bar(m, [axle, 1.25, -2.34], [axle, 1.25, 2.34], .19, IRONWORK);
-  loft(m, [[-4.15, 1.25, -.52, .13], [-4.15, 1.25, -.22, .4], [-4.15, 1.25, .22, .4],
-    [-4.15, 1.25, .52, .13]], 10, P, IRONWORK, KEEP, { across: [1, 0, 0] });
-  box(m, -4.92, -4.68, 3.14, 4.87, -1.86, 1.86, P, rgb(0x302e2c));
-  box(m, -4.92, -4.68, 5.62, 6.07, -1.86, 1.86, P, rgb(0x302e2c));
-  for (const s of [-1, 1]) {
-    box(m, -4.92, -4.68, 4.87, 5.62, s * 1.5 - .36, s * 1.5 + .36, P, rgb(0x302e2c));
-    loft(m, [[-5.46, 2.63, s * 1.69, .17], [-5.14, 2.63, s * 1.69, .22]],
-      10, P, rgb(0xb88a45), KEEP);
-    loft(m, [[-5.49, 2.63, s * 1.69, .14], [-5.46, 2.63, s * 1.69, .14]],
-      10, P, rgb(0x970e08), KEEP);
-  }
-  bar(m, [-5.57, 1.32, -2.32], [-5.57, 1.32, 2.32], .13, rgb(0x79746a), .19);
-  const first = m.n;
-  wheel(m, 1.25, 0, { y: 0, wide: .34, tyre: rgb(0xb9b2a4), wood: rgb(0x493b2d) });
-  for (let i = first; i < m.n; i++) {
-    const j = i * 3, k = i * 4, x = m.pos[j], nx = m.nor[k];
-    m.pos[j] = -5.18 - m.pos[j + 2];
-    m.pos[j + 1] += 3.17;
-    m.pos[j + 2] = x;
-    m.nor[k] = -m.nor[k + 2];
-    m.nor[k + 2] = nx;
-  }
-  // Wooden dash and brass instrument bezels behind the windscreen.
-  box(m, 1.74, 2.08, 3.44, 4.1, -1.75, 1.75, L.plank, WOOD);
-  for (const [z, r] of [[-.15, .26], [.51, .17], [.98, .13]]) {
-    loft(m, [[1.71, 3.82, z, r], [1.75, 3.82, z, r]], 14, P, rgb(0xbc9352), KEEP);
-    loft(m, [[1.69, 3.82, z, r * .82], [1.71, 3.82, z, r * .82]], 14, P, MANE, KEEP);
-    bar(m, [1.68, 3.82, z], [1.68, 3.82 + r * .55, z - r * .5], .022, HIDE);
-  }
-  bar(m, [1.12, 4.12, -.87], [1.65, 3.44, -.87], .13, IRONWORK);
-  bar(m, [-3.6, 1.3, 0], [4, 1.3, 0], 0.4, IRONWORK, 0.3);
-}
-
 const RAIL_RED = rgb(0x7a3f30), RAIL_IRON = rgb(0x2a2827);
 function truck(m, x, r = 1.4) { for (const a of [-2.6, 2.6]) { for (const s of [-1, 1]) { loft(m, [[x + a, r, s * 2.35 - 0.2, r, r], [x + a, r, s * 2.35 + 0.2, r, r]], 16, P, RAIL_IRON, KEEP, { across: [1, 0, 0] }); } bar(m, [x + a, r, -2.4], [x + a, r, 2.4], 0.4, RAIL_IRON); } for (const s of [-1, 1]) { bar(m, [x - 3.4, r + 0.6, s * 3.05], [x + 3.4, r + 0.6, s * 3.05], 0.3, RAIL_IRON, 0.35); bar(m, [x - 2.6, r - 0.5, s * 3.05], [x + 2.6, r - 0.5, s * 3.05], 0.25, RAIL_IRON, 0.25); bar(m, [x, r - 0.5, s * 3.05], [x, r + 0.6, s * 3.05], 1.3, RAIL_IRON, 0.4); } bar(m, [x, r + 0.8, -3], [x, r + 0.8, 3], 1.1, RAIL_IRON, 0.5); }
 /** Wooden 34-foot boxcar. */
@@ -271,14 +319,16 @@ export const RIGS = {
   empty: { horses: pair, build(m) { wagon(m, { load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 6.3, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   sled: { horses: pair, build(m) { wagon(m, { load: 'none', sled: true }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 5.35, 0.5, { seated: true, hat: 1, tint: KEEP }); person(m, 3, 5.35, -0.6, { seated: true, woman: true, tint: KEEP }); }, wheels: [], track: 2.45, long: 20 },
   buggy: { horses: [[6.4, 0]], build(m) { buggy(m); fixed(m, 0); animal(m, false, 6.4, 0); }, wheels: [[2.3, 1.85], [-2.3, 2.05]], track: 2.2, long: 13 },
-  auto: { build(m) { auto(m); fixed(m, 0); }, wheels: [[4.15, 1.25], [-4.15, 1.25]], track: 2.34, long: 11, rubber: true, car: FORD },
+  auto: { build(m) { modelT(m, detail.year, m.still); fixed(m, 0); }, wheels: [[4.15, 1.25], [-4.15, 1.25]], track: 2.34, long: 11, rubber: true, car: FORD },
   boxcar: { build(m) { boxcar(m); }, wheels: [], long: 34 }, coach: { build(m) { coach(m); }, wheels: [], long: 52 }, engine: { build(m) { engine(m); }, wheels: [], long: 54 },
   man: { build(m) { person(m, 0, 0, 0, { hat: 1 }); }, wheels: [], long: 1 }, farmer: { build(m) { person(m, 0, 0, 0, { hat: 0 }); }, wheels: [], long: 1 }, woman: { build(m) { person(m, 0, 0, 0, { woman: true }); }, wheels: [], long: 1 }, child: { build(m) { person(m, 0, 0, 0, { child: true, hat: 0 }); }, wheels: [], long: 1 },
 };
+/** On a phone the everyday town is drawn with fewer sides to every rounded part. life.js sets this before it builds a town. */
+export const detail = { coarse: 0, year: 1921 };
 export function figure(name, still = true, unhitched, pieces) {
-  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces;
+  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces; m.coarse = detail.coarse; m.still = still;
   // The wheels come first: everything before the first horse or person is the wagon.
-  if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { const from = m.n; wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.turns('wheel', from, x, q, s * r.track); }
+  if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { const from = m.n; wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: tires(detail.year), wood: rgb(0x2b2a29) } : { x }); m.turns('wheel', from, x, q, s * r.track); }
   r.build(m); m.fill(); return m;
 }
-export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, rubber: true, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }
+export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, rubber: true, wide: 0.27, tyre: tires(detail.year), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }
