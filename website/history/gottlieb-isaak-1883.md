@@ -12,9 +12,9 @@ facts:
 
 Gottlieb Isaak (1883–1961) was a farmer north of Dodge, North Dakota, who served five terms in the North Dakota House of Representatives and one in the state Senate. He was a grandson of [August Isaak Sr.](august-isaak-1833.md), and his uncle [August Isaak Jr.](august-isaak-1870.md) had represented the same district before him.[^lawmakers][^bluebook][^family]
 
-![Gottlieb Isaak in a jacket and tie, one side of his face in deep shadow](../img/photos/1942-gottlieb-isaak-dodge.png)
+![Gottlieb Isaak in a dark suit and checked tie, seated in front of rows of desks with nameplates](../img/photos/gottlieb-isaak-dodge-at-desk.jpg)
 
-*Gottlieb Isaak in the [1942 North Dakota Blue Book](https://digitalhorizonsonline.org/digital/api/collection/ndbb/id/20724/download#page=49), p. 45. State Historical Society of North Dakota (Ref 353 N811 1942). [Another portrait at his desk](https://ndgenweb.com/mercer/Isaak/GottliebIsaakpics/Gottliebisaak1935NDStateSenator.jpg), shared by Betty Perkins on Mercer County NDGenWeb.*
+*Gottlieb Isaak at his desk. [Photograph](https://ndgenweb.com/mercer/Isaak/GottliebIsaakpics/Gottliebisaak1935NDStateSenator.jpg) shared by his granddaughter Betty Perkins on [Mercer County NDGenWeb](https://ndgenweb.com/mercer/Isaak/GottliebIsaak1883history.htm).*
 
 ## Early life
 
