@@ -5,7 +5,7 @@
 # ///
 """Build the migration globe's closer relief sheets. See docs/globe.md.
 
-uv run scripts/build-relief.py FOLDER [--download] [--wider | --us]
+uv run scripts/build-relief.py FOLDER [--download] [--wider | --us | --world]
 FOLDER caches AWS Terrain Tiles (GeoTIFF, Web Mercator).
 """
 import argparse
@@ -139,6 +139,52 @@ def mercator(lat):
     return math.degrees(math.asinh(math.tan(math.radians(lat))))
 
 
+def latitude(y):
+    return math.degrees(math.atan(math.sinh(math.radians(y))))
+
+
+def land_boxes():
+    """Bounding boxes of the globe's land, which base.json keeps cut into small pieces"""
+    base = json.loads((DATA / 'base.json').read_text())
+    boxes = []
+    for rings in base['land']:
+        x = y = 0
+        xs, ys = [], []
+        for i in range(0, len(rings[0]), 2):
+            x += rings[0][i]
+            y += rings[0][i + 1]
+            xs.append(x / base['unit'])
+            ys.append(y / base['unit'])
+        boxes.append((min(xs), min(ys), max(xs), max(ys)))
+    return boxes
+
+
+def world(prefix, zoom, size, step, boxes, south=-57, north=80.5):
+    """Sheets around the whole world from the far south of South America to the high Arctic, `size` degrees
+    of longitude, and as many Mercator degrees, apart by `step`. Only sheets with land are kept."""
+    result = {}
+    y, top, row = mercator(south), mercator(north), 0
+    while y < top - 1e-9:
+        x, col = -180, 0
+        s, n = round(latitude(y), 2), round(latitude(min(y + size, top)), 2)
+        while x < 180 - 1e-9:
+            w, e = x, min(x + size, 180)
+            if any(a < e and c > w and b < n and d > s for a, b, c, d in boxes):
+                result[f'{prefix}-{row}-{col}'] = (zoom, round(w, 2), s, round(e, 2), n)
+            x += step
+            col += 1
+        y += step
+        row += 1
+    return result
+
+
+# The rest of the world, at two scales: for the whole globe, and for a continent or a country. The sheets
+# overlap by a tenth or a twelfth of their width and fade over a thirtieth, so that the hills stay sharp at the joins.
+FEATHER = .03
+_land = land_boxes()
+WORLD = world('world-4', 4, 100, 90, _land) | world('world-6', 6, 24, 22, _land)
+
+
 def bounds(z, west, south, east, north):
     """Half-open bounds in the source pixel grid, including whole pixels only."""
     k = 512 * 2**z / 360
@@ -163,7 +209,7 @@ def download(folder, sheets):
         target.write_bytes(content)
 
     files = {p for sheet in sheets.values() for p, _, _ in tiles(*sheet)}
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(8) as pool:
         list(pool.map(get, sorted(files)))
 
 
@@ -220,11 +266,14 @@ def build(folder, sheets, jobs=1):
     with ThreadPoolExecutor(jobs) as pool:
         list(pool.map(lambda name: render(folder, name, sheets[name]), sheets))
     entries = []
-    for name, sheet in (SHEETS | WIDER | US).items():
+    for name, sheet in (SHEETS | WIDER | US | WORLD).items():
         z, west, south, east, north = sheet
         out = DATA / f'relief-{name}.webp'
         with Image.open(out) as image:
-            entries.append(dict(name=name, bounds=[west, south, east, north], width=image.width, height=image.height))
+            entry = dict(name=name, bounds=[west, south, east, north], width=image.width, height=image.height)
+        if name in WORLD:
+            entry['feather'] = FEATHER
+        entries.append(entry)
     (DATA / 'relief.json').write_text('[\n  ' + ',\n  '.join(map(json.dumps, entries)) + '\n]\n')
 
 
@@ -236,8 +285,9 @@ if __name__ == '__main__':
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--wider', action='store_true', help='rebuild the outer and coastal sheets')
     group.add_argument('--us', action='store_true', help='rebuild the US extension to the California grid')
+    group.add_argument('--world', action='store_true', help='rebuild the sheets of the rest of the world')
     args = parser.parse_args()
-    sheets = US if args.us else WIDER if args.wider else SHEETS | WIDER | US
+    sheets = US if args.us else WIDER if args.wider else WORLD if args.world else SHEETS | WIDER | US | WORLD
     if args.download:
         download(args.folder, sheets)
     build(args.folder, sheets, args.jobs)

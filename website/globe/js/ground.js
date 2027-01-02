@@ -1,9 +1,10 @@
 // The globe itself: sea with engraved shorelines, land with its hills, rivers and the borders of the year.
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { vector, unproject, smooth } from './geo.js';
-import { SLOTS, sheet, select } from './relief.js';
+import { sheet, select } from './relief.js';
+import { Terrain, TERRAIN, BASE } from './terrain.js';
 import { inYear } from '/borders/js/geo.js';
-import { Lines, bytes, rgb, shared } from './lines.js';
+import { Lines, bytes, rgb, shared, pixelStep } from './lines.js';
 import { decode, prepareChart, triangles } from './chart.js';
 
 const PAPER = '#efe7d6', SEA = '#d2dedb', LAND = '#f6eedd', INK = '#5d5347';
@@ -90,17 +91,9 @@ const landShader = /* glsl */`${SPOT}
         uniform vec4 uRegion;
         uniform float uOpacity;
     #endif
-    uniform sampler2D uSheets[${SLOTS}];
-    uniform vec4 uBounds[${SLOTS}];
-    uniform float uBlend[${SLOTS}];
-    float finer(float base, vec2 xy, sampler2D image, vec4 bounds, float amount) {
-        if (amount <= 0.) return base;
-        vec2 t = uv(xy, bounds);
-        vec2 margin = min(t, 1. - t);
-        float weight = smoothstep(0., .13, min(margin.x, margin.y));
-        return mix(base, texture2D(image, t).r, amount * weight);
-    }
-    uniform sampler2D uWorld, uEurope, uAmerica; uniform vec4 uWorldBox, uEuropeBox, uAmericaBox; uniform vec3 uLand; uniform float uFlat; varying vec3 vAt;
+    ${BASE}
+    ${TERRAIN}
+    uniform vec3 uLand; uniform float uFlat; varying vec3 vAt;
     #ifdef TINT
         // The border map paints each piece of land in the color of its state, with stripes for an occupier
         // (alpha 1) or a lattice for contested land (alpha 2), and lightens land that just changed hands.
@@ -115,14 +108,11 @@ const landShader = /* glsl */`${SPOT}
         vec3 p, ray; float miss;
         if (!spot(p, miss, ray) || distance(p, vAt) > .12) discard;
         vec2 at = degrees_(p);
-        float hill = texture2D(uWorld, uv(at, uWorldBox)).r, e = within(at, uEuropeBox), a = within(at, uAmericaBox);
-        if (e > 0.) hill = mix(hill, texture2D(uEurope, uv(at, uEuropeBox)).r, e);
-        if (a > 0.) hill = mix(hill, texture2D(uAmerica, uv(at, uAmericaBox)).r, a);
-        if (uFlat == 0. && uBlend[0] > 0. && abs(at.y) < 75.) {
-            vec2 xy = vec2(at.x, degrees(asinh(tan(radians(at.y)))));
-            // WebGL requires constant indices for the samplers.
-            ${Array.from({ length: SLOTS }, (_, i) =>
-                `hill = finer(hill, xy, uSheets[${i}], uBounds[${i}], uBlend[${i}]);`).join('\n')}
+        // Water is flat. On land, the size of a pixel on the ground chooses the detail of the hills.
+        float hill = .5;
+        if (uFlat == 0.) {
+            float facing = max(-dot(normalize(p), ray), .08), pxKm = uPixel * length(p - uEye) * 6371. / sqrt(facing);
+            hill = relief(at, degrees(asinh(tan(radians(at.y)))), pxKm);
         }
         float h = (hill - .5) * 2. * (1. - uFlat);
         #ifdef TINT
@@ -217,75 +207,6 @@ async function mapFile(name, signal) {
     return r;
 }
 const mapData = async name => (await mapFile(name)).json();
-
-// Cache only the textures needed now, and let each arrive independently.
-class Relief {
-    constructor(redraw) {
-        this.redraw = redraw;
-        this.sheets = [];
-        this.loading = 0;
-        this.textures = new Array(SLOTS).fill(null);
-        this.bounds = Array.from({ length: SLOTS }, () => new THREE.Vector4());
-        this.blend = new Float32Array(SLOTS);
-        this.uniforms = { uSheets: { value: this.textures }, uBounds: { value: this.bounds }, uBlend: { value: this.blend } };
-        mapData('relief').then(data => {
-            this.sheets = data.map(sheet);
-            redraw();
-        }).catch(error => console.warn('Local relief unavailable', error));
-    }
-
-    update(view, time) {
-        const wanted = select(this.sheets, view.now);
-        this.blend.fill(0);
-        this.textures.fill(null);
-        for (const { item } of wanted) {
-            if (this.loading >= SLOTS) break;
-            if (!item.texture) {
-                this.loading++;
-                item.texture = new THREE.TextureLoader().load(import.meta.resolve('/globe/data/relief-' + item.name + '.webp'), () => {
-                    this.loading--;
-                    item.loaded = performance.now();
-                    this.redraw();
-                }, undefined, () => {
-                    this.loading--;
-                    item.failed = true;
-                    item.texture.dispose();
-                    item.texture = null;
-                    this.redraw();
-                    console.warn('Local relief unavailable', item.name);
-                });
-                // The source is grayscale. One channel also keeps the GPU cache small.
-                item.texture.format = THREE.RedFormat;
-            }
-        }
-        // Keep the previous level under a finer sheet while it downloads
-        // and fades in, without requesting extra files or using extra slots.
-        const active = wanted.filter(w => w.item.loaded);
-        if (active.length < SLOTS && wanted.some(w => !w.item.loaded || !view.calm && time - w.item.loaded < 280)) {
-            const ready = this.sheets.filter(item => item.loaded && (view.calm || time - item.loaded >= 280));
-            for (const w of select(ready, view.now)) {
-                if (!active.some(a => a.item === w.item)) active.push(w);
-                if (active.length === SLOTS) break;
-            }
-            active.sort((a, b) => b.item.resolution - a.item.resolution);
-        }
-        let slot = 0;
-        for (const { item, alpha } of active) {
-            const fade = view.calm ? 1 : smooth(0, 280, time - item.loaded);
-            if (fade < 1) this.redraw();
-            if (!fade) continue;
-            this.textures[slot] = item.texture;
-            this.bounds[slot].fromArray(item.box);
-            this.blend[slot++] = alpha * fade;
-        }
-        for (const item of this.sheets) {
-            if (!item.loaded || active.some(w => w.item === item)) continue;
-            item.texture.dispose();
-            item.texture = null;
-            item.loaded = null;
-        }
-    }
-}
 
 // A closer hydrography layer replaces all the coarse ink in its window.
 // Covering the old lines also lets a river change shape without doubling.
@@ -491,9 +412,10 @@ export class Ground {
         }));
         sea.frustumCulled = false;
         sea.renderOrder = 0;
-        this.relief = new Relief(redraw);
-        const relief = { ...this.relief.uniforms, uWorld: { value: image('relief-world', redraw) }, uEurope: { value: image('relief-europe', redraw) }, uAmerica: { value: image('relief-america', redraw) },
+        const background = { uWorld: { value: image('relief-world', redraw) }, uEurope: { value: image('relief-europe', redraw) }, uAmerica: { value: image('relief-america', redraw) },
             uWorldBox: box(base.relief.world), uEuropeBox: box(base.relief.europe), uAmericaBox: box(base.relief.america) };
+        this.relief = new Terrain(redraw, background);
+        const relief = { ...background, ...this.relief.uniforms };
         // `tint` gives the land the colors of the border map: { width, uniforms } with uFills, uMarks and uFlash
         const surface = (color, flat, region = null, tint = null) => new THREE.ShaderMaterial({
             defines: { ...region ? { LOCAL: 1 } : {}, ...tint ? { TINT: tint.width } : {} }, transparent: !!region, forceSinglePass: true,
@@ -508,7 +430,8 @@ export class Ground {
         if (land) scene.add(mesh(triangles(base.land, base.unit), surface(LAND, 0), 1));
         this.coast = coast ? new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK }) : null;
         if (coast) scene.add(this.coast);
-        scene.add(new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 }));
+        this.shores = new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 });
+        scene.add(this.shores);
         this.rivers = base.rivers.map(({ width, lines }) => {
             const m = new Lines(lines.map(l => ({ points: line(l), width: [0, .9, 1.2, 1.7][width] })), { order: 3, color: '#6f97a3', opacity: .9 });
             scene.add(m);
@@ -567,12 +490,15 @@ export class Ground {
         this.redraw();
     }
 
-    /** From far away the lines grow finer. Small rivers and Europe's borders wait until the view is close enough. */
-    update(view, time) {
+    /**
+     * From far away the lines grow finer. Small rivers and Europe's borders wait until the view is close enough.
+     * The renderer bakes the hills that the view needs; without it the land shows the background maps.
+     */
+    update(view, time, renderer) {
         const { camera, now: { span }, scale } = view;
-        this.relief.update(view, time);
+        this.relief.update(view, time, renderer);
         this.osm = this.water?.update(view, time) ?? false;
-        this.detailed = this.relief.blend.some(weight => weight > 0) || Boolean(this.water?.regions.some(r => r.layer && !r.release));
+        this.detailed = this.relief.used || Boolean(this.water?.regions.some(r => r.layer && !r.release));
         const far = smooth(Math.log(2500), Math.log(12000), Math.log(span));
         if (this.coast) {
             this.coast.u.uWiden.value = -.55 * far;
@@ -590,5 +516,7 @@ export class Ground {
         this.year(this.when, 2 ** Math.round(Math.log2(11 / scale)));
         this.rivers.forEach((m, i) => { m.visible = span < [900, 3200, 9000][i]; });
         for (const { mesh } of this.america) mesh.u.uDash.value = 2 ** Math.round(Math.log2(10 / scale));
+        const step = pixelStep(view);
+        for (const m of [this.coast, this.shores, this.borders, ...this.rivers, ...this.america.map(a => a.mesh)]) m?.simplify(step);
     }
 }

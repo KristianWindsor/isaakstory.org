@@ -77,21 +77,52 @@ const fragment = /* glsl */`
         gl_FragColor = vec4(mix(uColor, vTint.rgb, uOwn), alpha * uOpacity * mix(1., vTint.a, uOwn));
     }`;
 
+// For each line, the points kept when no step may be shorter than a distance
+const kept = new WeakMap();
+function keep(points, step) {
+    let levels = kept.get(points);
+    if (!levels) kept.set(points, levels = new Map());
+    let index = levels.get(step);
+    if (!index) {
+        index = [0];
+        const limit = step / RADIUS;
+        for (let i = 1, last = points[0]; i < points.length; i++) {
+            const p = points[i];
+            if (i === points.length - 1 || Math.hypot(p[0] - last[0], p[1] - last[1], p[2] - last[2]) >= limit) {
+                index.push(i);
+                last = p;
+            }
+        }
+        levels.set(step, index);
+    }
+    return index;
+}
+
+/** The kilometers that a pixel of the screen covers at the middle of the view, rounded to a power of 2, or 0 when close */
+export function pixelStep(view) {
+    const km = 2 ** Math.round(Math.log2(1 / (view.scale * view.ratio)));
+    return km < .5 ? 0 : km;
+}
+
 /** Pack one instance per segment. The water worker can send these buffers
- * straight to the renderer without rebuilding the point arrays on the page. */
-export function packLines(lines) {
-    const n = lines.reduce((sum, l) => sum + Math.max(0, l.points.length - 1), 0);
+ * straight to the renderer without rebuilding the point arrays on the page.
+ * With `step`, points closer than that many kilometers to the last one kept are left out. */
+export function packLines(lines, step = 0) {
+    const pick = step ? lines.map(l => keep(l.points, step)) : null;
+    const n = lines.reduce((sum, l, j) => sum + Math.max(0, (pick ? pick[j] : l.points).length - 1), 0);
     const a = new Float32Array(n * 3), b = new Float32Array(n * 3), along = new Float32Array(n * 2), shape = new Float32Array(n * 2), tint = new Uint8Array(n * 4);
     let i = 0;
-    for (const { points, km, color, width = 1, side = 0 } of lines) {
-        for (let k = 0; k + 1 < points.length; k++, i++) {
-            a.set(points[k], i * 3);
-            b.set(points[k + 1], i * 3);
-            if (km) along.set([km[k], km[k + 1]], i * 2);
+    lines.forEach(({ points, km, color, width = 1, side = 0 }, j) => {
+        const index = pick?.[j], count = index ? index.length : points.length;
+        for (let k = 0; k + 1 < count; k++, i++) {
+            const p = index ? index[k] : k, q = index ? index[k + 1] : k + 1;
+            a.set(points[p], i * 3);
+            b.set(points[q], i * 3);
+            if (km) along.set([km[p], km[q]], i * 2);
             shape.set([width, side], i * 2);
             if (color) tint.set(color, i * 4);
         }
-    }
+    });
     return { a, b, along, shape, tint };
 }
 
@@ -112,11 +143,42 @@ export class Lines extends THREE.Mesh {
         super(geometry, material);
         this.frustumCulled = false;
         this.renderOrder = order;
+        this.step = 0;
         this.set(lines);
     }
 
+    /** New lines, or buffers that packLines made */
     set(lines) {
-        const { a, b, along, shape, tint } = Array.isArray(lines) ? packLines(lines) : lines;
+        this.source = Array.isArray(lines) ? lines : null;
+        this.packed = new Map();
+        this.show(this.source ? this.pack(this.step) : lines);
+    }
+
+    pack(step) {
+        let packed = this.packed.get(step);
+        if (!packed) {
+            packed = packLines(this.source, step);
+            if (this.packed.size > 2) this.packed.delete(this.packed.keys().next().value);
+            this.packed.set(step, packed);
+        }
+        return packed;
+    }
+
+    /**
+     * Leave out points closer than `step` kilometers to the last one kept, or none with 0. From far away,
+     * steps shorter than a pixel only pile up on top of each other, which costs the GPU much more than it shows.
+     */
+    simplify(step) {
+        if (step === this.step) return;
+        this.step = step;
+        if (!this.source) return;
+        // Fewer points of the same lines: hidden lines stay hidden
+        const visible = this.visible;
+        this.show(this.pack(step));
+        this.visible &&= visible;
+    }
+
+    show({ a, b, along, shape, tint }) {
         const n = a.length / 3;
         const g = this.geometry, put = (name, data, size, normal = false) => g.setAttribute(name, new THREE.InstancedBufferAttribute(data, size, normal));
         g.dispose();

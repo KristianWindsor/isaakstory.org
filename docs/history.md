@@ -26,7 +26,7 @@ Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts
 | Christian was probably the Bucharest blacksmith on Richard Isaak’s family tree. | Christian later worked as a blacksmith in Bucharest. |
 | John Keim played an important role in banking in Eureka. | In 1907 John Keim became vice president of the Farmers & Merchants State Bank. |
 
-**Qualify only the unresolved detail.** When the evidence clearly favors one reading, state it plainly, even if another remains possible. Absolute certainty is unnecessary. Explain the reasoning and remaining doubts in the dossier. Flag important inferences in the PR’s review guide.
+**Qualify only the unresolved detail.** When the evidence clearly favors one reading, state it plainly, even if another remains possible. Absolute certainty is unnecessary. Explain the reasoning and remaining doubts in the dossier. Flag important inferences in the PR’s description, under `Worth a look`.
 
 - A missing record alone doesn't call for “probably.” Solomon’s parents lived in Sofiental before and after his birth. Write “Solomon was born in Sofiental.” Explain the gap in the birth index in the dossier.
 - If two readings are about equally plausible and the difference matters, give both in one phrase and cite each one, as in `born in either Brandenburg[^book] or Pabianice[^death]`.

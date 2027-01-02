@@ -162,7 +162,7 @@ Check the facts against the records, then do the [editorial review](../docs/hist
 
 **Delivery**
 
-Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
+Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the PR's description. For preservation alone, submit just the source changes and rank the sources added or updated there with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
 
 Everything pushed or posted is public, including earlier commits. Keep sensitive information and restricted material out of the entire history. Dossiers under `research/` are outside the website.
 
