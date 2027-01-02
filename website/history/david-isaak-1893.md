@@ -9,7 +9,7 @@ facts:
 ---
 # David Isaak
 
-David Isaak (1893–1960) was a dairy farmer on the Missouri River near [Mannhaven](mannhaven-north-dakota.md), North Dakota. He farmed northeast of Hazen from his marriage in 1915 until 1951, and from 1923 he rented his father’s farm along the river. He and his wife, Rose Guenthner, raised eleven children, and he taught them to play music together as a family band.
+David Isaak (1893–1960) was a dairy farmer near [Mannhaven](mannhaven-north-dakota.md), North Dakota. He and his wife, Rose Guenthner, grew grain and milked about thirty cows on a farm along the Missouri River. They raised eleven children. David taught them to play instruments and formed a family band.[^history]
 
 ## Early life
 
@@ -17,25 +17,25 @@ David was born at Parkston, South Dakota, on February 10, 1893, the eldest son o
 
 ## Marriage
 
-On December 5, 1915, David married Rosalia Guenthner, the daughter of Adam and Wilhelmina Guenthner of Mannhaven, at the Lutheran church northeast of Hazen. It was a double wedding: at the same ceremony David’s sister Elizabeth married Rose’s brother Reinhold. The two couples celebrated their fortieth anniversary together in 1955.[^obit][^history][^liz]
+David married Rosalia Guenthner, known as Rose, on December 5, 1915, at the Lutheran church northeast of Hazen. In the same ceremony David’s sister Elizabeth married Rose’s brother Reinhold. Rose and Reinhold were the children of Adam and Wilhelmina Guenthner of Mannhaven. The two couples celebrated their fortieth anniversary together in 1955.[^obit][^history][^liz]
 
 ## The dairy farm
 
-After their marriage David and Rose farmed 21 miles northeast of Hazen, and they stayed on the land until 1951.[^obit][^rose] In 1923 David’s father went into the implement business at Krem and rented his own farm to David. August had bought that land in 1904. It lay along the Missouri on the former Fort Stevenson military reservation, seven miles northwest of Mannhaven, and he had enlarged it over the years.[^augobit]
+David and Rose began farming 21 miles northeast of Hazen in 1915.[^obit][^rose] In 1923 David rented his father’s river farm when August went into the farm machinery business in Krem. August had bought land on the former Fort Stevenson military reservation in 1904, seven miles northwest of Mannhaven, and had added to the farm over the years.[^augobit]
 
-They raised grain and Holstein cattle and milked about thirty cows. In 1928 they built a large dairy barn. It burned in the summer of 1933, with some of the animals, and they built another the same year. That barn burned in 1946, and a smaller one replaced it.[^history]
+The Isaaks kept a herd of Holsteins. In 1928 they built a large dairy barn. A fire destroyed it in the summer of 1933, killing some of the animals. They rebuilt that year. After a second fire in 1946, they put up a smaller barn.[^history]
 
-## Music
+## Music and church life
 
-David played several instruments and taught his children to play together in a band. They mostly played old-time music. In a [family photograph](https://ndgenweb.com/mercer/Isaak/IsaakDavidaccordianpic_1.jpg), David sits on a sofa with an accordion on his knee beside a boy playing a second accordion. On winter evenings the whole family sang and played cards together.[^history]
+David played several instruments. His family band played mostly old-time music. In a [family photograph](https://ndgenweb.com/mercer/Isaak/IsaakDavidaccordianpic_1.jpg), David sits on a sofa with an accordion on his knee. A boy beside him holds a second accordion. On winter evenings the family sang and played cards together.[^history]
 
-David and Rose were active in the Lutheran church of the Missouri Synod and held several church offices.[^history]
+David and Rose also held several offices in their Missouri Synod Lutheran church.[^history]
 
 ## Last years
 
-In 1951 David and Rose retired into Hazen. He was appointed city assessor in 1955 and belonged to St. Matthew’s Lutheran Church.[^obit] After nine years of failing health, he died in a Hazen hospital on April 26, 1960, at 67. He was buried in the St. Matthew’s church cemetery.[^obit][^cem]
+In 1951 David and Rose retired from farming and moved to Hazen. David belonged to St. Matthew’s Lutheran Church and became city assessor in 1955.[^obit]
 
-He left Rose, eleven children and 59 grandchildren.[^obit] Rose died in July 1977.[^rose]
+After nine years of failing health, David died in a Hazen hospital on April 26, 1960, at 67. He was buried in the cemetery at St. Matthew’s.[^obit][^cem] He was survived by Rose, their eleven children and 59 grandchildren.[^obit] Rose died in July 1977.[^rose]
 
 ## References
 

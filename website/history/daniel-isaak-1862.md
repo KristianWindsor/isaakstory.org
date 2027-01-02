@@ -7,25 +7,27 @@ facts:
 ---
 # Daniel Isaak
 
-Daniel Isaak (1862–1928) was a homesteader and mail carrier in North Dakota and a son of [Gottlieb Isaak](gottlieb-isaak-1834.md). He never married and lived for long stretches with his married sisters, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and Antonia Bruntsch.[^post05][^tripp]
+Daniel Isaak (1862–1928) homesteaded near Krem, North Dakota, and later carried the mail from Jewell to Ashley. At different times he made his home with two of his sisters, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and Antonia Bruntsch.[^census00][^april][^mail]
 
 ## Early life
 
-Daniel was born in [Sofiental](sofiental-bessarabia.md), Bessarabia, on May 11, 1862, where his father rented land.[^birth] In April 1878, at fifteen, he crossed on the [*Mosel*](mosel.md#isaak-passengers) with his parents and eight brothers and sisters.[^mosel] In June 1880 he was eighteen and living with his parents in Dakota Territory, southwest of the later town of Parkston.[^census80]
+Daniel was born on May 11, 1862, in [Sofiental](sofiental-bessarabia.md), Bessarabia, where his father, [Gottlieb Isaak](gottlieb-isaak-1834.md), rented land.[^birth] He was fifteen when he crossed the Atlantic on the [*Mosel*](mosel.md#isaak-passengers) in April 1878 with his parents and eight brothers and sisters.[^mosel] In June 1880 he lived with his parents in Dakota Territory, southwest of what became Parkston, South Dakota.[^census80]
 
 ## Mercer County
 
-In the mid-1880s Daniel went north with his parents to Mercer County, North Dakota, where the family settled near the later post office of Krem.[^gottlieb] In July 1892 he and A. B. Strickler were Mercer County’s delegates to the state and judicial conventions. That November he made final proof on his homestead, and in March 1893 he received the patent to 160 acres just northeast of Krem.[^tribune][^patent]
+In the mid-1880s Daniel went north with his parents to Mercer County. The family settled near the future site of the Krem post office.[^gottlieb] In July 1892 Daniel and A. B. Strickler represented the county at the state and judicial conventions.[^tribune] That November Daniel submitted final proof of his homestead claim. In March 1893 he received title to 160 acres just northeast of Krem.[^tribune][^patent]
 
 When his parents moved to [Eureka](eureka-south-dakota.md), Daniel stayed in North Dakota. In June 1900 he was living near [Mannhaven](mannhaven-north-dakota.md) with his sister Magdalena and her husband, [Adam Sailer](adam-sailer-1864.md), and working as a mail carrier.[^census00]
 
 ## Jewell
 
-By 1905 Daniel lived with his youngest sister, Antonia, and her husband, the Lutheran pastor [Otto Bruntsch](otto-bruntsch-1874.md), at Jewell, North Dakota. He carried the mail from Jewell to Ashley until January 1906, when the post office at Jewell was closed and its mail went to Ashley.[^april][^mail] On Good Friday 1905 he visited his parents in Eureka. His mother died that May.[^april][^louise]
+By 1905 Daniel was living in Jewell, North Dakota, with his youngest sister, Antonia, and her husband, the Lutheran pastor [Otto Bruntsch](otto-bruntsch-1874.md).[^april][^post05] On Good Friday that year he visited his parents in Eureka. His mother died the following month.[^april][^louise]
+
+Daniel carried the mail from Jewell to Ashley until January 1906, when the Jewell post office closed. From then on, mail for Jewell went to Ashley.[^mail]
 
 ## Last years
 
-In January 1920 Daniel was again living with Magdalena, by then a widow, in Tripp, South Dakota. Their father, Gottlieb, lived with them.[^tripp] Gottlieb died in January 1921.[^ledger] Daniel died on October 18, 1928, at 66.[^grhs]
+In January 1920 Daniel and his father shared a home in Tripp, South Dakota, with Magdalena, by then a widow. Daniel was still single.[^post05][^tripp] Gottlieb died a year later.[^ledger] Daniel died on October 18, 1928, at 66.[^grhs]
 
 ## References
 

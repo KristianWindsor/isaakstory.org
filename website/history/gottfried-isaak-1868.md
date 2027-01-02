@@ -21,7 +21,7 @@ Gottfried married [Caroline Leischner](caroline-leischner-isaak-1871.md) in Park
 
 ## The homestead
 
-The couple went north to join Gottfried’s father and brother. Their first child was born in North Dakota in December 1889.[^census00] They settled eighteen miles southwest of the later town of Kulm, in McIntosh County. Their nearest neighbors included the Patzer, Henneberg, Knopp and Irion families.[^kulm]
+The couple went north to join Gottfried’s father and brother. Their first child was born in North Dakota in December 1889.[^census00] They settled in McIntosh County, eighteen miles southwest of what became Kulm. Their nearest neighbors included the Patzer, Henneberg, Knopp and Irion families.[^kulm]
 
 Like other settlers they gathered buffalo bones and horns from the prairie to sell in Ellendale, a trip of about a week with oxen. On one of these trips the thirsty oxen headed for a lake and tipped the load into the water, with Gottfried and Caroline on it. The wet bones weighed more, and the check was a little larger.[^kulm]
 
@@ -29,7 +29,7 @@ Gottfried became a citizen in 1891.[^census20] He received the patent to a tree 
 
 ## Children
 
-Caroline had eleven children, two of whom died too young to be named in any census.[^census00][^census10] Nine children are known by name.[^kulm][^kulm67][^oscar][^birthdays][^grave]
+Gottfried and Caroline had eleven children. By 1910 three had died, including their eldest son, Gottfried.[^census00][^census10] Nine of the eleven are known by name.[^kulm][^kulm67][^oscar][^birthdays][^grave]
 
 | Child | Born | Later life |
 |---|---|---|

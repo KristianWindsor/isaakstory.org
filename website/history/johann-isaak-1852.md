@@ -21,7 +21,7 @@ The youngest, Rosalia, died on September 28, 1879. Johann and Louise left for Am
 
 Johann homesteaded 160 acres in what became Kulm Township, Hutchinson County, and received the patent in 1888. Four years later he gained title to a tree claim of the same size on the adjoining quarter section.[^patents]
 
-The farm had a two-story frame house and a separate summer kitchen. In May 1886 Christian arrived from Bessarabia with Gottlieb, Gottfried, and Gottlieb’s wife and two children. Christian and Gottlieb’s family lived in the summer kitchen until they left for the north in May 1887.[^memoir]
+The farm had a two-story frame house and a separate summer kitchen. In May 1886 Christian arrived from Bessarabia with Gottlieb, Gottfried, and Gottlieb’s wife and two children. Christian stayed in the summer kitchen with Gottlieb’s wife and children. In May 1887 he went north with Gottlieb and his family.[^memoir]
 
 Johann became a citizen. In 1900 he could read and write but spoke no English.[^census00] In the fall of 1906 he went to Rochester, Minnesota, for an operation, but the doctors declared his case hopeless and didn’t operate. He died on the farm on January 13, 1907, at the age of 54.[^death] He was buried at Hoffnungsberg Cemetery, two miles away.[^cemetery] His sons John and Nathaniel went on farming the land.[^sons]
 

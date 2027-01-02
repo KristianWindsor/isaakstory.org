@@ -8,31 +8,33 @@ facts:
 ---
 # Louise Hass
 
-Louise Hass (1855–1933) was a German colonist from [Kulm](kulm-bessarabia.md), Bessarabia, who came to Dakota Territory with her husband, [Johann Isaak](johann-isaak-1852.md), in 1880. She bore twelve children, of whom five grew up, and spent the last 26 years of her life as a widow in [Parkston, South Dakota](parkston-south-dakota.md).
+Louise Hass (1855–1933) came to Dakota Territory from Bessarabia in 1880 with her husband, [Johann Isaak](johann-isaak-1852.md). They farmed southwest of [Parkston, South Dakota](parkston-south-dakota.md). Five of their twelve children grew to adulthood.
 
 ## Family
 
-Louise was born in Kulm on August 23, 1855, the youngest daughter of Gottlieb Hass and Louise Pelz.[^birth] Her parents had married in Kulm in 1826, and their children were born over nearly thirty years, the last in 1858.[^parents] Her father, who had been born in Poland, died on March 22, 1865, when she was nine.[^father]
-
-Her sister Justina and her brother David also settled in Dakota. Justina and her husband, Johann Leischner, farmed twelve miles east of Louise. Louise’s brother-in-law [Gottlieb Isaak](gottlieb-isaak-1860.md) worked for them in the summer of 1886.[^justina][^memoir] David, the youngest of the family, and his wife, Euphrosyna, lived next door to Louise and Johann in 1880 and are buried in Parkston.[^census80][^hasz]
+Louise was born in [Kulm](kulm-bessarabia.md), Bessarabia, on August 23, 1855. She was the youngest daughter of Gottlieb Hass and Louise Pelz.[^birth] Her parents married in Kulm in 1826. Nearly thirty years separated their eldest child from their youngest, David, born in 1858.[^parents] Gottlieb, a native of Poland, died on March 22, 1865, when Louise was nine.[^father]
 
 ## Mannsburg
 
-Louise married Johann Isaak, a son of [Christian Isaak](christian-isaak-1821.md), in about 1874, and they settled in the village of Mannsburg. Their first four children were daughters. Salome was born in December 1875, Mathilde in June 1877, Lydia in August 1878 and Rosalia in August 1879. None of them lived six weeks.[^mannsburg] Rosalia died on September 28, 1879, and within months the couple left for America.[^census80]
+Around 1874 Louise married Johann Isaak, a son of [Christian Isaak](christian-isaak-1821.md). They settled in Mannsburg, where their first four children were born. Salome was born in December 1875, Mathilde in June 1877, Lydia in August 1878 and Rosalia in August 1879. None of the girls lived six weeks.[^mannsburg] Rosalia died on September 28, 1879. Within months Louise and Johann left for America.[^mannsburg][^census80]
 
 ## Dakota
 
-By June 1880 Louise and Johann were farming in Dakota Territory, next door to her brother David.[^census80] Their son John was born that November, the first of her children to live past infancy. Amelia, Mathilda, Nathaniel and Martha followed. Three more babies died: Mary at nine days in July 1885, Gottlieb at five months in October 1892 and Solomon at two months in September 1894. By the time she was 39 she had buried seven children.[^children][^cemetery]
+By June 1880 Louise and Johann had settled on a farm in Dakota Territory. Louise’s brother David and his wife, Euphrosyna, lived next door.[^census80][^hasz] That November Louise gave birth to John, her first child to survive infancy. Amelia, Mathilda, Nathaniel and Martha followed.[^children]
 
-The family farmed a homestead southwest of Parkston. In 1886 Johann’s father and brothers arrived from Bessarabia, and Christian and Gottlieb’s family lived in the summer kitchen until they went north in May 1887.[^memoir]
+Three more children died in infancy. Mary lived nine days in July 1885. Gottlieb died at five months in October 1892 and Solomon at two months in September 1894.[^cemetery]
+
+In 1886 Johann’s father, Christian, and his brothers Gottlieb and Gottfried arrived from Bessarabia. Christian stayed in the homestead’s separate summer kitchen with Gottlieb’s wife and two children. That summer [Gottlieb](gottlieb-isaak-1860.md) worked twelve miles to the east on the farm of Louise’s sister Justina and her husband, Johann Leischner. In May 1887 Christian went north with Gottlieb, his wife and their two children.[^justina][^memoir]
 
 ## Widowhood
 
-Johann died on the farm in January 1907, after doctors at Rochester, Minnesota, had declared his illness hopeless.[^johann] Their sons John and Nathaniel kept the land.[^sons]
+In the fall of 1906 Johann went to Rochester, Minnesota, for an operation. The doctors decided they could do nothing for him. He died on the farm in January 1907, and his sons John and Nathaniel kept the land.[^johann][^sons]
 
-Louise moved to Parkston and owned her house there. In 1910 her daughters Mathilda, 25, and Martha, 21, lived with her, and Martha worked as a dressmaker. In 1920 Martha was still at home.[^census10][^census20] By 1930 Louise lived alone on Ash Street, in a house valued at $1,500. She could read and write, but after fifty years in Dakota she spoke no English. Her birthplace was entered as Romania, which then held Bessarabia.[^census30]
+Louise moved into a house she owned in Parkston. In 1910 her daughters Mathilda, 25, and Martha, 21, lived with her. Martha worked as a dressmaker and was still at home in 1920.[^census10][^census20]
 
-Louise died in March 1933 at 77. She was buried at Hoffnungsberg Cemetery, two miles from the farm, where Johann lay.[^death][^cemetery]
+By 1930 Louise lived alone on Ash Street in a house valued at $1,500. She could read and write but spoke no English.[^census30]
+
+Louise died in March 1933 at 77, twenty-six years after Johann. Both were buried in Hoffnungsberg Cemetery, two miles from the farm.[^death][^cemetery]
 
 ## References
 

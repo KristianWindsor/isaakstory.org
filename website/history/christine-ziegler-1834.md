@@ -8,23 +8,25 @@ facts:
 ---
 # Christine Ziegler
 
-Christine Ziegler (1834–1926) was a Black Sea German who lived in Bessarabia, the Kuban region of the Caucasus and Dakota. She was married to [August Isaak Sr.](august-isaak-1833.md) for almost 71 years. Seven of their eleven children raised families, and when August died, fifteen months after her, the couple had 176 living descendants.[^death]
+Christine Ziegler (1834–1926) and her husband, [August Isaak Sr.](august-isaak-1833.md), raised a family in Bessarabia, the Kuban region of the Caucasus and Dakota Territory. They celebrated their seventieth wedding anniversary on the farm their youngest son had taken over near Parkston, South Dakota.[^anniversary]
 
 ## Bessarabia
 
 Christine was born in the colony of Beresina on March 12, 1834, and baptized three days later. Her parents were Adam Ziegler and Katharina Tramnitsky.[^birth] By the time she married, her father lived in Dennewitz, the village where August’s family had settled.[^marriage]
 
-On October 13, 1855, at 21, she married August in the Lutheran parish of Alt Elft.[^marriage] Their first eight children were born in Dennewitz between 1856 and 1868. Two of them died as babies: August in January 1862 at the age of a month, and Dorothea in March 1866 at seventeen months. A daughter Christina, born in December 1862, is not recorded again, and the name was given to another daughter in 1866.[^births][^deaths]
+Christine and August married on October 13, 1855, in the Lutheran parish of Alt Elft. She was 21.[^marriage] Their first eight children were born in Dennewitz between 1856 and 1868. A son named August died at a month old in January 1862. Their daughter Dorothea died in March 1866 at seventeen months. The couple gave the name Christina to two daughters, one born in December 1862 and the other in August 1866.[^births][^deaths]
 
 ## Michaelsfeld
 
-In 1868 the family moved to Michaelsfeld, a new Lutheran colony on the Dzhiga River north of Anapa, in the Kuban region east of the Black Sea.[^chart][^kuban] Christine’s son [August Jr.](august-isaak-1870.md) was born there in 1870, Gottlieb in 1872 and [William](william-isaak-1876.md) in 1876.[^family][^legis]
+In 1868 Christine and August moved to Michaelsfeld, a new Lutheran colony on the Dzhiga River north of Anapa, near the Black Sea.[^chart][^kuban] Their three youngest sons were born in the Kuban region, [August Jr.](august-isaak-1870.md) in 1870, Gottlieb in 1872 and [William](william-isaak-1876.md) in 1876.[^family][^legis]
 
 ## Dakota
 
-The family came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md) and settled in Hutchinson County in May 1879.[^death][^atlas] In June 1880 Christine and August were farming southwest of what became [Parkston](parkston-south-dakota.md), with eight of their children.[^census] In a [family portrait from about 1885](https://ndgenweb.com/mercer/Isaak/August_Isaak_Sr_family.JPG), three of their children stand behind the seated couple. Katharina is on the left, William in the middle and [August Jr.](august-isaak-1870.md) on the right. Gottlieb died in 1888 at sixteen.[^family]
+The Isaaks reached Dakota Territory by way of [Yankton](yankton-dakota-territory.md) and settled in Hutchinson County in May 1879.[^death][^atlas] By June 1880 Christine and August were farming southwest of what became [Parkston](parkston-south-dakota.md). Eight children lived with them.[^census]
 
-The youngest son, William, took over the farm, and Christine and August spent their last years in his house.[^anniversary][^christine] On Sunday afternoon, October 25, 1925, their children, grandchildren and great-grandchildren surprised them there on their seventieth wedding anniversary. Pastor J. Lambertus gave an address, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and many neighbors. Guests came from as far as Roscoe and Kaylor. Christine and August were in good health and still able to care for themselves.[^anniversary]
+In a [family portrait from about 1885](https://ndgenweb.com/mercer/Isaak/August_Isaak_Sr_family.JPG), three of the children stand behind their seated parents. Katharina is on the left, William in the middle and August Jr. on the right.[^family]
+
+William took over the farm, and Christine and August spent their last years in his home.[^anniversary][^christine] On Sunday afternoon, October 25, 1925, three generations of their descendants gathered there to surprise them for their seventieth wedding anniversary. Guests came from as far as Roscoe and Kaylor. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and his wife, Marie, served supper. Both in their nineties, Christine and August were still in good health and able to care for themselves.[^anniversary]
 
 Christine died at William’s home on September 17, 1926, at 92. Lambertus conducted her funeral at the Eigenfeld Lutheran church the following Monday, and she was buried in its cemetery.[^christine] August died fifteen months later and was also buried at Eigenfeld.[^death]
 
@@ -44,7 +46,7 @@ Christine died at William’s home on September 17, 1926, at 92. Lambertus condu
 | Gottlieb | 1872 | 1888 |
 | [William](william-isaak-1876.md) | 1876 | 1949 |
 
-The families of the seven who grew up are described in the article on [August Isaak Sr.](august-isaak-1833.md#children-and-descendants)
+Gottlieb died at sixteen. [Seven of the children raised families of their own](august-isaak-1833.md#children-and-descendants).[^family] When August died in December 1927, the couple had 176 living descendants, including two great-great-grandchildren.[^death]
 
 ## References
 

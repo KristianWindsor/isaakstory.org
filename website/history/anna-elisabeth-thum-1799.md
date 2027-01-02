@@ -4,20 +4,20 @@ aliases: Anna Elisabeth Tumm; Anna Elisabeth Thumm; Anna Luise Thum; Anna Elisab
 facts:
   Spouses: "[Johann Michael Isaak](johann-michael-isaak-1794.md), m. c. 1818; Georg Roloff, m. 1831"
   Children: 7
-  Family: Mother of [Christian Isaak](christian-isaak-1821.md)
+  Born: c. 1799 · Togarkle or Toperkle, Prussia
   Other names: Anna Elisabeth Tumm, Anna Elisabeth Thumm, Anna Luise Thum, Anna Elisabeth Isaak, Anna Elisabeth Roloff
 ---
 # Anna Elisabeth Thum
 
-Anna Elisabeth Thum (c. 1799–1837) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia. She married [Johann Michael Isaak](johann-michael-isaak-1794.md), the older brother of [Karl Isaak](karl-isaak-1796.md), and after his death in 1831 the widower Georg Roloff. Her son [Christian](christian-isaak-1821.md) emigrated to North Dakota in 1886.
+Anna Elisabeth Thum (c. 1799–1837) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia. She had four sons with [Johann Michael Isaak](johann-michael-isaak-1794.md) and three with Georg Roloff. Her son [Christian](christian-isaak-1821.md) emigrated to Dakota Territory in 1886.
 
 ## Origins
 
-Anna Elisabeth was born in Prussia in 1798 or 1799. Her birthplace is written *Togarkle* or *Toperkle* in the index of her death record.[^death]
+Anna Elisabeth was born in Prussia in 1798 or 1799. The name of her birthplace has been read as either *Togarkle* or *Toperkle*.[^death]
 
 ## Marriage to Johann Michael Isaak
 
-She married Michel, as he was known, in about 1818.[^flegel] They had four sons:
+Around 1818 Anna Elisabeth married Johann Michael Isaak, known as Michel, the older brother of [Karl Isaak](karl-isaak-1796.md).[^flegel]
 
 | Child | Born | Later life |
 |---|---|---|
@@ -26,21 +26,25 @@ She married Michel, as he was known, in about 1818.[^flegel] They had four sons:
 | Johann | July 24, 1828 | |
 | Gottlieb | December 12, 1830 | Died April 7, 1834 |
 
-The church records call her Anna Elisabeth Tumm at Johann’s baptism and Anna Luise Thum at Gottlieb’s. Christian Isaak, Michel’s younger brother, was Johann’s godfather.[^births] Michel died in August 1831, when Gottlieb was eight months old.[^flegel] Cholera had killed twenty people in Kulm that July.[^report]
+Michel’s younger brother Christian was godfather to Johann.[^births] In the baptismal entries for Johann in 1828 and Gottlieb in 1830, their mother appears under two names, Anna Elisabeth Tumm and Anna Luise Thum.[^births]
+
+In July 1831 cholera killed twenty people in Kulm.[^report] Michel died the following month, when Gottlieb was still a baby.[^flegel]
 
 ## Marriage to Georg Roloff
 
-On October 18, 1831, less than three months after Michel’s death, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md).[^roloff] He was born in Poland in about 1797, belonged to house no. 21 in Kulm and had three small children from his first marriage.[^georg]
+On October 18, 1831, less than three months after Michel’s death, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md).[^roloff] Born in Poland around 1797, Georg had farm no. 21 in Kulm. He had three young children from his first marriage.[^georg]
 
-Anna Elisabeth and Georg had three sons:
+Anna Elisabeth and Georg’s three sons were born in Kulm.[^births]
 
 - **Samuel**, born December 11, 1832
 - **Johann Friedrich**, born February 16, 1835
 - **Georg Adam**, born April 6, 1837
 
-Christian Lobe, the husband of Henriette Roloff, was godfather to Johann Friedrich and Georg Adam, as he had been to her Isaak son Gottlieb in 1830. A Karl Isaak stood for Georg Adam.[^births] Georg was godfather to Karl Isaak’s son Carl in 1832, and Anna Elisabeth godmother to Karl’s daughter Justine in 1837.[^births]
+Christian Lobe, the husband of Henriette Roloff, was godfather to two of the Roloff boys, Johann Friedrich and Georg Adam. He had also stood as godfather to Anna Elisabeth’s youngest son by Michel, Gottlieb.[^births]
 
-In the revision lists of 1835 and 1850 the Roloffs and Isaaks were entered under one household number.[^households] Christian grew up in his stepfather’s house. When his own son [Gottlieb](gottlieb-isaak-1860.md) was born in 1860, the family was still entered on the page of Georg’s house in the parish register.[^pb21]
+In 1832 Georg stood as godfather to Carl, a son of Michel’s brother Karl Isaak. Five years later Anna Elisabeth was godmother to Karl’s daughter Justine. A Karl Isaak was also among Georg Adam’s godparents.[^births]
+
+Anna Elisabeth’s son Christian grew up in his stepfather’s home. The censuses of 1835 and 1850 group the Roloffs and Isaaks under a single household number.[^households] In 1860, when Christian’s son [Gottlieb](gottlieb-isaak-1860.md) was born, the parish still listed the family under Georg’s household.[^pb21]
 
 ## Death
 

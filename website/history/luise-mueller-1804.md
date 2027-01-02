@@ -18,15 +18,19 @@ By September 1825 Luise and Johann lived in [Tarutino](tarutino-bessarabia.md). 
 
 Luise gave birth to Justina in Dennewitz on December 30, 1835, a year after the colony was founded. In those first years the villagers met for worship in farmhouses. They began building a school and prayer house in 1836 and opened it in 1838.[^den][^village]
 
-The Isaaks and their neighbors Wilhelm and Anna Koth took turns standing for each other’s children. Anna was godmother to Justina. Johann stood for the Koths’ daughter Wilhelmine, born in 1836, and their son Daniel, born in 1839. The Koths named Luise godmother to Magdalena, born in March 1841. Anna in turn was godmother to Luise’s son Daniel, born three months later.[^den]
+Justina’s godmother was Anna Koth. Johann became godfather to two children of Anna and her husband, Wilhelm Koth. Their daughter Wilhelmine was born in 1836 and their son Daniel in 1839.[^den]
 
-Luise was also godmother to Justine Weisspfennig, to the brothers Friedrich and Johann Krueger and to the sisters Wilhelmina and Maria Bettke. Wilhelm Koth was one of the godfathers of Luise’s son Friedrich, born in January 1844.[^den][^supp]
+In 1841 Luise and Anna each became godmother to the other’s child. Luise stood for Magdalena Koth, born in March, and Anna for Daniel Isaak, born in June. Wilhelm Koth was one of the godfathers of Luise’s son Friedrich, born in January 1844.[^den][^supp]
+
+Three other families in Dennewitz chose Luise as a godmother. Her godchildren included Justine Weisspfennig, the brothers Friedrich and Johann Krueger and the sisters Wilhelmina and Maria Bettke.[^den][^supp]
 
 ## Children and grandchildren
 
-Rosina died at fourteen in February 1838. Luise’s daughter Wilhelmina died in April 1840 at seven months. Three of her sons died within 36 days in the autumn of 1852. Karl Ludwig was nearly 27, Friedrich was eight and Daniel eleven. The following February, Karl Ludwig’s widow, Katharina, gave birth to a boy named Karl.[^rosina][^deaths][^karl]
+Two of Luise’s daughters died in Dennewitz. Rosina was fourteen when she died in February 1838, and Wilhelmina was seven months old when she died in April 1840.[^rosina][^deaths]
 
-The Isaaks and Koths later became relatives. Luise’s granddaughter Dorothea, a daughter of Christian, married Wilhelm and Anna’s son David Koth. Their daughter Rebekka was born in Dennewitz in June 1879.[^koth]
+In the autumn of 1852 three of Luise’s sons died within 36 days. Karl Ludwig was nearly 27, Friedrich was eight and Daniel eleven. The following February, Karl Ludwig’s widow, Katharina, gave birth to a boy named Karl.[^deaths][^karl]
+
+The Isaaks and Koths later became relatives when Luise’s granddaughter Dorothea married David Koth. Dorothea was Christian’s daughter, and David was the son of Wilhelm and Anna. David and Dorothea’s daughter Rebekka was born in Dennewitz in June 1879.[^koth]
 
 Two of Luise’s children went on to farm in Dakota. [August Isaak Sr.](august-isaak-1833.md) settled near Parkston, South Dakota, and Karolina and her husband, Michael Brost, settled at [Kulm, North Dakota](kulm-north-dakota.md). Luise’s nephew Fred Mueller Sr. took up a homestead north of Hazen, North Dakota.[^chart][^brost]
 

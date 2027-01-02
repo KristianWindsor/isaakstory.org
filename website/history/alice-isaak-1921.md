@@ -8,7 +8,7 @@ facts:
 ---
 # Alice Isaak
 
-Alice Estelle Isaak (1921–1989), later Alice Lamson, ran a gift shop at El Paseo in Santa Barbara, California. She grew up above her family’s [variety store](mewing-isaak-hardware.md#the-home-upstairs) in [Eureka, South Dakota](eureka-south-dakota.md), and belonged to the town’s first Girl Scout troop.[^lamson][^scouts]
+Alice Estelle Isaak (1921–1989), later Alice Lamson, grew up above her family’s [variety store](mewing-isaak-hardware.md#the-home-upstairs) in [Eureka, South Dakota](eureka-south-dakota.md). She belonged to the town’s first Girl Scout troop and went on to run a gift shop at El Paseo in Santa Barbara, California.[^lamson][^scouts][^albert]
 
 ![A girl in a light dress with rows of ruffles and dark strap shoes stands before a painted backdrop](../img/photos/alice-isaak-child.jpg)
 
@@ -18,7 +18,7 @@ Alice Estelle Isaak (1921–1989), later Alice Lamson, ran a gift shop at El Pas
 
 Alice was born in McPherson County, South Dakota, on May 8, 1921. Her parents, [Albert Isaak](albert-isaak-1887.md) and [Eva Roesch](eva-roesch-isaak-1900.md), raised her and her younger sister [Allegra](allegra-mcbirney-1927.md) in the apartment above the store.[^birth][^home] On errands around Eureka, Alice went to the Wellers for eggs, the Ehrmans for water and the Quasts for milk.[^albert]
 
-Alice was eleven when Mrs. Henry Ottmar organized the Meadow Lark troop in September 1932. The Lions Club lent the girls its rooms on Tuesdays. On May 12, 1933, four days after Alice’s twelfth birthday, the girls wore their uniforms in public for the first time at a Mother’s Day program they had prepared.[^scouts]
+Alice was eleven when Mrs. Henry Ottmar organized the Meadow Lark troop in September 1932. The girls met on Tuesdays in rooms lent by the Lions Club. On May 12, 1933, four days after Alice’s twelfth birthday, they wore their uniforms in public for the first time at a Mother’s Day program they had prepared.[^scouts]
 
 ![Three rows of Girl Scouts wearing Eureka sashes stand on steps with a drummer in front](../../research/sources/dakota/img/eureka-1887-1937/p211-girl-scouts.jpg)
 
@@ -26,11 +26,11 @@ Alice was eleven when Mrs. Henry Ottmar organized the Meadow Lark troop in Septe
 
 ## Iowa and California
 
-During the drought of 1935 the family moved to Cedar Falls, Iowa, where Albert and Eva ran [Apparel Art](apparel-art.md), a women’s clothing shop. In 1940 Alice was eighteen and still in school, with four years of high school behind her.[^albert][^home][^iowa]
+During the drought of 1935 the Isaaks moved to Cedar Falls, Iowa, where Albert and Eva ran [Apparel Art](apparel-art.md), a women’s clothing shop.[^albert][^home] In 1940 Alice was eighteen and still in school, with four years of high school behind her.[^iowa]
 
-By 1962 Alice lived with her parents in Santa Barbara, within walking distance of Allegra and her family. Alice ran a gift shop at El Paseo, a cluster of shops and restaurants around the historic Casa de la Guerra. “She meets and greets people from all over the country and loves her work,” Albert wrote to his old neighbors in Eureka.[^albert][^paseo]
+By 1962 Alice lived with her parents in Santa Barbara, within walking distance of Allegra and her family. She ran a gift shop in El Paseo, a shopping district built around the historic Casa de la Guerra. “She meets and greets people from all over the country and loves her work,” Albert wrote to his old neighbors in Eureka.[^albert][^paseo]
 
-Alice married [Robert Ward Lamson](/family-tree/#person/robertlamson1927), who was born in Los Angeles County in 1927.[^robert] She died in Santa Barbara on November 3, 1989, at 68. She and Robert, who died in 2004, are buried in the same lot in Goleta Cemetery.[^grave]
+Alice married [Robert Ward Lamson](/family-tree/#person/robertlamson1927), who was born in Los Angeles County in 1927.[^robert] She died in Santa Barbara on November 3, 1989, at 68. Robert died in 2004. They share a burial lot in Goleta Cemetery.[^grave]
 
 ## References
 

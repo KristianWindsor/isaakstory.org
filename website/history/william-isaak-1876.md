@@ -11,7 +11,7 @@ facts:
 ---
 # William Isaak
 
-William Isaak (1876–1949) was a farmer near [Parkston, South Dakota](parkston-south-dakota.md), who served two terms in the South Dakota House of Representatives. Born in the Kuban region of Russia, he came to Dakota as a small boy, farmed his parents’ homestead for most of his life and headed a farmers’ mutual insurance company for 36 years.
+William Isaak (1876–1949) farmed his parents’ homestead near [Parkston, South Dakota](parkston-south-dakota.md). He served two terms in the South Dakota House of Representatives, the first in 1905 and the second in 1923. He also headed a farmers’ mutual insurance company for 36 years.[^legis][^will]
 
 ![William Isaak in a dark suit and vest with a white collar and patterned tie](../img/photos/william-isaak-1910.jpg)
 
@@ -19,21 +19,27 @@ William Isaak (1876–1949) was a farmer near [Parkston, South Dakota](parkston-
 
 ## Early life
 
-William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus, the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] The family had moved there in 1868 from Dennewitz in Bessarabia, to the new Lutheran colony of Michaelsfeld north of Anapa.[^chart][^kuban] In 1879, when William was three, the family settled southwest of what became Parkston, in Hutchinson County, Dakota Territory.[^legis][^death][^atlas] In June 1880 he was the youngest of the eight children in his parents’ house.[^census]
+William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus. He was the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] In 1868 his parents had moved from Dennewitz in Bessarabia to Michaelsfeld, a new Lutheran colony north of Anapa in the Kuban region of Russia.[^chart][^kuban]
+
+In 1879, when William was three, the family settled in Hutchinson County, Dakota Territory, southwest of what became Parkston.[^legis][^death][^atlas] Eight children lived on the farm in June 1880.[^census]
 
 ## Farmer
 
-On February 23, 1896, William married Marie Hildebrand, the daughter of Johann Gottlieb Hildebrand and Wilhelmine Hoffmann.[^will][^marie] By 1910 William farmed the south half of section 28 in Susquehanna Township. Those 320 acres included his father’s original 160-acre homestead. He also held land just to the south in section 33.[^atlas][^land] William raised livestock. For twelve years he owned and ran a steam threshing outfit.[^legis] He served on the school board and was president of the German Mutual Farmers Insurance Company for 36 years.[^will]
+On February 23, 1896, William married Marie Hildebrand, the daughter of Johann Gottlieb Hildebrand and Wilhelmine Hoffmann.[^will][^marie]
+
+By 1910 William farmed the south half of section 28 in Susquehanna Township. Those 320 acres included his father’s original 160-acre homestead. He also held land just to the south in section 33.[^atlas][^land] He raised livestock and for twelve years ran his own steam threshing outfit.[^legis]
 
 William and Marie had thirteen children between 1897 and 1923. Their son Richard managed the Farmers Elevator in Parkston for 32 years, and Edward and Otto became chiropractors.[^family][^richard][^chart] Albert, born in 1909, died in 1935, the only one of the thirteen to die before his father.[^will]
 
-## Legislator
+## Public life
 
-William was elected to the South Dakota House of Representatives as a Republican for Hutchinson County and served in the session of 1905–1906. He was elected again in 1922 and served in 1923–1924.[^legis] In the 1922 campaign he ran with H. F. Harnisch.[^election] He was known as William Isaak Jr. Another Wilhelm Isaak, a son of [August Isaak](august-isaak-1839.md) of Milltown Township, had lived in the county since 1878.[^legis][^milltown]
+William served on the school board and was president of the German Mutual Farmers Insurance Company for 36 years.[^will] Hutchinson County elected him to the South Dakota House of Representatives as a Republican for the 1905–1906 term. In 1922 he campaigned alongside H. F. Harnisch and won a second term, serving in 1923–1924.[^legis][^election]
+
+He served under the name William Isaak Jr. An older [Wilhelm Isaak](/family-tree/#person/wilhelm1865), the son of [August Isaak of Milltown Township](august-isaak-1839.md), had lived in the county since 1878.[^legis][^milltown]
 
 ## Last years
 
-William’s parents lived with him for more than thirty years.[^chart] On October 25, 1925, he and Marie hosted the family gathering for his parents’ seventieth wedding anniversary. His mother died there in September 1926 and his father in December 1927.[^anniversary][^christine][^death]
+August and Christine lived with William for more than thirty years.[^chart] On October 25, 1925, William and Marie hosted a surprise celebration at the farm for his parents’ seventieth wedding anniversary. Christine died there in September 1926 and August in December 1927.[^anniversary][^christine][^death]
 
 William retired in the early 1940s. He died at Parkston on July 17, 1949, at 73.[^will][^chart]
 

@@ -4,29 +4,28 @@ aliases: Johann Isak; Johann Isaac
 facts:
   Spouse: "[Luise Mueller](luise-mueller-1804.md), m. 1821"
   Children: 10
-  Family: Brother of [Karl Isaak](karl-isaak-1796.md)
 ---
 # Johann Isaak
 
-Johann Isaak (1798–1865) was a German colonist in Bessarabia and a brother of [Karl Isaak](karl-isaak-1796.md). He and his wife, [Luise Mueller](luise-mueller-1804.md), lived in [Kulm](kulm-bessarabia.md), [Tarutino](tarutino-bessarabia.md) and Dennewitz and had ten children. Their son [August](august-isaak-1833.md) settled near Parkston, South Dakota.
+Johann Isaak (1798–1865) was a German colonist who came from Poland to [Kulm](kulm-bessarabia.md), Bessarabia, in 1815. He and his wife, [Luise Mueller](luise-mueller-1804.md), had ten children. Their son [August](august-isaak-1833.md) later settled near Parkston, South Dakota.[^chart]
 
 ## Origins
 
-Johann was born on August 14, 1798, at Blacka in western Poland.[^chart][^wahl][^kob] The third of five sons, he was confirmed in 1812.[^book] In 1815 he came to Bessarabia with his family and settled in Kulm.[^chart] His brothers were [Johann Michael](johann-michael-isaak-1794.md), Karl, [Christian](christian-isaak-1800.md) and Ernst.[^chart]
+Johann was born on August 14, 1798, at Blacka in western Poland.[^chart][^wahl][^kob] He was the third of five sons. [Johann Michael](johann-michael-isaak-1794.md) and [Karl](karl-isaak-1796.md) were his older brothers, [Christian](christian-isaak-1800.md) and Ernst his younger brothers.[^chart] Johann was confirmed in 1812, three years before the family settled in Kulm.[^book][^chart]
 
 ## Kulm and Tarutino
 
-Johann and Luise married in 1821.[^book] Their eldest known child, Rosina, was born in Kulm about August 1823.[^rosina] The couple’s next four children were born in Tarutino, starting with Karl Ludwig in 1825. Johann followed in 1828, Christian in 1830 and August in 1833.[^tarutino][^births30]
+Johann and Luise married in 1821.[^book] Their eldest known child, Rosina, was born in Kulm about August 1823.[^rosina] By 1825 the family lived in [Tarutino](tarutino-bessarabia.md), where four sons were born over the next eight years.[^tarutino][^births30]
 
-Johann’s youngest brother, Ernst, was godfather to Christian in September 1830, together with a Christian Mueller.[^tarutino] That July Johann had been a godfather himself in Tarutino.[^tarutino]
+Johann was godfather to Wilhelmine Glass, born in Tarutino in July 1830. His own son Christian was born that September. Johann’s brother Ernst and Christian Mueller were the boy’s godfathers.[^tarutino]
 
 ## Dennewitz
 
-By December 1835 the family lived in Dennewitz, a colony founded the year before in the parish of Alt-Elft.[^births30][^kurz] Justina was born there in 1835, Wilhelmina in 1839, Daniel in 1841 and Friedrich in 1844. Their youngest daughter, Karolina, was born in 1846.[^births30][^births40][^suppl][^book]
+By December 1835 the family had moved to Dennewitz, a colony founded the year before in the parish of Alt Elft.[^births30][^kurz] Four more children were born there between 1835 and 1844. Their youngest child, Karolina, was born in 1846.[^births30][^births40][^suppl][^book]
 
-The family lost Rosina in February 1838, at fourteen, and Wilhelmina in April 1840, before her first birthday.[^rosina][^deaths40] Three sons died in the autumn of 1852. Karl Ludwig died on September 4, a week short of his 27th birthday, Friedrich on October 5 at eight and Daniel on October 10 at eleven.[^deaths52]
+Two daughters died young, Rosina at fourteen and Wilhelmina in infancy.[^rosina][^deaths40] In the autumn of 1852 three sons died in just over five weeks. Karl Ludwig died on September 4, a week before his 27th birthday. Friedrich, eight, died on October 5 and Daniel, eleven, on October 10.[^deaths52]
 
-Between 1847 and 1863 the surviving children married in the Alt-Elft parish. Johann and Christian stayed in Dennewitz and raised families there. Justina married Christian Hensel of Kulm, and Karolina married Michael Brost of Katzbach.[^altelft]
+Six of the children married in the parish of Alt Elft between 1847 and 1863. Two of the sons, Johann and Christian, raised their own families in Dennewitz.[^altelft]
 
 Johann died in Dennewitz on May 30, 1865.[^book][^flegel]
 
@@ -39,11 +38,11 @@ Johann died in Dennewitz on May 30, 1865.[^book][^flegel]
 | Johann | January 25, 1828 | Married Dorothea Hehr in 1848. Farmed in Dennewitz |
 | Christian | September 3, 1830 | Married Justina Fischer in 1851. Farmed in Dennewitz. Died June 13, 1889[^book][^flegel] |
 | [August](august-isaak-1833.md) | February 14, 1833 | Married [Christine Ziegler](christine-ziegler-1834.md) in 1855. Settled near Parkston, South Dakota. Died 1927 |
-| Justina | December 30, 1835 | Married Christian Hensel in 1856 |
+| Justina | December 30, 1835 | Married Christian Hensel of Kulm in 1856 |
 | Wilhelmina | August 30, 1839 | Died April 21, 1840 |
 | Daniel | June 21, 1841 | Died October 10, 1852 |
 | Friedrich | January 23, 1844 | Died October 5, 1852 |
-| Karolina | March 11, 1846[^book] | Married Michael Brost in 1863. Settled at [Kulm, North Dakota](kulm-north-dakota.md) |
+| Karolina | March 11, 1846[^book] | Married Michael Brost of Katzbach in 1863. Settled at [Kulm, North Dakota](kulm-north-dakota.md) |
 
 August’s family moved to Michaelsfeld in the Kuban region in 1868 and settled in Hutchinson County, Dakota Territory, in 1879.[^august] Karolina and Michael Brost also came to Dakota. Their son David was an implement dealer in Kulm, North Dakota, for more than fifty years.[^chart]
 

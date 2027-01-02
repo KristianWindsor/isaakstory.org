@@ -13,7 +13,9 @@ August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teache
 
 ## Early life in Bessarabia
 
-August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md), had moved to Dennewitz.[^birth][^calendar] In the autumn of 1852, when August was nineteen, three of his brothers died there between September 4 and October 10. Karl Ludwig, the eldest, was a week short of 27. He left a widow, who gave birth to a son that winter. Friedrich was eight and Daniel eleven.[^brothers]
+August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. The date corresponds to February 26 in the Gregorian calendar. He was baptized the day after his birth. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md), had moved to Dennewitz.[^birth][^calendar]
+
+August was nineteen when three of his brothers died in Dennewitz between September 4 and October 10, 1852. Karl Ludwig, the eldest, was a week short of 27. His widow gave birth to a son that winter. The two younger boys, Friedrich and Daniel, were eight and eleven.[^brothers]
 
 August and [Gottlieb Isaak](gottlieb-isaak-1834.md) of [Kulm](kulm-bessarabia.md) were first cousins. Their fathers, Johann and [Karl](karl-isaak-1796.md), were brothers who had come from Poland with the founders of Kulm in 1815. August’s grandson [Richard A. Isaak](richard-isaak-1894.md) drew both branches on his family tree.[^kin]
 
@@ -23,7 +25,7 @@ On October 13, 1855, August married Christine Ziegler in the Lutheran parish of 
 
 The first eight children were born in Dennewitz between 1856 and 1868. The couple lost an infant son, August, in January 1862. Their daughter Dorothea died in March 1866 at seventeen months. They named two daughters Christina, one in 1862 and one in 1866. The younger one grew up to marry Henry Bertsch.[^early][^later][^loss][^chart]
 
-In 1868 the family moved to Michaelsfeld, a Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region of the Caucasus. Its first settlers came from Bessarabia and Taurida. Richard wrote that his grandfather helped survey new villages there. Three more sons were born in the Kuban, [August Jr.](august-isaak-1870.md) in 1870, Gottlieb in 1872 and [William](william-isaak-1876.md), at Anapa, in 1876.[^chart][^kuban][^legis]
+In 1868 the family moved to Michaelsfeld, a Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region of the Caucasus. Its first settlers came from Bessarabia and Taurida. August helped survey new villages there. The couple’s three youngest sons were born in the Kuban region. [August Jr.](august-isaak-1870.md) was born in 1870, Gottlieb in 1872 and [William](william-isaak-1876.md) in 1876 at Anapa.[^chart][^kuban][^legis]
 
 The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md) in 1878 or 1879. They settled in Hutchinson County in May 1879.[^son][^kuban][^death][^atlas]
 
@@ -35,7 +37,7 @@ John’s quarter section lay directly north of his father’s, Christian’s to 
 
 August taught his children at home in German. He was one of the first members of the Lutheran congregation organized in the settlement in 1886 and served as a trustee and a teacher in the parish school. The *Parkston Advance* remembered him for his knowledge of the Bible and his ability to keep reading into his nineties.[^son][^death]
 
-The youngest son, [William](william-isaak-1876.md), took over the farm. On Sunday afternoon, October 25, 1925, the children, grandchildren and great-grandchildren surprised August and Christine there on their seventieth wedding anniversary. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and their neighbors.[^anniversary][^william][^chart]
+The youngest son, [William](william-isaak-1876.md), took over the farm. On October 25, 1925, he and his wife, Marie, hosted a surprise party there for [August and Christine’s seventieth wedding anniversary](christine-ziegler-1834.md#dakota).[^anniversary][^william][^chart]
 
 Christine died at William’s home on September 17, 1926. August died there on December 28, 1927. Both were buried at the Eigenfeld Lutheran cemetery.[^christine][^death]
 

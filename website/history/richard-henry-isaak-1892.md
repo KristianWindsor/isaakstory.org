@@ -10,29 +10,27 @@ facts:
 ---
 # Richard Henry Isaak
 
-Richard Henry Isaak (1892–1957), known in [Eureka, South Dakota](eureka-south-dakota.md), as Henry or Hank, owned the Eureka Drug Company from 1916 and later practiced as an optometrist. He was the eldest son of the grain dealer [Solomon Isaak](solomon-isaak-1865.md) and a first cousin of [Albert Isaak](albert-isaak-1887.md), whom he encouraged to invite his future wife on a sleigh ride.
+Richard Henry Isaak (1892–1957), known as Henry or Hank, was a druggist and optometrist in [Eureka, South Dakota](eureka-south-dakota.md). He owned the Eureka Drug Company from 1916 and later opened an optometry office next door.[^drug][^office]
 
 ## Early life
 
-Richard Henry was born in Mercer County, North Dakota, on April 9, 1892, while his parents were homesteading there.[^birth] The family moved to Eureka a few years later, and by 1900 eight-year-old Henry lived there with his parents.[^c00] At eighteen he worked as a druggist.[^c10]
+Henry was born on April 9, 1892, in Mercer County, North Dakota, where his parents, [Solomon Isaak](solomon-isaak-1865.md) and Maria Mueller, were homesteading.[^birth] He was their eldest son. By 1900 the family had moved to Eureka.[^c00] At eighteen Henry was working as a druggist.[^c10]
 
 ![Four men seated around a wireless set beneath a Eureka pennant](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg)
 
-*The wireless room on the second floor of the Isaak store, about 1914. From left, school principal C. S. Suddarth, Henry Isaak, John Gardner and Edward Isaak. Eureka Pioneer Museum, no. 95.[^photo]*
-
-Around 1914 Henry was photographed with his cousin [Edward](edward-isaak-1889.md) in the room above David Isaak’s store where Edward and John Gardner had built the town’s [wireless station](eureka-wireless-station.md).[^photo]
+*The [wireless station](eureka-wireless-station.md) that John Gardner and Henry’s cousin [Edward Isaak](edward-isaak-1889.md) built above David Isaak’s store, about 1914. From left, school principal C. S. Suddarth, Henry Isaak, Gardner and Edward Isaak. Eureka Pioneer Museum, no. 95.[^photo]*
 
 ## The drugstore
 
 In 1915 H. D. Opp sold Henry a half interest in the Eureka Drug Company, and in 1916 Henry bought the rest. The store stood at 230 Market Street, next to the German Bank, in a building that John and Edward Maag had put up in 1907.[^drug][^site] It sold drugs and sundries and served lunches.[^ad]
 
-Henry managed the store himself for fourteen years. He then hired managers to run it and gave all his time to optometry. In May 1936 he moved his equipment into the Farmers’ Investment Building, the former German Bank next door.[^drug][^office] In 1940 he was working as an optometrist in his own office.[^c40] In 1951 his office was open every day except Saturday.[^trojan]
+Henry managed the store for fourteen years before hiring others to run it so he could practice optometry full time. In May 1936 he moved his equipment next door into the former German Bank, by then the Farmers’ Investment Building.[^drug][^office] He had his own office by 1940.[^c40] In 1951 his office was open every day except Saturday.[^trojan]
 
 ## Marriage
 
-On June 1, 1920, Henry married Lorchen Schamber, the daughter of Philip Schamber, the president of the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^marriage][^schamber] Their son Richard was born in 1927.[^grhs][^schamber]
+When Henry organized a group sleigh ride, his cousin [Albert Isaak](albert-isaak-1887.md) had no partner. Henry suggested he call “the new girl, Eva Roesch, at the bank.” [Eva](eva-roesch-isaak-1900.md) accepted the invitation. She and Albert married in November 1919.[^albert]
 
-Albert Isaak remembered that it was his “cousin Hank Isaak” who organized a group sleigh ride and, when Albert said he had no partner, suggested he call “the new girl, Eva Roesch, at the bank.” Albert called, and she accepted. [Albert and Eva](eva-roesch-isaak-1900.md) married in November 1919.[^albert]
+On June 1, 1920, Henry married Lorchen Schamber, whose father, Philip Schamber, was president of the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^marriage][^schamber] Their son Richard was born in 1927.[^grhs][^schamber]
 
 ## Town life
 
@@ -40,7 +38,7 @@ Albert Isaak remembered that it was his “cousin Hank Isaak” who organized a 
 
 *Richard Henry Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
 
-Henry was one of the ten charter members of Eureka’s American Legion post, Fred Weller Post No. 186, when it received its charter on April 28, 1920.[^legion] When the Eureka Lions Club was organized in 1931, he was its “tail twister.”[^lions] In 1937 he chaired the entertainment committee for the city’s [Golden Jubilee](eureka-golden-jubilee-1937.md).[^jubilee]
+On April 28, 1920, Eureka’s American Legion post, Fred Weller Post No. 186, received its charter. Henry was one of its ten founding members.[^legion] He served as “tail twister” when the Eureka Lions Club formed in 1931.[^lions] In 1937 he chaired the entertainment committee for the city’s [Golden Jubilee](eureka-golden-jubilee-1937.md).[^jubilee]
 
 Henry died on December 9, 1957, at 65. He is buried in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md) in his parents’ lot. One stone there reads “Dr. R. Henry Isaak,” and another names him “Richard H. (Hank).”[^directory][^grhs]
 

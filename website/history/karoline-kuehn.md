@@ -6,16 +6,15 @@ facts:
   Born: Between 1823 and 1831
   Spouses: "Michael Weikum, m. 1851; [Christian Isaak](christian-isaak-1821.md), m. 1867"
   Children: 7
-  Family: Mother of [Gottfried Isaak](gottfried-isaak-1868.md)
   Other names: Karolina Kuehn, Caroline Kuhn, Karoline Kühn, Caroline Weikum
 ---
 # Karoline Kuehn
 
-Karoline Kuehn was a German colonist in Bessarabia, the second wife of the Kulm blacksmith [Christian Isaak](christian-isaak-1821.md) and the mother of [Gottfried Isaak](gottfried-isaak-1868.md), who settled in North Dakota. Before she married Christian she had lost her first husband and four of her six children in the colony of Leipzig.
+Karoline Kuehn lived in the neighboring German colonies of Leipzig and [Kulm](kulm-bessarabia.md) in Bessarabia. She had six children with Michael Weikum in Leipzig. After Michael’s death she married [Christian Isaak](christian-isaak-1821.md), a blacksmith in Kulm. Their son [Gottfried](gottfried-isaak-1868.md) later farmed in North Dakota.
 
 ## Leipzig
 
-Karoline was born in Bessarabia between 1823 and 1831.[^kuehn] On October 12, 1851, she married Michael Weikum in the parish of [Tarutino](tarutino-bessarabia.md).[^m1851] He had been born in about 1829 at Rohrbach, one of the Beresan colonies, and was of the Reformed faith.[^kids][^michael] They made their home in Leipzig, a colony next to Kulm, and had six children:
+Karoline was born in Bessarabia between 1823 and 1831.[^kuehn] On October 12, 1851, she married Michael Weikum in the parish of [Tarutino](tarutino-bessarabia.md).[^m1851] Michael was born around 1829 in Rohrbach, one of the Beresan colonies, and belonged to the Reformed Church.[^kids][^michael] The couple settled in Leipzig.
 
 | Child | Born | Died |
 |---|---|---|
@@ -26,15 +25,15 @@ Karoline was born in Bessarabia between 1823 and 1831.[^kuehn] On October 12, 18
 | Catharina | May 14, 1861 | February 2, 1862 |
 | Christina | May 8, 1863 | January 27, 1864 |
 
-In the winter of 1862 three of the children died within ten days. Christina died two years later, before her first birthday, and Michael on October 5, 1864, at the age of 35.[^kids][^dead][^michael]
+Between January 27 and February 5, 1862, three of the children died. Daniel was four, Catharina eight months old and Friedrich six. Two years later Christina died before her first birthday.[^kids][^dead] Michael died on October 5, 1864, at 35.[^michael]
 
 ## Kulm
 
-Karoline married Christian Isaak on December 8, 1867. Christian’s first wife, [Wilhelmine Selcho](christian-isaak-1821.md#wilhelmine-selcho), had died in childbirth that March, leaving him with young children, among them [Gottlieb](gottlieb-isaak-1860.md), by then seven.[^m1867][^christian] Karoline’s son Gottfried was born in Kulm on September 19, 1868.[^gottfried]
+On December 8, 1867, Karoline married Christian Isaak. His first wife, [Wilhelmine Selcho](christian-isaak-1821.md#wilhelmine-selcho), had died the day after giving birth that March. His son [Gottlieb](gottlieb-isaak-1860.md) was seven when Christian remarried.[^m1867][^christian] Karoline and Christian’s son Gottfried was born in Kulm on September 19, 1868.[^gottfried]
 
-Her daughter Justina, who was fourteen at the time of the wedding, came with her to Kulm. She married Daniel Lobe and died there on December 16, 1878, at 25, the day her son was stillborn.[^justina]
+Karoline’s daughter Justina was fourteen when her mother remarried. She moved to Kulm and married Daniel Lobe. Justina died at 25 on December 16, 1878, the day her son was stillborn.[^justina]
 
-Karoline died before June 1900. By then Christian was a widower. He had emigrated to Dakota Territory in 1886 with Gottlieb and Gottfried.[^census][^christian]
+Christian emigrated to Dakota Territory with Gottlieb and Gottfried in 1886.[^christian] Karoline had died by June 1900, when Christian was living as a widower in North Dakota.[^census]
 
 ## References
 

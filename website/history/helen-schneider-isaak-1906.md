@@ -4,20 +4,21 @@ aliases: Helen Isaak; Helen A. Isaak; Mrs. John T. Isaak
 facts:
   Spouse: "[John T. Isaak](john-t-isaak-1900.md), m. c. 1929"
   Children: 3
-  Family: Mother of [Clarence Isaak](clarence-isaak-1929.md)
   Other names: Helen Isaak, Helen A. Isaak
 ---
 # Helen Schneider
 
-Helen Schneider (1906–1998) was a Canadian-born homemaker who married the house painter [John T. Isaak](john-t-isaak-1900.md) and moved with him from North Dakota to Montana and California. She was the mother of [Clarence Isaak](clarence-isaak-1929.md).
+Helen Schneider (1906–1998) came to the United States from Canada in 1929. She and her husband, [John T. Isaak](john-t-isaak-1900.md), lived in North Dakota and Montana before settling in Stockton, California. They had three children, including [Clarence Isaak](clarence-isaak-1929.md).[^c30][^chart]
 
 ## Canada to Dakota
 
-Helen was born in Canada on July 8, 1906.[^c30][^ss] She came to the United States in 1929. That year, at 22, she married John Isaak, a son of [Gottfried Isaak](gottfried-isaak-1868.md) and [Caroline Leischner](caroline-leischner-isaak-1871.md), and on December 4 their son Clarence was born.[^c30][^b29] In April 1930 the young family rented a house in Ellendale, North Dakota, where John worked for himself as a painter. Helen had already taken out her first papers toward citizenship.[^c30]
+Helen was born in Canada on July 8, 1906.[^c30][^ss] At 22 she married John Isaak, a son of [Gottfried Isaak](gottfried-isaak-1868.md) and [Caroline Leischner](caroline-leischner-isaak-1871.md). Their son Clarence was born on December 4, 1929.[^c30][^b29]
+
+In April 1930 the family rented a house in Ellendale, North Dakota, where John worked for himself as a house painter. Helen had already filed her declaration of intent to become a U.S. citizen.[^c30]
 
 ## Baker
 
-By 1935 the Isaaks lived in Baker, a small town in eastern Montana. In April 1940 Helen was 33, had finished eight grades of school and kept house for John and ten-year-old Clarence. They owned their home, which they valued at $500, and John was looking for work.[^c40]
+By 1935 the Isaaks lived in Baker, a small town in eastern Montana. Five years later they owned a house there valued at $500. Helen, who had completed eighth grade, kept house for the family. Clarence was ten, and John was looking for work.[^c40]
 
 ## California
 

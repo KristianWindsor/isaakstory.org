@@ -47,13 +47,11 @@ In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), t
 
 Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its fiftieth anniversary in 1937.[^civic]
 
-In the last full week of March 1940 Edward and Hulda each worked forty-eight hours in the store. Hulda sold merchandise without drawing a separate wage.[^edward][^guide] On October 14, 1942, Hanna, Josephine, Albert and Eva signed over their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
+In the last full week of March 1940 Edward and Hulda each worked forty-eight hours in the store. Hulda sold merchandise without drawing a separate wage.[^edward][^guide] On October 14, 1942, Hanna, Josephine, Albert and Eva signed over their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed] The store still traded under the Isaak name in 1951.[^ad]
 
 ## Retirement in Texas
 
-By April 1950 Edward had retired and he and Hulda lived on a farm on McColl Road outside McAllen, Texas.[^texas] The store in Eureka still traded under the Isaak name in 1951.[^ad]
-
-Orchards lined stretches of McColl Road north of Pecan Avenue by 1961.[^map]
+By April 1950 Edward had retired. He and Hulda lived on a farm on McColl Road outside McAllen, Texas.[^texas] In 1961 orchards lined stretches of the road north of Pecan Avenue.[^map]
 
 Edward died in Hidalgo County, Texas, on July 18, 1978, at the age of eighty-eight. Hulda died in the same county on July 26, 1980.[^death][^hulda-death]
 
