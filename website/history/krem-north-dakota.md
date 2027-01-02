@@ -14,7 +14,7 @@ Krem was a town in Mercer County, North Dakota, about eight miles north-northeas
 
 In 1888 Carl Semmler opened a post office on his homestead and named it Krem, after the Crimea, the homeland of many of the settlers around it.[^patera][^datebook] He was also clerk of the district court for the county.[^story] The post office later moved to the site of the town.[^county]
 
-In 1899 Samuel Richter, Martin Netzer and John Kunz built a flour mill that could turn out fifty barrels a day.[^county] It ran on steam, around the clock, and burned lignite from small strip mines opened southeast of Krem to supply it.[^datebook][^coal] August Isaak Jr. helped build it.[^story] The mill later burned and was rebuilt.[^county][^datebook]
+In 1899 Samuel Richter, Martin Netzer and John Kunz built a flour mill that could turn out fifty barrels a day.[^county] It ran on steam, around the clock, and burned lignite from small strip mines opened southeast of Krem to supply it.[^datebook][^coal] The mill later burned and was rebuilt.[^county][^datebook] August Isaak Jr. helped build the mill.[^story]
 
 Martin Netzer built the town's first store. A year later William Richter built a second. The competition between the two drew the county's trade to Krem. Farmers still hauled their grain to the river towns of Mannhaven and Expansion, but they did most of their shopping at Krem.[^county]
 
@@ -22,11 +22,11 @@ Martin Netzer built the town's first store. A year later William Richter built a
 
 Stanton, the county seat, lay at the eastern edge of the county, and some residents needed two or three days to reach it.[^datebook] After its courthouse burned in 1905, Krem ran to replace it. In the election of 1906, 236 voters favored moving the seat and 136 opposed it. That was short of the two-thirds required, and the seat stayed at Stanton.[^ghost]
 
-Krem gained new businesses all the same. Dr. L. G. Eastman moved there from [Mannhaven](mannhaven-north-dakota.md). The town had a drug store, a bank, a pool hall, a hardware store and Frank Wernli's lumber yard, and J. C. Schleppergrell published a weekly, the *Mercer County Star*.[^county]
+Krem gained new businesses all the same. Dr. L. G. Eastman moved there from [Mannhaven](mannhaven-north-dakota.md). The town had a drug store, a bank, a pool hall, a hardware store and Frank Wernli's lumber yard, and J. C. Schleppergrell published the *Mercer County Star*.[^county]
 
 ## The move to Hazen
 
-Krem's merchants had hoped that a railroad would come from Mandan through their town.[^datebook] Instead the line was surveyed up the Knife River and Spring Creek valleys, and new towns were platted along it. By 1914 the railroad had bypassed Krem, and most of its businessmen had moved to Hazen. Eastman and Schleppergrell went too, and the *Mercer County Star* became the *Hazen Star*.[^county][^hazen][^ghost]
+The mill's owners had hoped that the railroad from Mandan to Killdeer would run through Krem.[^datebook] Instead the line was surveyed up the Knife River and Spring Creek valleys, and new towns were platted along it. By 1914 the railroad had bypassed Krem, and most of its businessmen had moved to Hazen. Eastman and Schleppergrell went too, and the *Mercer County Star* became the *Hazen Star*.[^county][^hazen][^ghost]
 
 In the fall of 1928 Emil Netzer held a going-out-of-business sale at the store and post office. [A photograph](https://digitalhorizonsonline.org/digital/collection/uw-ndshs/id/1258) shows him in front of the building.[^photo] In 1932 Gottfried Heine still kept a general store in Krem and served as postmaster.[^county] The town had disappeared by 1940, and the post office closed in 1942.[^photo][^patera] Two cemeteries and the old flour mill remain.[^ghost]
 

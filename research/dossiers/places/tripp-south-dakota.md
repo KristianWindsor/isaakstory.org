@@ -8,7 +8,6 @@ aliases:
 related_ids:
   - gottlieb-isaak-1834
   - magdalena-isaak-sailer-1869
-  - daniel-isaak-1862
   - johann-isaak-1842
   - parkston-south-dakota
   - milltown-south-dakota
@@ -47,7 +46,7 @@ Last researched 2027-01-01.
 - The only Johannes Klein patent found in the county is the **SW¼ of section 10**, homestead 2787 (application 948), 5 February 1885. Section 10 spans longitude −97.9335 to −97.9135, about 1½–2½ miles east of the town center.[^plss][^kleinpatent]
 - The 1989 atlas shows Johannes Klein in section 10, with Jacob and Christian Klein in sections 10, 15 and 21. The first patentees in sections 8 and 17 are Dekker, Hofer, Klatt, Lynch, Martin, Bowdle, Pahlke and Burke. None is a Klein.[^atlas]
 
-So the land records don't support the book. He may have held an earlier claim that he gave up before the town was laid out, or the 1937 writer may have meant that the town later spread toward his land. City limits of 0.59 square miles can't reach section 10.[^wp] **Don't repeat the claim** until a land-entry file or deed settles it. Flagged for Kristian in the PR.
+So the land records don't support the book. He may have held an earlier claim that he gave up before the town was laid out, or the 1937 writer may have meant that the town later spread toward his land. City limits of 0.59 square miles can't reach section 10.[^wp] **Don't repeat the claim** until a land-entry file or deed settles it. On 1 January 2027 Regina's article was changed from "Part of Tripp, South Dakota, was later built on his land" to "His land was near the later town of Tripp," which holds under either reading. Flagged for Kristian in the PR.
 
 ## The Isaaks in Tripp
 

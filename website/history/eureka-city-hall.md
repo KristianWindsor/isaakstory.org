@@ -9,13 +9,13 @@ facts:
 ---
 # Eureka City Hall
 
-Eureka City Hall was the town hall of [Eureka, South Dakota](eureka-south-dakota.md), built in 1892 and 1893 on Market Street at Main. Besides the city's offices it held a fire station, the post office and an upstairs hall with a stage, known as the Opera Hall. The town held dances, concerts and school commencements there. In December 1904 it was the scene of the supper for [Gottlieb](gottlieb-isaak-1834.md) and [Louise Isaak](louise-schulz-isaak-1838.md)'s golden wedding.[^city][^1898][^wedding]
+Eureka City Hall was the town hall of [Eureka, South Dakota](eureka-south-dakota.md), built in 1892 and 1893 on Market Street at Main. Besides the city's offices it held a fire station, the post office and an upstairs hall with a stage. The building was also called the Opera Hall. The town held dances, concerts and school commencements there. In December 1904 it was the scene of the supper for [Gottlieb](gottlieb-isaak-1834.md) and [Louise Isaak](louise-schulz-isaak-1838.md)'s golden wedding.[^city][^1898][^wedding]
 
 ## The hall of 1893
 
 Eureka became a city in January 1892. That August the voters approved $2,000 in bonds for a city hall, 104 to 4. The contract went to Walker & Israel for $2,300, and the two-story building was finished in June 1893. It stood at least partly on the railroad's land, and the city didn't receive a deed to the lot until 1900.[^city] An eight-sided bandstand stood beside it, and the [Knickerbocker Hotel](knickerbocker-hotel.md) faced it across Market Street.[^1893]
 
-The town hoped for more. In the fall of 1892 a petition asked the council to lease the new building to McPherson County for 99 years at a dollar a year if voters moved the county seat to Eureka, with two rooms kept for the city. Leola held on to the courthouse by four votes. In 1900 the council offered the hall again and set aside $1,000 to fit it out as a courthouse, but the seat stayed in Leola.[^city]
+Eureka also wanted to be the county seat. In the fall of 1892 a petition asked the council to lease the new building to McPherson County for 99 years at a dollar a year if voters moved the county seat to Eureka, with two rooms kept for the city. Leola held on to the courthouse by four votes. In 1900 the council offered the hall again and set aside $1,000 to fit it out as a courthouse, but the seat stayed in Leola.[^city]
 
 ## Fire station and opera hall
 

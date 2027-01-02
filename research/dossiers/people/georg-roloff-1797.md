@@ -119,6 +119,8 @@ For the encyclopedia article the four key rows were read again:
 
 All four agree with the readings above.
 
+**The first wife's death, stated plainly in the article.** The early-deaths index has "Rohlof, Anna Dorothea · 19 Jul 1831 · Tarutino · 31y." The article now gives this as her death without "probably." For: the given names match the mother of Georg's Tarutino children of 1825–1830 exactly, she died where they lived, her age fits, and in October Georg married as a widower "from Tarutino." Against: another couple, Carl Roloff and Dorothea Fitz, married at Tarutino on 6 July 1824 and have no children indexed, so the woman who died could be Carl's wife. An older Dorothea Rohlof, 67, died there on 13 July 1831 and isn't a candidate. The family book, p. 176, would settle it.
+
 **Two leads from the mayors' lists.** The *Kulm Community Homeland Book* lists the village mayors. **Friedrich Schimke** was *Schulz* in 1822–26 and 1831–35, and again (perhaps a son) in 1862–64. **Karl Roloff** was *Schulz* in 1870–71 and *Oberschulz* in 1873–79.[^mayors] If the first Friedrich is Karoline's father, Georg's third marriage joined him to a former mayor's family. If the Karl of the 1870s is Georg's eldest son, born in 1825, he would have been in his late forties. Neither identification is made here; both names are common at Kulm.
 
 ## Source inventory

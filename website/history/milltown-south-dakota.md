@@ -12,13 +12,13 @@ Milltown is a hamlet on the James River in Hutchinson County, South Dakota. In i
 
 ## The mill town
 
-Milltown had a post office from February 1872.[^sdtowns] In January 1873 the territorial legislature created Armstrong County from the northern part of Hutchinson County. Milltown became its seat.[^ahcb][^atlas] At the end of 1874 Milltown was the only post office in the new county.[^offices]
+Milltown had a post office from February 1872.[^sdtowns] In January 1873 the territorial legislature created Armstrong County from the northern part of Hutchinson County and part of Charles Mix. Milltown became its seat.[^ahcb][^atlas] At the end of 1874 Milltown was the only post office in the new county.[^offices]
 
-The census taker of 1880, Miles T. Woolley, was the town's merchant and mill owner. He counted 66 people in ten households. Two men worked in the flour mill. Two families of blacksmiths, a shoemaker and two clerks in the store lived nearby. William and Sophia Walters kept the hotel, where a lawyer and two stage drivers boarded.[^town] A daily stage ran from Yankton up the James River valley through Scotland and Milltown to Mitchell.[^stage]
+In 1880 the town had 66 people in ten households. Miles T. Woolley owned the mill and a store, and he also took that year's census. Two men worked in the flour mill. Two families of blacksmiths, a shoemaker and two clerks in the store lived nearby. William and Sophia Walters kept the hotel, where a lawyer and two stage drivers boarded.[^town] A daily stage ran from Yankton up the James River valley through Scotland and Milltown to Mitchell.[^stage]
 
 ## Armstrong County
 
-In February 1879 the legislature merged Armstrong County back into Hutchinson, without a vote of the residents. Armstrong's register of deeds, Peter Shearer, refused to give up the county's books. He argued that the merger required a vote of the people, which had never been held. The territorial supreme court ruled against him at its October 1880 term, and the records were handed over in 1881.[^shearer][^atlas]
+In February 1879 the legislature merged Armstrong County back into Hutchinson, without a vote of the residents. Armstrong's register of deeds, Peter Shearer, refused to give up the county's books.[^peter] He argued that the merger required a vote of the people, which had never been held. The territorial supreme court ruled against him at its October 1880 term, and the records were handed over in 1881.[^shearer][^atlas]
 
 In the meantime the census of June 1880 was taken under the old name. The enumerator headed his pages "Armstrong County." Across the heading of the first page someone wrote, "This is all Hutchinson Co. Armstrong Co. annexed."[^town]
 
@@ -26,7 +26,7 @@ In the meantime the census of June 1880 was taken under the old name. The enumer
 
 Gottlieb Isaak, his wife [Louise Schulz](louise-schulz-isaak-1838.md) and their children reached New York on the [*Mosel*](mosel.md) in April 1878, with Louise's parents, her brother [Wilhelm](wilhelm-schulz-1834.md) and other families from Kulm. Ten days after landing Gottlieb declared his intention to become a citizen in Hutchinson County.[^ship][^papers] “All was free (unfenced) prairie,” he wrote. “There were several families here. It was only with great trouble that we found a half section of land.”[^memoir] August and his wife, Louise Wittchen, followed that November and took land next to his.[^patents]
 
-In June 1880 the township had 290 people in 51 households. Seventeen of the households, with 109 people, came from German villages in Bessarabia, eleven of them with roots in Kulm. The census taker counted August, Gottlieb and Wilhelm Schulz one after another, and their land adjoined.[^census][^patents] Gottlieb's youngest son, Emanuel, had been born in May.[^census]
+In June 1880 the township had 290 people in 51 households. Seventeen of the households, with 109 people, came from German villages in Bessarabia, eleven of them with roots in Kulm. August, Gottlieb and Wilhelm Schulz farmed adjoining land.[^census][^patents] Gottlieb's youngest son, Emanuel, had been born in May.[^census]
 
 ![A map of the adjoining Schulz, Isaak, Radke and Leischner holdings in Milltown, with the other families’ townships to the south.](../img/schulz-settlement.svg)
 
@@ -59,6 +59,7 @@ A Hutterite colony settled at Milltown in 1886, the year the Isaaks left, and la
 [^atlas]: *1989 Centennial Atlas of Hutchinson County*, [“Hutchinson County History,”](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=4) p. 4. · [Transcription](../../research/sources/dakota/hutchinson-county-centennial-atlas-1989.md#hutchinson-county-history)
 [^offices]: George W. Kingsbury, *History of Dakota Territory*, vol. 1 (1915), [p. 840](https://archive.org/details/historyofdakotaterr01king/page/n1021/mode/1up), “A List of Postoffices in 1874.”
 [^town]: [1880 census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n736/mode/1up), district 93, [pp. 1–2](https://archive.org/details/10thcensus0112unit/page/n737/mode/1up), dwellings 1–10, “Here Ends the Town of Milltown.” · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-1) · [Research notes](../../research/dossiers/places/milltown-south-dakota.md#the-town-in-1880)
+[^peter]: [1880 census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n740/mode/1up), district 93, p. 5, dwelling 42, Peter Shearer, “Clark of Court Regester of Deeds.” · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-5)
 [^stage]: *History of Southeastern Dakota* (Sioux City, 1881), [p. 232](https://archive.org/details/historyofsouthea00siou/page/n239/mode/1up), “Stage Routes from Yankton.”
 [^shearer]: *The Territory ex rel. Eisenmann v. Shearer*, 2 Dakota 332, October term 1880, [Caselaw Access Project](https://static.case.law/dakota/2/html/0332-01.html).
 [^ship]: Passenger list of the *Mosel*, New York, April 13, 1878, [nos. 199–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–275](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)

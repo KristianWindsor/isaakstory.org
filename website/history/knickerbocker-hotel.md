@@ -25,7 +25,7 @@ The Knickerbockers rebuilt several times. By 1893 their hotel stood on the north
 
 George Knickerbocker was born in Aurora, Illinois, in 1850 and trained as a mason. He married Sarah Ellen Jones in 1871. They ran a furniture business in Minneapolis until a fire destroyed it in 1882, and in 1885 they settled in the western part of McPherson County.[^bio]
 
-In Eureka George became a public figure. When the town elected its first council in January 1892, the aldermen chose him as their president.[^city] He served five years as a county commissioner, and in 1901 Governor [Charles N. Herreid](charles-n-herreid.md) made him a colonel on his staff. Afterward he was known as Colonel Knickerbocker.[^bio] In 1909 he sat on the board that built the town's brick school.[^school]
+When Eureka elected its first council in January 1892, the aldermen chose George as their president.[^city] He served five years as a county commissioner, and in 1901 Governor [Charles N. Herreid](charles-n-herreid.md) made him a colonel on his staff. Afterward he was known as Colonel Knickerbocker.[^bio] In 1909 he sat on the board that built the town's brick school.[^school]
 
 In May 1904 the hotel held the first banquet of the Eureka schools' alumni. [Josephine](josephine-isaak-1885.md) and [Albert Isaak](albert-isaak-1887.md) were among those who attended.[^banquet]
 

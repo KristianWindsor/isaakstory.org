@@ -22,11 +22,11 @@ Tripp had 226 people in 1890 and 970 in 1920.[^wp]
 
 Lydia Isaak, a daughter of [Johann Isaak](johann-isaak-1842.md), married Christian Haag in January 1881, and they lived south of Tripp before moving to a farm southwest of Parkston.[^haag]
 
-Magdalena Sailer came to Tripp after her husband, Adam, died in North Dakota in 1910.[^ten][^ledger] Her father joined her about 1915. In January 1920 the census taker found Gottlieb, then 85, in her house with her brother [Daniel](daniel-isaak-1862.md) and five of her children. Her daughter Ernestine worked as a bank cashier and her son Erwin as an assistant cashier.[^census]
+Magdalena Sailer came to Tripp after her husband, Adam, died in North Dakota in 1910.[^ten][^ledger] Her father joined her about 1915. In January 1920 Gottlieb, then 85, lived in her house with her brother [Daniel](daniel-isaak-1862.md) and five of her children. Her daughter Ernestine worked as a bank cashier and her son Erwin as an assistant cashier.[^census]
 
 On January 12, 1921, Gottlieb had a stroke that left him unable to speak. He died on the night of January 20, aged 86. His funeral was held at the Iowa Lutheran church, and his body was taken to [Eureka](eureka-south-dakota.md) for burial.[^ledger]
 
-In May 1926 [Otto Bruntsch](otto-bruntsch-1874.md) and his wife, Antonia, came from Menno to Tripp. With Magdalena and Daniel they went on to Parkston for the funeral of Gottlieb's brother Johann.[^funeral] In August 1933 Bruntsch visited Magdalena again. She gave him her father's [handwritten autobiography](gottlieb-isaak-autobiography.md), and he typed a copy for the family.[^letter] About 1937 Magdalena moved to Salt Lake City to live with her youngest daughter.[^forty]
+In May 1926 [Otto Bruntsch](otto-bruntsch-1874.md) and his wife, Antonia, came from Menno to Tripp. With Magdalena and Daniel they went on to Parkston for the funeral of Gottlieb's brother Johann.[^funeral] In August 1933 Bruntsch visited Magdalena again. She gave him her father's [handwritten autobiography](gottlieb-isaak-autobiography.md), and he typed a copy for the family.[^letter] About 1937 Magdalena moved to Salt Lake City to live with her youngest daughter.[^utah][^forty]
 
 ## References
 
@@ -40,4 +40,5 @@ In May 1926 [Otto Bruntsch](otto-bruntsch-1874.md) and his wife, Antonia, came f
 [^census]: [1920 census, Tripp](https://archive.org/details/14thcensusofpopu1720unit/page/n1038/mode/1up), ward 1, district 109, sheet 3A, lines 13–20. · [Transcription](../../research/sources/dakota/sailer-households-1900-1940.md#fourteenth-census-of-the-united-states)
 [^funeral]: [“Tripp”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260506_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, May 6, 1926, p. 1. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-05-06.md#tripp)
 [^letter]: Erma and Otto Wenzel, [letter to the Isaak descendants](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), preceding the autobiography. · [Transcription](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^utah]: [Death certificate of Magdalina Sailer](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), Utah State Archives, 1940, file 1001. · [Transcription](../../research/sources/dakota/magdalina-sailer-1940-death-certificate.md)
 [^forty]: [1940 census, Salt Lake City](https://catalog.archives.gov/medialz/census-1940/T627/UT/m-t0627-04224/m-t0627-04224-00512.jpg), district 30-61, sheet 4B, household 79. · [Transcription](../../research/sources/dakota/sailer-households-1900-1940.md#sixteenth-census-of-the-united-states)

@@ -75,6 +75,7 @@ Heinemeyer: Krem "vied with Stanton for the county seat. Krem lost the election,
 
 - Heinemeyer: "After the railroad was surveyed up the Knife River and Spring Creek valleys, new townsites were platted, and most of the business men moved to Hazen."[^h32]
 - 1960 history: "Most of the prominent businessmen of Hazen moved to this new townsite from Krem." Eastman and Schleppergrell followed; the paper became the *Hazen Star*. Hazen's businessmen "had learned the value of community spirit when they were located at Krem."[^h60hazen]
+- *Dakota Datebook*: "Mill owners also hoped that the future rail-line from Mandan to Killdeer would run through Krem, giving their newly-ground flour a way to reach larger markets."[^datebook]
 - *Prairie Public*: "The death knell for Krem came in 1914, when the railroad bypassed the town." *Datebook*: the line went through Hazen "seven years later" than the 1906 fire, so 1913.[^ghost][^datebook]
 - **1928.** The State Historical Society's postcard of the Netzer store and post office shows "Emil Netzer, the grandson of the founder of Krem," at the going-out-of-business sale in the fall of 1928. Rights undetermined; link only.[^photo] Mannhaven's post office closed on 15 March 1928 with its mail sent to Krem.[^mannhaven]
 - **1932.** "However, Krem is still on the map, Gottfried Heine, a grandson of one of the pioneers, conducts a well stocked general merchandise store, and also acts as postmaster."[^h32]

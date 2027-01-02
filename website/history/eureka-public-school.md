@@ -16,13 +16,13 @@ The district voted $700 for a school in August 1888, and its bell first rang lat
 
 In April 1893 Eureka organized its own independent district and moved the small schoolhouses next to a new two-story frame school, built for $2,500. In 1894, his first year as principal, C. B. Foncannon counted about 280 pupils, with 70 to 85 in the primary room alone. Most still knew little or no English, and in winter the school taught English to adults at night.[^history]
 
-![A two-story clapboard school with a small belfry on its roof, between two smaller schoolhouses, one with its own bell tower](../../research/sources/dakota/img/eureka-1887-1937/p182-pioneer-school.jpg)
+![A two-story clapboard school with a small belfry on its roof, beside a smaller schoolhouse with its own bell tower](../../research/sources/dakota/img/eureka-1887-1937/p182-pioneer-school.jpg)
 
-*The Pioneer Grade and High School, with smaller schoolhouses beside it. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 182.*
+*The Pioneer Grade and High School in 1894. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 182.*
 
 ## Graduates
 
-The first five pupils finished the eighth grade in May 1898. In 1903 the school added a ninth grade and gave its first four diplomas.[^history] The commencements were held at [City Hall](eureka-city-hall.md). At the commencement of 1904 [Albert Isaak](albert-isaak-1887.md) had a part in the play, and that week the alumni held their first banquet at the [Knickerbocker Hotel](knickerbocker-hotel.md).[^programs][^banquet]
+The first five pupils finished the eighth grade in May 1898. In 1903 the school added a ninth grade and gave its first four ninth-grade diplomas.[^history] The commencements were held at [City Hall](eureka-city-hall.md). At the commencement of 1904 [Albert Isaak](albert-isaak-1887.md) had a part in the play, and that week the alumni held their first banquet at the [Knickerbocker Hotel](knickerbocker-hotel.md).[^programs][^banquet]
 
 On May 31, 1906, the school gave its first diploma for the tenth grade. The only graduate, David Isaak's son [Edward](edward-isaak-1889.md), spoke on “Preservation of the Niagara Falls.”[^history]
 
@@ -36,7 +36,7 @@ While the new school was going up, classes met in the old schoolhouse, two rooms
 
 The first class to finish the eleventh grade graduated in 1918. In January 1920 the state accredited Eureka as a full twelve-grade high school. Among its first six graduates of the four-year course were [Solomon Isaak](solomon-isaak-1865.md)'s children Otto and Mathilda.[^history]
 
-Solomon had served on the school board in 1905–1907, and he was a member again in 1922, when the voters approved bonds for a high school building. It was dedicated on February 12, 1923, in its new gymnasium, with music by the [Eureka City Band](eureka-city-band.md) and a basketball game against Ashley.[^history][^solomon]
+Solomon had been elected to the school board in 1905 and again in 1906, and he was a member again in 1922, when the voters approved bonds for a high school building. It was dedicated on February 12, 1923, in its new gymnasium, with music by the [Eureka City Band](eureka-city-band.md) and a basketball game against Ashley.[^history][^solomon]
 
 The present school covers the same site. The state's survey of 2014 dates its gymnasium to 1955 and its main part to 1965.[^survey]
 

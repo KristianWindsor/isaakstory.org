@@ -14,7 +14,7 @@ Georg Roloff (c. 1797–1881) was one of the first farmers of [Kulm](kulm-bessar
 
 ## Origins
 
-Georg was born in Poland in about March 1797. His father's name was Johann.[^death][^marr] The first list of Kulm's farms, drawn up in 1816 and 1817, gives no. 21 to Georg Roloff and no. 13 to a Christian Roloff. Georg was then about nineteen. The Roloffs had come from a place called Parlin.[^farms][^origin]
+Georg was born in Poland in about March 1797. His father's name was Johann.[^death][^marr] On the first list of Kulm's farms, drawn up in 1816 and 1817, Georg Roloff held no. 21 and a Christian Roloff no. 13. Georg was then about nineteen. The Roloffs had come from a place called Parlin.[^farms][^origin]
 
 In the 1820s Georg lived in [Tarutino](tarutino-bessarabia.md), about six miles from Kulm. There he and his first wife, Anna Dorothea Lengner, had three children between 1825 and 1830.[^births] Anna Dorothea died at Tarutino on July 19, 1831, at 31.[^rohlof]
 
@@ -22,7 +22,7 @@ In the 1820s Georg lived in [Tarutino](tarutino-bessarabia.md), about six miles 
 
 On October 18, 1831, Georg married Anna Elisabeth Thum at Kulm. Both were widowed. Her first husband, Johann Michael Isaak, had died that summer, leaving her with four sons.[^widow][^thum] Georg and Anna Elisabeth had three sons of their own: Samuel in 1832, Johann Friedrich in 1835 and Georg Adam in 1837. Anna Elisabeth died on August 9, 1837, four months after the youngest was born.[^births][^thum]
 
-Her son Christian, ten at the time of the marriage, grew up in his stepfather's household. The parish censuses of 1835 and 1850 list the Roloffs and the Isaaks under a single household number. In 1860, when Christian's own son [Gottlieb](gottlieb-isaak-1860.md) was born, the parish still recorded the family under Georg's house.[^households][^pb21]
+Her son Christian, ten at the time of the marriage, grew up in his stepfather's household. The censuses of 1835 and 1850 list the Roloffs and the Isaaks under a single household number.[^households]
 
 ## Karoline Schimke and Dorothea Marks
 
@@ -41,6 +41,5 @@ On December 19, 1865, at 69, Georg married a widow of 61, Dorothea Marks, at Kul
 [^widow]: Drefs, [Bessarabian marriages, 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Odessa Digital Library, “Roloff, Georg,” and “Isaak, Anna Elisabeth,” Kulm, October 18, 1831, “both widowed, groom from Tarutino.”
 [^thum]: See the article on [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md).
 [^households]: Germans from Russia Heritage Society, census surname indexes for Kulm, [1835](https://www.grhs.org/store/census-d/kulm35.html) and [1850](https://www.grhs.org/store/census-d/kulm50.html). · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#a-shared-page-with-christian-isaak)
-[^pb21]: Drefs, [Bessarabian births, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, remarks “PB 21” for Isaak, Gottlieb, and for Roloff, Ferdinand, Karoline and Rebecka.
 [^schimke]: Drefs, [Bessarabian deaths, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Odessa Digital Library, “Roloff, Caroline,” June 26, 1864.
 [^fourth]: Black Sea German Research, [*Tarutino, Bessarabia Marriages 1841–1900*](https://www.blackseagr.org/pdfs/st-petes/tarutino%20marriages%201841-1900.pdf#page=50), p. 50, Roloff and Marks, Kulm, December 19, 1865, “both widowed.”
