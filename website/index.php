@@ -240,7 +240,7 @@ if ($contentFile !== null) {
         @font-face { font-family: 'DM Sans'; src: url(<?= assetUrl('/home/fonts/dm-sans-bold.woff2') ?>); font-weight: 700; font-display: swap; }
         @font-face { font-family: 'Cormorant Garamond'; src: url(<?= assetUrl('/home/fonts/cormorant-garamond-m.woff2') ?>); unicode-range: U+004D; font-display: swap; }
         .home {
-            --paper: url(<?= assetUrl('/home/paper.svg') ?>);
+            --paper: url(<?= assetUrl('/home/paper.webp') ?>);
             --arrow: url(<?= assetUrl('/home/arrow.svg') ?>);
             --wheat: url(<?= assetUrl('/favicon.svg') ?>);
         }
@@ -284,7 +284,20 @@ if ($contentFile !== null) {
     </nav>
     <?php endif; ?>
 <?php elseif ($pageType === 'home'): ?>
+    <div class="paper" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <header id="top">
+        <!-- Remove the painting's cream tint before printing it over the paper. -->
+        <svg width="0" height="0" aria-hidden="true">
+            <filter id="paper-white" color-interpolation-filters="sRGB">
+                <feComponentTransfer>
+                    <feFuncR type="linear" slope="1.012"/>
+                    <feFuncG type="linear" slope="1.067"/>
+                    <feFuncB type="linear" slope="1.192"/>
+                </feComponentTransfer>
+            </filter>
+        </svg>
         <div class="heading">
             <p class="eyebrow">A family history</p>
             <h1><em>The</em> Isaak Story</h1>
@@ -337,9 +350,10 @@ if ($contentFile !== null) {
                     and see how they are connected.</p>
             </div>
         </section>
-        <section class="entry">
-            <img src="/home/encyclopedia.webp" width="960" height="720" loading="lazy"
-                 alt="A catalog card for Gottlieb Isaak (1834–1921) with a family portrait and references to Kulm, Louise Schulz and the steamship Mosel.">
+        <section class="entry" id="encyclopedia">
+            <figure aria-hidden="true">
+                <img src="/home/encyclopedia.webp" width="480" height="320" loading="lazy" alt="">
+            </figure>
             <div>
                 <h2><a href="/history/">The Encyclopedia</a></h2>
                 <p>Look up the people, places and events behind the family’s story.</p>
