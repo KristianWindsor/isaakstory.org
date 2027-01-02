@@ -352,7 +352,7 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <figure class="still" data-zoom>
+            <figure class="still" data-film="<?= assetUrl('/home/previews/family-tree.mp4') ?>">
                 <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
                      alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             </figure>

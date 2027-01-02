@@ -264,15 +264,80 @@ try {
   }
 
   if (wanted.includes('tree')) {
-    // The homepage zooms into the original 960 × 720 picture, so the tree needs only a still.
     await open('/family-tree/', 600, 450, 1.6, 'reduce');
     await until(`document.getElementById('status')?.hidden && document.querySelectorAll('#labels *').length > 5`, 'Drawing the family tree');
-    await sleep(5000);
-    await hide('header, footer, #panel, #status { visibility: hidden !important; }');
-    await run('__drawn()');
-    const image = still('tree', 'sunset');
-    await shoot(image);
-    webp(image, 'family-tree.webp', 68);
+    await sleep(4000);
+    await hide('header, footer, #panel, #status, #guides, #pins, #labels { visibility: hidden !important; }');
+    // Use the tree's own camera and projection. The moving thumbnail keeps just the five
+    // names from Karl to Allegra, pinned to the same side of each fork throughout the shot.
+    async function treeCamera() {
+      const { familyTree } = await import('/family-tree/js/family.js');
+      const { initial, layout, projection } = await import('/family-tree/js/layout.js');
+      const family = familyTree(await (await fetch('/family-tree/data/family.json')).json());
+      layout(family);
+      const branch = family.line.slice(1);
+      const labels = branch.map((person, i) => {
+        const name = document.querySelector('#labels [data-person="' + person.id + '"] span')?.textContent ?? person.name;
+        const label = document.createElement('span');
+        label.className = 'label line';
+        label.textContent = name;
+        label.style.cssText = 'font-size:17px; white-space:nowrap; width:max-content; transform:translate(' +
+          (i % 2 || person === branch.at(-1) ? '7px' : 'calc(-100% - 7px)') + ',-50%)';
+        document.getElementById('scene').append(label);
+        return label;
+      });
+      const ink = document.getElementById('energy').getContext('2d');
+      // scene.js frames its 600 × 450 viewport between the header and footer.
+      const view = { cx: 300, cy: 218.5, unit: 325 / 1210, radial: 1.16 };
+      globalThis.frameTree = async t => {
+        const push = Math.sin(Math.PI * t) ** 2, rise = Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t);
+        Object.assign(initial, { yaw: .44 * push, x: -85 * push, y: 500 + 89 * push - 78 * rise, zoom: 1 + .34 * push });
+        document.getElementById('reset').click();
+        await __drawn();
+        const lens = projection(initial, view);
+        ink.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        ink.clearRect(0, 0, innerWidth, innerHeight);
+        ink.beginPath();
+        for (const limb of family.branches) {
+          if (!limb.main || limb.level <= branch[0].generation) continue;
+          for (const [index, point] of limb.points.entries()) {
+            const { x, y } = lens.project(point);
+            if (index === 0) ink.moveTo(x, y);
+            else ink.lineTo(x, y);
+          }
+        }
+        ink.strokeStyle = '#301802cc';
+        ink.lineWidth = 3.5;
+        ink.stroke();
+        ink.strokeStyle = '#ffc44d';
+        ink.lineWidth = 1.6;
+        ink.stroke();
+        branch.forEach((person, i) => {
+          const { x, y } = lens.project(person.pos);
+          ink.beginPath();
+          ink.arc(x, y, 3.7, 0, 2 * Math.PI);
+          ink.fillStyle = '#ffc44d';
+          ink.fill();
+          ink.lineWidth = 1.4;
+          ink.strokeStyle = '#301802';
+          ink.stroke();
+          labels[i].style.left = x + 'px';
+          labels[i].style.top = y + 'px';
+        });
+        return true;
+      };
+    }
+    await run(`(${treeCamera.toString()})()`);
+    const frames = join(work, 'tree'), count = 192;
+    mkdirSync(frames);
+    for (let i = 0; i < count; i++) {
+      await run(`frameTree(${i / count})`);
+      await shoot(join(frames, `${String(i).padStart(4, '0')}.png`));
+    }
+    webp(join(frames, '0000.png'), 'family-tree.webp', 68);
+    // The moving leaves and grass cost more than the maps. Keep the eight seconds under 1 MB.
+    movie('family-tree', frames, 31, '720:540', '', '-maxrate', '900k', '-bufsize', '640k');
+    console.log('tree: eight seconds along the branch from Karl to Allegra');
   }
 
   if (wanted.includes('borders')) {

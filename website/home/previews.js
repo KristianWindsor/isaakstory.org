@@ -46,7 +46,6 @@ export function start(pointer) {
             if (box.matches('.crossing')) return voyage(box);
             if (box.dataset.split) return compare(box);
             if (box.dataset.film) return film(box);
-            if (box.hasAttribute('data-zoom')) return tree(box);
             return book(box);
         });
         if (pointer) ({ x, y } = pointer);
@@ -156,17 +155,16 @@ function layer(box, ...children) {
     };
 }
 
-/**
- * The two comparisons play over the whole entry, including its text, caption and padding.
- * Only movement within the image steers a divider. The other previews use the picture alone.
- */
+// Hover anywhere in an entry to play it. Only movement over a picture steers its divider.
+// The header still responds just to the painting.
 function watched(box, preview) {
     const area = box.closest('.entry, header');
+    const wholeEntry = area.matches('.entry');
     preview.check = () => {
         const r = box.getBoundingClientRect();
         preview.near = r.top < innerHeight * 1.25 && r.bottom > -innerHeight * .25;
         const onPicture = x >= r.left && x < r.right && y >= r.top && y < r.bottom;
-        const over = mouse ? area.matches(':hover') && (onPicture || box.hasAttribute('data-split')) : chosen === preview;
+        const over = mouse ? area.matches(':hover') && (wholeEntry || onPicture) : chosen === preview;
         const inside = !document.hidden && !stopped.signal.aborted && (focused ? area === focused && r.bottom > 0 && r.top < innerHeight : over);
         const usable = preview.ready && !preview.broken;
         if (inside !== preview.inside) {
@@ -175,7 +173,7 @@ function watched(box, preview) {
         }
         if (inside && usable && mouse && !focused && onPicture) preview.move?.((x - r.left) / r.width);
     };
-    return Object.assign(preview, { box, inside: false, ready: !preview.load });
+    return Object.assign(preview, { box, inside: false, ready: false });
 }
 
 // One loop of frames serves every preview that is moving, and stops when none is
@@ -303,15 +301,7 @@ function compare(box) {
     });
 }
 
-/** A slow push into the upper branches, using the still at its original resolution. */
-function tree(box) {
-    return watched(box, {
-        enter() { box.classList.add('closer'); },
-        leave() { box.classList.remove('closer'); },
-    });
-}
-
-/** Both map films dissolve back to their opening view. The border map holds on
+/** Each film dissolves back to its opening view. The border map holds on
  * the present for half a second, then runs back one year per frame. */
 function film(box) {
     let video, shown, year;

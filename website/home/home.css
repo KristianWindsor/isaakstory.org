@@ -150,9 +150,6 @@
 [data-split] .preview img, [data-split] .preview svg { transform-origin: 96% 53%; }
 [data-split] .preview svg path { filter: drop-shadow(0 0 6px #f18b16) drop-shadow(0 0 2px #713116); }
 #encyclopedia .preview { z-index: 1; }
-[data-zoom] { overflow: hidden; }
-[data-zoom] img { transform-origin: 66% 44%; transition: transform .6s ease; }
-[data-zoom].closer img { transform: scale(1.24); transition: transform 5s cubic-bezier(.22,.55,.35,1); }
 .preview .year {
     left: 3.5%;
     top: 4.5%;
@@ -167,7 +164,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .preview.live { display: none; }
-    [data-zoom] img, [data-zoom].closer img { transform: none; transition: none; }
 }
 
 .home figcaption { color: #625d55; }

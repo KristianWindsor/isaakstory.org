@@ -39,11 +39,11 @@ Use WebP files under 100 KB. Keep the five screenshots at 960 × 720 and take th
 
 ## Moving pictures
 
-Hover over the header or an entry’s picture, or tab to the entry’s link. [previews.js](../website/home/previews.js) brings that picture to life. For Eureka and the county map, hovering anywhere in the row works, including the words, caption and space between. Move the pointer across either picture to control its divider. Hold still for a moment to resume playback.
+Hover anywhere in an entry, including its text, picture or the space between, or tab to its link. [previews.js](../website/home/previews.js) keeps the picture moving as you cross the row. Move over the picture of Eureka or the county map to control its divider. Hold still for a moment to resume playback. The header responds to the painting.
 
 On phones and tablets, scrolling chooses one picture at a time. Of those at least 60% in view, the one nearest a line 30% down the screen plays after 0.4 seconds. A finger can still scroll or open a link. Moving a mouse switches back to pointer control.
 
-The script loads after the page, its pictures and the pages it [fetches ahead](loading.md). It fetches the previews within a quarter screen of the viewport, one at a time, starting with the active one. Scrolling through all seven can add about 2.4 MB. A click on a link stops the downloads. Reduced motion and data saving skip them. Leaving the picture brings back the still.
+The script loads after the page, its pictures and the pages it [fetches ahead](loading.md). It fetches the previews within a quarter screen of the viewport, one at a time, starting with the active one. Scrolling through all seven can add about 3.1 MB. A click on a link stops the downloads. Reduced motion and data saving skip them. Leaving the entry brings back the still.
 
 ### How the scenes work
 
@@ -51,11 +51,11 @@ The script loads after the page, its pictures and the pages it [fetches ahead](l
 - **Eureka.** The divider sweeps from the old photograph to the model. The camera rises from the photographer’s tripod and circles back to it. The retake script moves the camera only while filming. Check the view from the highest point if the store’s camera changes.
 - **The journey.** The globe plays its own crossing from just beyond Southampton, past the iceberg and into New York Harbor. The film holds on the New York pin before dissolving back to the start.
 - **The county map.** A line traces Gottlieb’s farm on the 1880 map and stays over the same fields in the aerial view. Its corners in `compare` are in the 960 × 720 image. Check them against both halves after a retake.
-- **The family tree.** A five-second zoom into the upper branches uses the original still.
+- **The family tree.** The camera moves around the trunk and up toward the crown before returning to the opening view. The preview shows the five names from Karl to Allegra. Each name stays on one side of its fork. If the tree’s framing changes, check the camera and label positions in `treeCamera` against the view in `scene.js`.
 - **The encyclopedia.** One leaf turns over the spine and settles on the left.
 - **The border map.** The view stays fixed on Europe as the borders change. The three numbers in `data-years` give the latest year, the earliest year and the frames per second. The film holds on 2026 for half a second, then shows a year per frame back to 1700. Keep the counter in step with the capture script.
 
-Both comparisons use `data-left` and `data-right` for the full pictures, `data-divider` for the divider on a transparent background and `data-split` for its position in percent. The three films are silent H.264 MP4s. The pictures and comparison layers work without video playback.
+Both comparisons use `data-left` and `data-right` for the full pictures, `data-divider` for the divider on a transparent background and `data-split` for its position in percent. The four films are silent H.264 MP4s. The pictures and comparison layers work without video playback.
 
 ### Take the screenshots again
 
