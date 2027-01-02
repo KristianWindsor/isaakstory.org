@@ -7,6 +7,8 @@ import * as THREE from 'three';
 export const LAYER = {
   clapboard: 0, weathered: 1, batten: 2, pressed: 3, corrugated: 4, brick: 5, stone: 6, concrete: 7,
   shingle: 8, tin: 9, composition: 10, plank: 11, stucco: 12, stack: 13, paint: 14, window: 15,
+  // Not a texture of its own: cloth and hair, matte, with the texture of paint and no relief.
+  cloth: 17,
 };
 export const TILE = 8; // each wall texture covers 8 x 8 feet
 

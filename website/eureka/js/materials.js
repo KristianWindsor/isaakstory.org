@@ -49,6 +49,7 @@ vec3 lakeNormal( vec3 land, vec2 p, vec2 drift, float water ) {
 const MATTER = [ // roughness, metalness, relief, how well it holds snow
   [0.72, 0, 1, 0.2], [0.92, 0, 1.1, 0.4], [0.85, 0, 1, 0.3], [0.55, 0.12, 1, 0.1], [0.45, 0.35, 1, 0.6], [0.9, 0, 1, 0.2], [0.95, 0, 1.2, 0.4], [0.92, 0, 1, 0.3],
   [0.95, 0, 1.2, 1], [0.42, 0.45, 1, 0.9], [0.98, 0, 1, 1], [0.93, 0, 1, 0.75], [0.93, 0, 1, 0.3], [0.93, 0, 1.2, 0.8], [0.68, 0, 0, 0.35], [0.09, 0, 0, 0], [0.75, 0, 0, 0.1],
+  [0.96, 0, 0, 0.3], // cloth and hair (LAYER.cloth): the texture of paint, with no sheen or relief
 ];
 
 /**
@@ -111,11 +112,11 @@ function patch(material, state) {
       vWorld = ( modelMatrix * wp ).xyz; vUp = mat3( modelMatrix ) * wn;
       #include <project_vertex>`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
-      precision highp sampler2DArray; uniform sampler2DArray uWalls, uRelief; uniform sampler2D uSigns; uniform vec4 uMatter[17]; uniform float uSnow, uTime; uniform sampler2D uNoise;
+      precision highp sampler2DArray; uniform sampler2DArray uWalls, uRelief; uniform sampler2D uSigns; uniform vec4 uMatter[18]; uniform float uSnow, uTime; uniform sampler2D uNoise;
       varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; flat varying float vLayer; flat varying vec4 vState; float gSnow; vec4 gRelief; int gLayer; ${HAZE}`)
       .replace('#include <map_fragment>', /* glsl */`
       if (vState.z < 0.0) discard;
-      gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) { tex = texture2D( uSigns, vSkin ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
+      gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer == 17 ? 14 : gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) { tex = texture2D( uSigns, vSkin ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
       vec2 grain = texture2D( uNoise, vWorld.xz * 0.011 + vWorld.y * 0.017 ).rg;
       float grime = grain.r;
       diffuseColor.rgb = tex.rgb * vTint.rgb * ( gLayer == 15 ? 0.78 : 0.79 + 0.42 * grime );

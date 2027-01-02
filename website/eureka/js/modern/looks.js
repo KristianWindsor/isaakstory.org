@@ -7,6 +7,7 @@ export const SKIN = { lap: 0, weathered: 1, ribbed: 2, wide: 3, bin: 4, brick: 5
 export const MATTER = [
   [.55, 0, .8, .2], [.92, 0, 1.1, .4], [.42, .12, 1, .2], [.62, 0, .9, .2], [.38, .55, 1, .3], [.9, 0, 1, .2], [.93, 0, 1, .3], [.92, 0, .8, .3],
   [.96, 0, 1, 1], [.4, .15, 1, .9], [.86, 0, .8, 1], [.82, 0, 1, .75], [.94, 0, .9, .3], [.5, 0, 1, .2], [.55, 0, 0, .35], [.06, 0, 0, 0], [.6, 0, 0, .1],
+  [.96, 0, 0, .3], // cloth and hair
 ];
 
 const WHITE = rgb(0xf4f4f1), CREAM = rgb(0xe9e1cd), ALMOND = rgb(0xdbcfb4), TAN = rgb(0xc7b594), CLAY = rgb(0xab957a), GRAY = rgb(0xc3c6c6), SLATE = rgb(0x8b959b), BLUE = rgb(0xa9bccb), DEEP = rgb(0x6f8799), SAGE = rgb(0xa8b199), YELLOW = rgb(0xe8d79d), RED = rgb(0x8c4038), BROWN = rgb(0x7d6350);

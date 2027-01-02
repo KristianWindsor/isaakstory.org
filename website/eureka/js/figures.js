@@ -4,9 +4,10 @@ import { LAYER as L, Mesher, rgb, shade, seeded, smooth } from './kit.js';
 import { FORD } from './motion.js';
 import { sitter, PART } from './posed.js';
 import { modelT, tires } from './model-t.js';
+import { horse, hide, around, stamp, SEAT } from './horse.js';
 
 /** Tinted by each instance's own colour (see materials.js); anything darker than 1 in `ao` keeps its colour. */
-const OWN = 1, KEEP = 0.985, P = L.paint;
+const OWN = 1, KEEP = 0.985, P = L.paint, TAU = Math.PI * 2;
 const HIDE = [1, 1, 1], LEATHER = rgb(0x3a2a20), MANE = rgb(0x231c18), HOOF = rgb(0x2a2420), WOOD = rgb(0x8d7a62), IRONWORK = rgb(0x38352f), SKIN = rgb(0xc9977a);
 
 /** Smooth body through elliptical rings: [x, y, z, half-width, half-depth]. */
@@ -46,22 +47,6 @@ const box = (m, x0, x1, y0, y1, z0, z1, layer, c, ao = KEEP, o = {}) => { m.pris
 const fixed = (m, from) => { for (let i = from; i < m.n; i++) if (m.col[i * 4 + 3] === 255) m.col[i * 4 + 3] = 251; m.fill(); };
 const bar = (m, a, b, w, c, h = w, layer = P) => { const n = m.n; m.beam(a, b, w, layer, c, h); fixed(m, n); };
 
-// A work horse of about 16 hands, in feet: [x, y, half-width, half-height] along the body, x forward. The top line runs from the
-// buttock over the croup, a dip behind the withers and the withers; the bottom line from the thigh under the belly to the brisket.
-const HORSE = {
-  body: [[-2.86, 4.25, .14, .18], [-2.76, 4.26, .44, .5], [-2.56, 4.28, .68, .72], [-2.22, 4.29, .86, .88], [-1.72, 4.28, .97, .97], [-1.1, 4.1, 1.03, 1.05],
-    [-.4, 3.95, 1.07, 1.07], [.3, 3.93, 1.07, 1.07], [.9, 4.02, 1.01, 1.1], [1.35, 4.15, .9, 1.15], [1.75, 4.22, .77, 1.03], [2.05, 4.22, .6, .78], [2.25, 4.18, .4, .44], [2.33, 4.15, .14, .16]],
-  // the crest arches over a deep base, and the throat narrows under the jowl
-  neck: [[1.3, 4.55, .6, 1.0], [1.75, 5.05, .51, .88], [2.15, 5.6, .42, .7], [2.5, 6.1, .34, .54], [2.74, 6.5, .27, .42], [2.86, 6.72, .15, .22]],
-  // poll, the wide jowl, the flat face, the swell of the muzzle and the lips
-  head: [[2.6, 6.8, .1, .12], [2.72, 6.72, .26, .36], [2.92, 6.46, .33, .5], [3.15, 6.12, .3, .42], [3.38, 5.8, .22, .3], [3.58, 5.5, .2, .27], [3.75, 5.28, .23, .27], [3.86, 5.12, .19, .2], [3.91, 5.04, .08, .1]],
-  // forearm, knee, cannon, fetlock and pastern down to the coronet, then the hoof; for the hind leg gaskin and hock instead
-  fore: [[1.35, 3.72, .3, .42], [1.4, 3.0, .24, .31], [1.43, 2.35, .17, .2], [1.45, 1.96, .165, .2], [1.45, 1.72, .125, .155], [1.45, 1.05, .105, .13], [1.46, .64, .14, .175], [1.52, .44, .115, .13], [1.6, .31, .135, .15]],
-  hind: [[-1.85, 3.8, .36, .6], [-1.8, 3.0, .27, .41], [-1.95, 2.46, .19, .27], [-2.12, 2.06, .15, .24], [-2.05, 1.76, .13, .17], [-2.0, 1.05, .11, .14], [-1.98, .64, .14, .175], [-1.9, .44, .115, .13], [-1.82, .31, .135, .15]],
-  hoof: [[.0, .31, .14, .155], [.03, .16, .17, .19], [.06, .02, .19, .22]],
-  dock: [[-2.5, 4.98, .14, .14], [-2.72, 4.82, .13, .13], [-2.86, 4.56, .1, .1]],
-  tail: [[-2.74, 4.86, .1, .1], [-2.9, 4.5, .16, .15], [-3.02, 3.95, .21, .17], [-3.06, 3.2, .24, .18], [-3.02, 2.45, .2, .15], [-2.96, 1.95, .08, .06]],
-};
 const OX = {
   body: [[-2.9, 4, 0.12, 0.2], [-2.75, 3.9, 0.7, 0.75], [-2.1, 3.7, 1, 1.12], [-1, 3.45, 1.08, 1.2], [0.2, 3.4, 1.08, 1.25], [1.2, 3.65, 0.94, 1.3], [1.8, 3.85, 0.72, 1.12], [2.2, 3.9, 0.35, 0.6]],
   neck: [[1.6, 4, 0.6, 0.95], [2.3, 4.25, 0.46, 0.75], [2.85, 4.4, 0.36, 0.5]], head: [[2.7, 4.75, 0.2, 0.2], [2.9, 4.6, 0.38, 0.38], [3.3, 4.15, 0.32, 0.36], [3.8, 3.6, 0.24, 0.24], [3.95, 3.45, 0.14, 0.12]],
@@ -72,108 +57,121 @@ export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } 
   m.begin(ox ? 'ox' : 'horse', x, z);
   const parts = m.parts = {};
   // The parts come in a fixed order, which mount.js relies on: body, neck and head, tail, four legs, what the head carries, then tack.
-  const K = ox ? OX : HORSE, at = (r, dz = 0, dx = 0) => r.map(([a, b, w, h]) => [a + x + dx, b, z + dz, w, h]); loft(m, at(K.body), ox ? 10 : 16, P, HIDE);
-  parts.neck = m.n;
-  loft(m, at(K.neck), ox ? 8 : 12, P, HIDE); loft(m, at(K.head), ox ? 8 : 12, P, HIDE);
-  const pivot = ox ? [x + 1.7, 4, z] : [x + 1.45, 4.6, z];
-  m.turns?.('neck', parts.neck, ...pivot);
-  parts.tail = m.n;
-  if (ox) loft(m, at(K.tail), 5, P, HIDE, OWN);
-  else { loft(m, at(K.dock), 8, P, HIDE); loft(m, at(K.tail), 9, P, MANE, KEEP, { across: [1, 0, 0] }); }
-  m.turns?.('tail', parts.tail, x + K.tail[0][0], K.tail[0][1], z);
-  parts.legs = [];
-  [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => {
-    parts.legs.push(m.n); const tag = { tag: [1, 3.4, ph + phase] };
-    if (ox) { const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, tag); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, tag); return; }
-    loft(m, at(r, dz), 8, P, HIDE, OWN, tag); loft(m, at(K.hoof, dz, r.at(-1)[0]), 8, P, HOOF, KEEP, tag);
-  });
-  parts.ears = m.n;
-  if (ox) { for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] }); m.turns?.('neck', parts.ears, ...pivot); return; }
-  // pricked ears, eyes, nostrils, a forelock and a mane along the crest
-  for (const s of [-1, 1]) {
-    loft(m, [[x + 2.66, 6.84, z + s * .15, .075, .1], [x + 2.64, 7.06, z + s * .18, .055, .065], [x + 2.6, 7.27, z + s * .19, .012, .015]], 5, P, HIDE, OWN, { across: [0, 0, 1] });
-    loft(m, [[x + 3.1, 6.2, z + s * .27, .02], [x + 3.13, 6.2, z + s * .3, .055, .045], [x + 3.16, 6.2, z + s * .27, .02]], 6, P, rgb(0x1c1512), KEEP, { across: [1, 0, 0] });
-    loft(m, [[x + 3.82, 5.22, z + s * .1, .02], [x + 3.86, 5.21, z + s * .13, .05, .035], [x + 3.88, 5.2, z + s * .1, .02]], 5, P, rgb(0x2a1e1a), KEEP, { across: [1, 0, 0] });
-  }
-  loft(m, [[x + 2.74, 6.9, z, .07, .05], [x + 2.95, 6.66, z, .09, .06], [x + 3.07, 6.42, z, .05, .03]], 5, P, MANE, KEEP);
-  const crest = K.neck.map(([a, b, , h], i, l) => { const p = l[Math.max(0, i - 1)], q = l[Math.min(l.length - 1, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy); return [x + a - dy / d * h * .92, b + dx / d * h * .92]; });
-  loft(m, [[crest[0][0] - .2, crest[0][1] - .05, z, .06, .1], ...crest.map(([a, b], i) => [a, b, z, .11, i === crest.length - 1 ? .1 : .27]), [x + 2.7, 6.98, z, .05, .05]], 6, P, MANE, KEEP);
-  // bridle: crownpiece, browband, cheekpieces, noseband and bit; blinkers on a work horse
-  for (const side of [-1, 1]) {
-    const cheek = z + side * .3;
-    bar(m, [x + 2.62, 6.78, z + side * .2], [x + 3.55, 5.3, z + side * .22], .055, LEATHER);
-    bar(m, [x + 2.6, 6.8, z + side * .24], [x + 2.82, 6.82, z + side * .02], .05, LEATHER);
-    if (!saddle) m.prism([[x + 2.95, cheek], [x + 3.32, cheek], [x + 3.32, cheek + side * .05], [x + 2.95, cheek + side * .05]], 6.02, 6.36, P, LEATHER, { bottom: true, ao0: KEEP, ao1: KEEP });
-    loft(m, [[x + 3.72, 5.2, z + side * .26, .035], [x + 3.74, 5.2, z + side * .3, .035]], 6, P, IRONWORK, KEEP, { across: [1, 0, 0] });
-    // reins from the bit to the hames, or up to the rider's hands
-    bar(m, [x + 3.73, 5.2, z + side * .28], saddle ? [x + .88, 6.05, z + side * .44] : [x + 1.66, 5.55, z + side * .52], .035, LEATHER);
-  }
-  bar(m, [x + 2.84, 6.58, z - .27], [x + 2.84, 6.58, z + .27], .05, LEATHER);
-  bar(m, [x + 3.6, 5.58, z - .25], [x + 3.6, 5.58, z + .25], .07, LEATHER);
-  m.turns?.('neck', parts.ears, ...pivot);
-  parts.back = m.n;
-  if (saddle) {
-    // A stock saddle over a blanket: skirts down the barrel, a deep seat between the cantle and the horn, fenders and stirrups.
-    drape(m, x, z, -1.55, .95, 1.12, () => .03, rgb(0x5d3d34));
-    drape(m, x, z, -1.32, .72, 1.0, (u, a) => .07 + .26 * smooth(.62, 1, Math.abs(u - .47) * 2) * Math.cos(a) ** 6 * (u < .5 ? 1.25 : .9), LEATHER);
-    loft(m, [[x + .62, 5.42, z, .07], [x + .68, 5.66, z, .06], [x + .72, 5.72, z, .12, .1], [x + .74, 5.76, z, .05]], 8, P, LEATHER, KEEP);
-    strap(m, x, z, Array.from({ length: 19 }, (_, i) => [.28, 1.0 + i / 18 * (Math.PI * 2 - 2)]), .3, shade(LEATHER, .85)); // cinch
-    for (const side of [-1, 1]) {
-      bar(m, [x - .3, 4.7, z + side * 1.03], [x - .1, 3.5, z + side * 1.12], .22, shade(LEATHER, 1.1), .04);
-      bar(m, [x - .3, 3.4, z + side * 1.13], [x + .2, 3.4, z + side * 1.13], .12, IRONWORK, .08);
-    }
-    return;
-  }
-  // Work harness: the collar and hames with their brass knobs, a back pad and belly band, traces to the singletree, breeching and hip straps
-  loft(m, [[x + 1.42, 4.6, z, .64, 1.07], [x + 1.55, 4.78, z, .74, 1.16], [x + 1.68, 4.95, z, .62, 1.04]], 14, P, LEATHER, KEEP);
-  for (const s of [-1, 1]) {
-    bar(m, [x + 1.34, 4.0, z + s * .74], [x + 1.82, 5.66, z + s * .38], .07, IRONWORK);
-    loft(m, [[x + 1.85, 5.72, z + s * .37, .02], [x + 1.88, 5.78, z + s * .37, .07], [x + 1.91, 5.84, z + s * .37, .02]], 6, P, rgb(0xb99050), KEEP, { across: [0, 1, 0] });
-    bar(m, [x + 1.42, 4.2, z + s * .96], [x + .9, 4.02, z + s * 1.13], .09, LEATHER, .13);
-    bar(m, [x + .9, 4.02, z + s * 1.13], [x - 2.7, 3.5, z + s * 1.13], .09, LEATHER, .13);
-  }
-  drape(m, x, z, -.25, .55, .62, (u, a) => .05 + .06 * Math.cos(a) ** 2, LEATHER);
-  strap(m, x, z, Array.from({ length: 25 }, (_, i) => [.15, (i / 24 - .5) * Math.PI * 2]), .2, LEATHER); // belly band
-  strap(m, x, z, Array.from({ length: 13 }, (_, i) => [.3 - i / 12 * 2.75, 0]), .1, LEATHER); // back strap to the crupper
-  for (const s of [-1, 1]) {
-    const low = Array.from({ length: 9 }, (_, i) => -1.15 - i / 8 * 1.62).map((u) => { const [yc, , h] = barrel(u); return [u, s * Math.acos(Math.max(-1, Math.min(1, (3.98 - yc) / h)))]; });
-    strap(m, x, z, low, .14, LEATHER); // breeching round the quarters
-    strap(m, x, z, Array.from({ length: 7 }, (_, i) => [-1.85, i / 6 * low[4][1]]), .08, LEATHER); // hip strap
+  if (!ox) { stamp(m, saddle ? 'saddle' : 'harness', x, z, phase, parts, (t, own) => tack(t, own, saddle)); return; }
+  {
+    const K = OX, at = (r, dz = 0, dx = 0) => r.map(([a, b, w, h]) => [a + x + dx, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
+    parts.neck = m.n;
+    loft(m, at(K.neck), 8, P, HIDE); loft(m, at(K.head), 8, P, HIDE);
+    const pivot = [x + 1.7, 4, z];
+    m.turns?.('neck', parts.neck, ...pivot);
+    parts.tail = m.n;
+    loft(m, at(K.tail), 5, P, HIDE, OWN);
+    m.turns?.('tail', parts.tail, x + K.tail[0][0], K.tail[0][1], z);
+    parts.legs = [];
+    [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => {
+      parts.legs.push(m.n); const tag = { tag: [1, 3.4, ph + phase] }, low = r.length - 2;
+      loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, tag); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, tag);
+    });
+    parts.ears = m.n;
+    for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] });
+    m.turns?.('neck', parts.ears, ...pivot);
   }
 }
 
-/** The horse's barrel at `u` feet along it: [height of the middle, half-width, half-height]. */
-function barrel(u) {
-  const b = HORSE.body, i = Math.max(1, Math.min(b.length - 1, b.findIndex((r) => r[0] >= u))), p = b[i - 1], q = b[i], t = Math.max(0, Math.min(1, (u - p[0]) / (q[0] - p[0])));
-  return [1, 2, 3].map((k) => p[k] + (q[k] - p[k]) * t);
-}
-/** A strap on the hide through [feet along, radians from the top] points, `width` feet wide. */
-function strap(m, x, z, points, width, color) {
-  const at = ([u, a], d) => { const [yc, w, h] = barrel(u); return [x + u, yc + Math.cos(a) * (h + d), z + Math.sin(a) * (w + d)]; };
-  for (const face of [1, -1]) {
-    const o = m.n;
-    points.forEach((p, i) => {
-      const q = points[Math.min(points.length - 1, i + 1)], r = points[Math.max(0, i - 1)], a = at(p, .025), t = at(q, .025).map((v, k) => v - at(r, .025)[k]), n = at(p, .1).map((v, k) => v - a[k]);
-      let b = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]]; const l = Math.hypot(...b) || 1; b = b.map((v) => v / l * width / 2);
-      const nl = Math.hypot(...n) * face;
-      for (const k of [-1, 1]) m.v(a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k, n[0] / nl, n[1] / nl, n[2] / nl, i / 4, k, P, face > 0 ? color : shade(color, .7), KEEP);
-    });
-    for (let i = 0; i + 1 < points.length; i++) { const p = o + i * 2; if (face > 0) { m.t(p, p + 1, p + 2); m.t(p + 1, p + 3, p + 2); } else { m.t(p, p + 2, p + 1); m.t(p + 1, p + 2, p + 3); } }
+/** A horse with its bridle, and a saddle or a work harness, at the origin with the parts that mount.js moves in `parts`. */
+function tack(m, parts, saddle) {
+  const x = 0, z = 0, { head, neck, pivot } = horse(m, x, z, parts);
+  {
+    // bridle: crownpiece, browband, throatlatch, cheekpieces and noseband as straps on the head, and the bit; blinkers on a work horse
+    const band = (points, width) => {
+      for (const face of [1, -1]) {
+        m.fill(); const o = m.n;
+        points.forEach(({ p, n }, i) => {
+          const q = points[Math.min(points.length - 1, i + 1)].p, r = points[Math.max(0, i - 1)].p, t = q.map((v, k) => v - r[k]);
+          let b = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]]; const l = Math.hypot(...b) || 1; b = b.map((v) => v / l * width / 2);
+          for (const k of [-1, 1]) m.v(p[0] + b[0] * k, p[1] + b[1] * k, p[2] + b[2] * k, n[0] * face, n[1] * face, n[2] * face, i / 4, k, P, face > 0 ? LEATHER : shade(LEATHER, .7), KEEP);
+        });
+        for (let i = 0; i + 1 < points.length; i++) { const a = o + i * 2; if (face > 0) { m.t(a, a + 1, a + 2); m.t(a + 1, a + 3, a + 2); } else { m.t(a, a + 2, a + 1); m.t(a + 1, a + 2, a + 3); } }
+      }
+      m.fill();
+    };
+    const H = (s, a, lift = .018) => head(s, a, lift).p, arc = (s, a0, a1, n, width) => band(Array.from({ length: n + 1 }, (_, i) => head(s, a0 + (a1 - a0) * i / n, .016)), width);
+    arc(.07, -1.75, 1.75, 6, .07); arc(.17, -1.3, 1.3, 5, .05); arc(.12, 1.75, TAU - 1.75, 5, .045); arc(.72, 0, TAU, 12, .07);
+    for (const side of [-1, 1]) {
+      band(Array.from({ length: 6 }, (_, i) => head(.07 + i * .13, side * 1.5, .016)), .06);
+      if (!saddle) { const c = head(.36, side * 1.25, .1).p, f = [[c[0] - .16, c[1] + .14, c[2]], [c[0] + .14, c[1] + .16, c[2]], [c[0] + .16, c[1] - .12, c[2]], [c[0] - .12, c[1] - .16, c[2]]], uv = [[0, 0], [1, 0], [1, 1], [0, 1]]; m.face(side > 0 ? f : f.slice().reverse(), uv, P, LEATHER, KEEP); m.face(side > 0 ? f.slice().reverse() : f, uv, P, shade(LEATHER, .7), KEEP); m.fill(); }
+      const bit = H(.9, side * 2.1, .01);
+      loft(m, [[bit[0], bit[1], bit[2], .035], [bit[0], bit[1], bit[2] + side * .04, .035]], 6, P, IRONWORK, KEEP, { across: [1, 0, 0] });
+      // reins from the bit, sagging a little, to the horn where a rider's hands hold them, or back to the hames of a work horse
+      const end = saddle ? [x + .72, 5.95, z + side * .1] : neck(.25, side * .5, .36).p, sag = bit.map((v, i) => (v + end[i]) / 2 - (i === 1 ? .22 : 0));
+      bar(m, bit, sag, .035, LEATHER); bar(m, sag, end, .035, LEATHER);
+    }
+    m.turns?.('neck', parts.ears, ...pivot);
   }
+  parts.back = m.n;
+  const tread = SEAT - 1.84; // where a rider's feet rest
+  if (saddle) {
+    // A stock saddle over a blanket: square skirts, a seat that dips between the fork and the cantle, the horn, broad fenders
+    // hanging to the stirrups, and the cinch behind the elbows.
+    drape(m, x, z, -1.2, 1.02, 1.08, () => .03, rgb(0x5a3a30));
+    drape(m, x, z, -1.06, .9, .98, (u, a) => .06 + .012 * Math.cos(a * 3), LEATHER);
+    const seat = (u, a) => { const d = (u - .45) * 2; return .1 + .34 * Math.max(0, -d) ** 3 * Math.cos(a) ** 4 + .3 * Math.max(0, d) ** 4 * Math.cos(a) ** 6; };
+    drape(m, x, z, -.98, .72, .5, seat, shade(LEATHER, 1.12));
+    const fork = hide(.62, 0, .4).p;
+    loft(m, [[x + fork[0], fork[1], z, .09, .08], [x + fork[0] + .04, fork[1] + .22, z, .055], [x + fork[0] + .05, fork[1] + .3, z, .13, .11], [x + fork[0] + .05, fork[1] + .34, z, .1, .08], [x + fork[0] + .05, fork[1] + .35, z, .02]], 10, P, shade(LEATHER, 1.2), KEEP);
+    strap(m, x, z, Array.from({ length: 19 }, (_, i) => [.72, .95 + i / 18 * (TAU - 1.9)]), .22, shade(LEATHER, .85));
+    for (const side of [-1, 1]) {
+      // the fender follows the barrel down from under the skirt to the stirrup, where the rider's foot rests
+      const low = around(-.15, tread), fender = Array.from({ length: 8 }, (_, i) => [-.15, side * (.72 + (low - .72) * i / 7)]);
+      strap(m, x, z, fender, .46, shade(LEATHER, 1.08), .09);
+      const foot = hide(-.15, side * low, .16).p;
+      loft(m, [[x + foot[0] - .2, foot[1] + .05, z + foot[2], .05, .045], [x + foot[0], foot[1] - .14, z + foot[2], .07, .05], [x + foot[0] + .2, foot[1] + .05, z + foot[2], .05, .045]], 8, P, rgb(0x5c4634), KEEP, { across: [0, 0, 1] });
+    }
+    return;
+  }
+  // Work harness: a padded collar against the shoulders with its hames and brass knobs, traces back to the singletree, a back pad
+  // and belly band, a back strap to the crupper, breeching round the quarters and straps over the hips.
+  const C = .2, ring = Array.from({ length: 25 }, (_, i) => neck(C, i / 24 * TAU, .13).p), axis = [.8, .6, 0]; // the way the neck runs there
+  loft(m, ring.map(([a, b, c]) => [a, b, c, .19, .13]), 10, P, LEATHER, KEEP, { across: axis });
+  for (const s of [-1, 1]) {
+    const hame = Array.from({ length: 7 }, (_, i) => neck(C + .05, s * (.35 + i / 6 * 1.95), .27).p);
+    for (let i = 0; i + 1 < hame.length; i++) bar(m, hame[i], hame[i + 1], .065, IRONWORK);
+    loft(m, [[hame[0][0], hame[0][1] + .02, hame[0][2], .02], [hame[0][0], hame[0][1] + .09, hame[0][2], .07], [hame[0][0], hame[0][1] + .16, hame[0][2], .02]], 6, P, rgb(0xb99050), KEEP, { across: [0, 1, 0] });
+    const from = neck(C + .05, s * 1.95, .3).p, mid = hide(1.2, s * 1.92, .04).p, end = [x - 2.95, 3.55, z + s * 1.15];
+    bar(m, from, [x + mid[0], mid[1], z + mid[2]], .12, LEATHER, .04);
+    bar(m, [x + mid[0], mid[1], z + mid[2]], end, .12, LEATHER, .04);
+  }
+  drape(m, x, z, .45, 1.05, .62, (u, a) => .05 + .06 * Math.cos(a) ** 2, LEATHER);
+  strap(m, x, z, Array.from({ length: 25 }, (_, i) => [.78, (i / 24 - .5) * Math.PI * 2]), .2, LEATHER); // belly band
+  strap(m, x, z, Array.from({ length: 13 }, (_, i) => [.5 - i / 12 * 2.78, 0]), .1, LEATHER); // back strap to the crupper
+  for (const s of [-1, 1]) {
+    const low = Array.from({ length: 9 }, (_, i) => -1.2 - i / 8 * 1.44).map((u) => [u, s * around(u, 4.05)]);
+    strap(m, x, z, low, .15, LEATHER); // breeching round the quarters
+    strap(m, x, z, Array.from({ length: 7 }, (_, i) => [-1.9, i / 6 * low[5][1]]), .08, LEATHER); // hip strap
+  }
+}
+
+/** A strap on the hide through [feet along, radians from the top] points, `width` feet wide and `lift` feet clear of it. Its underside lies against the hide. */
+function strap(m, x, z, points, width, color, lift = .025) {
+  const at = ([u, a], d) => { const p = hide(u, a, d).p; return [x + p[0], p[1], z + p[2]]; }, o = m.n;
+  points.forEach((p, i) => {
+    const q = points[Math.min(points.length - 1, i + 1)], r = points[Math.max(0, i - 1)], a = at(p, lift), t = at(q, lift).map((v, k) => v - at(r, lift)[k]), n = at(p, lift + .075).map((v, k) => v - a[k]);
+    let b = [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]]; const l = Math.hypot(...b) || 1; b = b.map((v) => v / l * width / 2);
+    const nl = Math.hypot(...n);
+    for (const k of [-1, 1]) m.v(a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k, n[0] / nl, n[1] / nl, n[2] / nl, i / 4, k, P, color, KEEP);
+  });
+  for (let i = 0; i + 1 < points.length; i++) { const p = o + i * 2; m.t(p, p + 1, p + 2); m.t(p + 1, p + 3, p + 2); }
   m.fill?.();
 }
-/** Leather or cloth laid over the back from `x0` to `x1` feet and `reach` radians down each side, `lift(share along, angle)` feet clear of the hide. */
+/** Leather or cloth laid over the back from `x0` to `x1` feet and `reach` radians down each side, `lift(share along, angle)` feet clear of the hide.
+ *  Its underside lies against the hide. */
 function drape(m, x, z, x0, x1, reach, lift, color) {
-  const nu = 10, na = 10, first = m.n;
-  for (const face of [1, -1]) {
-    const o = m.n;
-    for (let i = 0; i <= nu; i++) for (let j = 0; j <= na; j++) {
-      const u = i / nu, a = (j / na - .5) * 2 * reach, along = x0 + (x1 - x0) * u, [yc, w, h] = barrel(along), d = lift(u, a) + (face < 0 ? -.015 : 0);
-      const ny = Math.cos(a) / h, nz = Math.sin(a) / w, l = Math.hypot(ny, nz) * face;
-      m.v(x + along, yc + Math.cos(a) * (h + d), z + Math.sin(a) * (w + d), 0, ny / l, nz / l, u, j / na, P, face > 0 ? color : shade(color, .7), KEEP);
-    }
-    for (let i = 0; i < nu; i++) for (let j = 0; j < na; j++) { const p = o + i * (na + 1) + j, q = p + na + 1; if (face > 0) { m.t(p, p + 1, q); m.t(q, p + 1, q + 1); } else { m.t(p, q, p + 1); m.t(q, q + 1, p + 1); } }
+  const nu = 8, na = 8, first = m.n;
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= na; j++) {
+    const u = i / nu, a = (j / na - .5) * 2 * reach, { p, n } = hide(x0 + (x1 - x0) * u, a, lift(u, a));
+    m.v(x + p[0], p[1], z + p[2], n[0], n[1], n[2], u, j / na, P, color, KEEP);
   }
+  for (let i = 0; i < nu; i++) for (let j = 0; j < na; j++) { const p = first + i * (na + 1) + j, q = p + na + 1; m.t(p, p + 1, q); m.t(q, p + 1, q + 1); }
   m.fill?.();
   return first;
 }
@@ -192,13 +190,13 @@ export function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood 
 
 /**
  * The dress of the everyday town, from what the photographs of Eureka show (see scenes.json): dark jackets over charcoal vests,
- * caps and brimmed hats, moustaches and full beards, and women in dark skirts with shawls. Faces and exact colors are illustrative.
+ * caps and brimmed hats, moustaches and full beards, and women in dark dresses. Faces and exact colors are illustrative.
  * "own" is the color that each person of a crowd gets from life.js for their coat or dress.
  */
 export const FOLK = {
   man: { tall: 5.75, coat: 'own jacket', vest: 'charcoal', tie: 'black', chain: true, hat: 'black bowler', beard: 'moustache', hair: 'brown', legs: 'charcoal trousers' },
-  farmer: { tall: 5.7, coat: 'own jacket', open: .5, vest: 'charcoal', shirt: 'grey', hat: 'charcoal cap', beard: 'full', hair: 'black', legs: 'black trousers' },
-  woman: { tall: 5.25, woman: true, coat: 'own blouse', legs: 'own skirt', shawl: 'cream', hair: 'brown' },
+  farmer: { tall: 5.7, coat: 'own jacket', open: .5, vest: 'charcoal', shirt: 'grey', hat: 'charcoal brim', beard: 'full', hair: 'brown', legs: 'black trousers' },
+  woman: { tall: 5.25, woman: true, coat: 'own blouse', buttoned: true, legs: 'own skirt', hair: 'brown' },
   child: { tall: 4.15, coat: 'own jacket', buttoned: true, hat: 'black cap', hair: 'tan', legs: 'charcoal trousers' },
   driver: { tall: 5.7, coat: 'own jacket', vest: 'charcoal', hat: 'black brim', beard: 'moustache', hair: 'brown', legs: 'black trousers' }, // on a wagon, a horse or in a car
 };
@@ -324,9 +322,9 @@ export const RIGS = {
   man: { build(m) { person(m, 0, 0, 0, { hat: 1 }); }, wheels: [], long: 1 }, farmer: { build(m) { person(m, 0, 0, 0, { hat: 0 }); }, wheels: [], long: 1 }, woman: { build(m) { person(m, 0, 0, 0, { woman: true }); }, wheels: [], long: 1 }, child: { build(m) { person(m, 0, 0, 0, { child: true, hat: 0 }); }, wheels: [], long: 1 },
 };
 /** On a phone the everyday town is drawn with fewer sides to every rounded part. life.js sets this before it builds a town. */
-export const detail = { coarse: 0, year: 1921 };
+export const detail = { coarse: 0, year: 1921, fine: false };
 export function figure(name, still = true, unhitched, pieces) {
-  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces; m.coarse = detail.coarse; m.still = still;
+  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces; m.coarse = detail.coarse; m.still = still; m.fine = detail.fine;
   // The wheels come first: everything before the first horse or person is the wagon.
   if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { const from = m.n; wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: tires(detail.year), wood: rgb(0x2b2a29) } : { x }); m.turns('wheel', from, x, q, s * r.track); }
   r.build(m); m.fill(); return m;

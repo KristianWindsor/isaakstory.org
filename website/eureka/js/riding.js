@@ -2,6 +2,7 @@ import { clamp, lerp, smooth, distanceToEdge } from './kit.js';
 import { rides, aimedAt, obstacles, roadAt, clearStart, touches, touchesWall } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
+import { SEAT } from './horse.js';
 import { Trail } from './ride-effects.js';
 import { RideSound } from './ride-sound.js';
 import { Crash } from './crash.js';
@@ -341,12 +342,12 @@ export class Riding {
     const ground = this.model.position.y;
     let x, y, z, pitch;
     if (this.first) {
-      const { left, forward, height, pitch: tip } = m.form?.seat ?? { left: 0, forward: .4, height: 7.62, pitch: -.16 };
+      const { left, forward, height, pitch: tip } = m.form?.seat ?? { left: 0, forward: .4, height: SEAT + 2.44, pitch: -.16 };
       x = m.x - Math.cos(m.yaw) * left - Math.sin(m.yaw) * forward;
       z = m.z + Math.sin(m.yaw) * left - Math.cos(m.yaw) * forward;
       y = ground + (m.lift || 0) + height;
       pitch = tip - this.tilt + this.model.slope;
-      if (!c.still) y += m.car ? this.model.body.position.y * .5 : (this.model.rider.position.y - 5.18) * .36;
+      if (!c.still) y += m.car ? this.model.body.position.y * .5 : (this.model.rider.position.y - SEAT) * .36;
     } else {
       // Pull in at walls, raising the view in a confined alley.
       const range = (m.car ? m.form.range : 21) + (c.still ? 0 : fast * 6);

@@ -1,9 +1,10 @@
 // The ambient figures share instanced meshes. Only the visitor's own ride
 // needs separate parts for steering, suspension or the four legs of a horse.
 import * as THREE from 'three';
-import { Figure, figure, wheelFigure, person, RIGS, loft } from './figures.js';
+import { Figure, figure, wheelFigure, person, RIGS, loft, detail } from './figures.js';
 import { clamp, smooth, LAYER, rgb } from './kit.js';
 import { air } from './materials.js';
+import { SEAT } from './horse.js';
 
 const brass = rgb(0xb99050), leather = rgb(0x482d1d);
 const turn = Math.PI * 2;
@@ -91,7 +92,9 @@ export class Mount extends THREE.Group {
     super();
     this.life = life;
     const material = life.plain, car = ride.car;
+    detail.fine = true; // the visitor's own horse is seen close up
     const m = figure(car ? 'auto' : 'saddle', false);
+    detail.fine = false;
     this.body = mesh(m, material, ride.actor.own);
     this.add(this.body);
     const rider = new Figure();
@@ -123,7 +126,7 @@ export class Mount extends THREE.Group {
         }
       }
     } else {
-      this.rider.position.set(-.44, 5.18, 0);
+      this.rider.position.set(-.44, SEAT, 0);
       this.parts = m.parts;
       this.rest = this.body.geometry.attributes.position.array.slice(); // the reins come with the bridle (figures.js)
     }
@@ -195,7 +198,7 @@ export class Mount extends THREE.Group {
       }
     }
     attr.needsUpdate = true;
-    this.rider.position.y = 5.18 + height + .12 * power * Math.abs(Math.cos(beat));
+    this.rider.position.y = SEAT + height + .12 * power * Math.abs(Math.cos(beat));
     this.rider.rotation.z = -.13 * drop + bob * .04;
   }
 

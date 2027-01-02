@@ -3,16 +3,16 @@
 // Every figure faces +x with its right hand toward +z. Units are feet.
 // players.js moves them. Each limb is marked for it as it is drawn.
 import { Figure, loft } from './figures.js';
-import { LAYER as L, rgb, shade, lerp, clamp } from './kit.js';
+import { LAYER as L, rgb, shade, lerp, clamp, smooth } from './kit.js';
 
 const COLORS = {
   black: 0x24211f, charcoal: 0x37363a, grey: 0x74706a, pale: 0xa9a294, white: 0xe6dfd0, cream: 0xd8c9a8,
   brown: 0x54402f, tan: 0x937a58, olive: 0x5b5640, navy: 0x2f3542, denim: 0x55657a, blue: 0x66788c,
-  rust: 0x7c4a34, plum: 0x4d3a42, straw: 0xc3a468,
+  rust: 0x7c4a34, plum: 0x4d3a42, straw: 0xc3a468, red: 0xb23a2a, green: 0x2f5a35,
   // Not a color: figures.js tints what is "own" for each person of a crowd, as their coat or dress.
   own: 0xff00ff,
 };
-const SKIN = 0xc4926f, KEEP = .985, P = L.paint, CLOTH = L.stucco, TAU = Math.PI * 2;
+const SKIN = 0xc4926f, KEEP = .985, P = L.paint, CLOTH = L.cloth, TAU = Math.PI * 2;
 // Closest to the skin, from hip to collar: height, half-width, half-depth, forward.
 const TORSO = [[2.72, .5, .37], [3.08, .5, .37], [3.42, .46, .34], [3.76, .51, .365], [4.1, .585, .395],
   [4.38, .62, .39, -.01], [4.57, .585, .35, -.02], [4.7, .45, .28, -.03], [4.81, .27, .22, -.03], [4.9, .175, .185, -.01]];
@@ -95,9 +95,12 @@ function hat(m, text, hair) {
     brim(m, 5.53, [.27, .32], [.47 + w, .52 + w], c, { curl: .05, droop: .05 });
   } else if (kind === 'visor' || kind === 'cap') {
     const soft = kind === 'cap';
-    dome(soft ? [[5.44, .29, .34], [5.56, .37, .41], [5.69, .39, .43], [5.78, .27, .31], [5.8, .06, .06]] :
+    dome(soft ? [[5.44, .275, .325], [5.55, .31, .355], [5.66, .315, .36], [5.75, .22, .26], [5.77, .05, .05]] :
       [[5.44, .285, .335], [5.57, .29, .34], [5.62, .345, .385], [5.71, .35, .39], [5.75, .2, .24]], c, soft ? -.03 : 0);
     brim(m, 5.47, [.26, .31], [.36, .53], shade(c, .7), { from: -1.15, to: 1.15, droop: .09 });
+  } else if (kind === 'ball') { // a baseball cap: a rounded crown of six panels and a curved bill
+    dome([[5.44, .272, .322], [5.55, .282, .332], [5.64, .264, .312], [5.71, .205, .245], [5.755, .11, .13], [5.775, .02, .02]], c, -.015);
+    brim(m, 5.47, [.262, .312], [.31, .58], shade(c, .9), { from: -1.05, to: 1.05, droop: .07, curl: -.06 });
   } else if (kind === 'flaps') {
     dome([[5.4, .29, .335], [5.56, .305, .35], [5.76, .285, .33], [5.84, .13, .16]]);
     wrap(m, [[5.02, .22, .2, -.02, .95, TAU - .95], [5.2, .275, .3, -.02, .95, TAU - .95], [5.46, .3, .345, 0, .95, TAU - .95]], shade(c, .82));
@@ -109,34 +112,73 @@ function hat(m, text, hair) {
   return hair;
 }
 
+// The head from under the jaw to the crown: [forward, height, half-width, half-depth].
+const SKULL = [[.09, 4.9, .09, .1], [.085, 4.945, .145, .165], [.065, 5.05, .19, .225], [.045, 5.18, .222, .262], [.02, 5.36, .24, .295], [0, 5.52, .235, .295],
+  [-.01, 5.64, .185, .235], [-.015, 5.71, .06, .07]];
+/** A point on the head `y` feet up and `a` radians round from the front toward +z, `lift` feet out, and the way out there: [x, y, z, nx, ny, nz]. */
+function scalp(y, a, lift = 0) {
+  let i = 1; while (i < SKULL.length - 1 && SKULL[i][1] < y) i++;
+  const p = SKULL[i - 1], q = SKULL[i], h = q[1] - p[1], t = clamp((y - p[1]) / h, 0, 1), c = Math.cos(a), s = Math.sin(a);
+  const x = lerp(p[0], q[0], t), w = lerp(p[2], q[2], t), d = lerp(p[3], q[3], t), dx = (q[0] - p[0]) / h, dw = (q[2] - p[2]) / h, dd = (q[3] - p[3]) / h;
+  // the way out is across both the ring and the slope from ring to ring
+  let nx = w * c, ny = -(dx + dd * c) * w * c - dw * s * d * s, nz = d * s; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+  return [x + d * c + nx * lift, y + ny * lift, w * s + nz * lift, nx, ny, nz];
+}
+/** Hair lying on the head, `thick(y, a)` feet deep, over heights y0 to y1 and angles a0 to a1. Only where it grows is it drawn, and at its edges
+ *  it thins to nothing and takes the color of the skin below, so that the line where it starts is soft. */
+function shock(m, y0, y1, a0, a1, thick, color, skin, rows, cols) {
+  rows = round(m, rows); cols = round(m, cols); m.fill?.(); const o = m.n, deep = [];
+  for (let i = 0; i <= rows; i++) for (let j = 0; j <= cols; j++) {
+    const y = lerp(y0, y1, i / rows), a = lerp(a0, a1, j / cols), d = Math.max(0, thick(y, a)), [x, yy, z, nx, ny, nz] = scalp(y, a, .003 + d), k = smooth(0, .012, d);
+    const c = shade(color, .92 + .16 * Math.sin(a * 9 + y * 40) * k).map((v, q) => lerp(skin[q], v, k));
+    m.v(x, yy, z, nx, ny, nz, j / cols * .3, i / rows * .3, CLOTH, c, KEEP); deep.push(d);
+  }
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const p = o + i * (cols + 1) + j, q = p + cols + 1;
+    if (Math.max(deep[p - o], deep[p + 1 - o], deep[q - o], deep[q + 1 - o]) > .001) { m.t(p, q, p + 1); m.t(q, q + 1, p + 1); }
+  }
+  m.fill?.();
+}
 /** Skull, features, hair and hat about the neck. `turn` is the head's turn toward its right. */
 function head(m, o) {
   const skin = rgb(o.skin ?? SKIN), hair = words((o.hair || 'brown') + ' hair')[1], dark = rgb(0x2b211b);
-  loft(m, [[.09, 4.9, 0, .09, .1], [.085, 4.945, 0, .145, .165], [.065, 5.05, 0, .19, .225], [.045, 5.18, 0, .222, .262],
-    [.02, 5.36, 0, .24, .295], [0, 5.52, 0, .235, .295], [-.01, 5.64, 0, .185, .235], [-.015, 5.71, 0, .06, .07]], 16, P, skin, KEEP);
-  loft(m, [[.305, 5.4, 0, .03, .02], [.335, 5.31, 0, .036, .035], [.36, 5.245, 0, .05, .04], [.32, 5.195, 0, .035, .025]], 7, P, shade(skin, 1.02), KEEP);
+  const coarse = m.coarse; m.coarse = coarse && Math.max(coarse, .9); // a face is worth its sides even far off
+  loft(m, SKULL.map(([x, y, w, d]) => [x, y, 0, w, d]), 16, P, skin, KEEP);
+  m.coarse = coarse;
+  const nose = o.woman ? .8 : 1; // a woman's is smaller
+  loft(m, [[.305, 5.4, 0, .03, .02], [.3 + .035 * nose, 5.31, 0, .036 * nose, .035], [.3 + .06 * nose, 5.25, 0, .05 * nose, .04 * nose], [.31, 5.2, 0, .035, .025]], 7, P, shade(skin, 1.02), KEEP);
   if (!m.coarse) for (const s of [-1, 1]) {
     ball(m, .264, 5.37, s * .098, .042, .019, .03, rgb(0xc9bba8)); ball(m, .28, 5.369, s * .098, .02, .018, .022, dark);
     bar(m, [.302, 5.435, s * .045], [.268, 5.435, s * .16], .03, shade(hair, .8), .022);
-    ball(m, -.02, 5.29, s * .243, .025, .075, .045, shade(skin, .92));
   }
+  for (const s of [-1, 1]) if (m.coarse) loft(m, [[-.045, 5.29, s * .243, .02, .04], [-.02, 5.29, s * .243, .045, .075], [.005, 5.29, s * .243, .02, .04]], 6, P, shade(skin, .92), KEEP);
+    else ball(m, -.02, 5.29, s * .243, .025, .075, .045, shade(skin, .92)); // short hair leaves the ears showing
   if (!m.coarse) bar(m, [.302, 5.098, -.062], [.302, 5.098, .062], .014, shade(skin, .58));
-  else if (m.eyes) for (const s of [-1, 1]) ball(m, .275, 5.37, s * .098, .03, .022, .02, dark); // the everyday town's people keep their eyes in less detail
-  const beard = o.beard || '';
-  if (/moustache|goatee|full/.test(beard)) for (const s of [-1, 1]) loft(m, [[.325, 5.155, 0, .032, .03], [.318, 5.148, s * .07, .032, .028],
-    [.275, 5.115, s * .145, .012, .012]], 6, CLOTH, shade(hair, .8), KEEP, { across: [0, 1, 0] });
-  if (beard === 'goatee') loft(m, [[.29, 5.05, 0, .06, .035], [.28, 4.95, 0, .075, .045], [.23, 4.84, 0, .03, .03]], 8, CLOTH, hair, KEEP);
-  if (beard === 'full') wrap(m, [[4.8, .1, .14, .13, -1.9, 1.9], [4.92, .18, .205, .09, -1.9, 1.9], [5.06, .212, .25, .06, -1.8, 1.8],
-    [5.17, .235, .275, .045, -1.7, 1.7]], shade(hair, .9), { sides: 14 });
-  // A woman pins her hair up in a bun unless `hairdo` says `long` (to the shoulders) or `tail` (a ponytail).
+  else if (m.eyes) for (const s of [-1, 1]) loft(m, [[.255, 5.37, s * .098, .012, .01], [.275, 5.37, s * .098, .03, .022], [.29, 5.37, s * .098, .012, .01]], 6, P, dark, KEEP, { across: [0, 0, 1] }); // the everyday town's people keep their eyes in less detail
+  const beard = o.beard || '', whiskers = shade(hair, .9);
+  // A full beard is trimmed: short on the cheeks up to the sideburns, fuller at the chin. A moustache covers the upper lip.
+  if (beard === 'full') shock(m, 4.86, 5.36, -1.62, 1.62, (y, a) => {
+    const side = Math.abs(a), rim = 5.13 + .2 * smooth(.3, 1.3, side);
+    return (.03 + .075 * (1 - smooth(4.92, 5.14, y)) + .03 * (1 - smooth(0, .9, side)) * (1 - smooth(4.95, 5.1, y))) * (1 - smooth(rim - .06, rim, y)) * (1 - smooth(1.38, 1.6, side));
+  }, whiskers, skin, 10, 20);
+  if (beard === 'goatee') shock(m, 4.88, 5.12, -.7, .7, (y, a) => .06 * (1 - smooth(.3, .65, Math.abs(a))) * (1 - smooth(5.04, 5.11, y)), whiskers, skin, 5, 8);
+  if (/moustache|goatee|full/.test(beard)) shock(m, 5.08, 5.21, -.95, .95, (y, a) => {
+    const side = Math.abs(a), mid = 5.16 - .05 * smooth(.3, .9, side); // it droops a little toward the corners of the mouth
+    return .038 * (1 - smooth(.55, .92, side)) * Math.max(0, 1 - ((y - mid) / .045) ** 2);
+  }, whiskers, skin, 5, 12);
   if (o.woman) {
-    wrap(m, [[5.02, .2, .19, -.08, .95, TAU - .95], [5.2, .262, .29, -.03, .85, TAU - .85], [5.42, .272, .325, -.01, .62, TAU - .62], [5.58, .25, .31, 0, .1, TAU - .1],
-      [5.7, .16, .21, -.01], [5.75, .03, .04, -.01]], hair, { sides: 16 });
+    // Hair pinned up: full over the temples and back from the brow, in a knot at the back, unless `hairdo` says `long` (to the shoulders) or `tail` (a ponytail).
+    shock(m, 5.1, 5.715, -Math.PI, Math.PI, (y, a) => {
+      const side = Math.abs(a), line = 5.55 - .1 * smooth(.35, 1.0, side) - .12 * smooth(1.05, 1.5, side) - .18 * smooth(1.9, 2.6, side);
+      return (.04 + .06 * smooth(5.42, 5.64, y) * (1 - smooth(1.2, 2.6, side))) * smooth(line, line + .05, y);
+    }, hair, skin, 10, 24);
     if (o.hairdo === 'long') wrap(m, [[4.62, .27, .14, -.16, 1.75, TAU - 1.75], [4.85, .3, .2, -.12, 1.5, TAU - 1.5], [5.1, .29, .27, -.08, 1.2, TAU - 1.2], [5.3, .28, .3, -.04, 1.1, TAU - 1.1]], hair, { sides: 12 });
     else if (o.hairdo === 'tail') loft(m, [[-.27, 5.5, 0, .07], [-.38, 5.36, 0, .085], [-.4, 5.05, 0, .075], [-.34, 4.78, 0, .03]], 7, CLOTH, hair, KEEP);
-    else ball(m, -.33, 5.38, 0, .14, .13, .12, shade(hair, .9), CLOTH);
-  } else wrap(m, [[5.06, .2, .2, -.05, 1.25, TAU - 1.25], [5.2, .238, .268, -.01, 1.35, TAU - 1.35], [5.4, .252, .306, 0, 1.12, TAU - 1.12], [5.54, .246, .305, 0, .75, TAU - .75],
-    [5.66, .18, .235, -.01, .5, TAU - .5], [5.725, .05, .06, -.01]], hair, { sides: 16 });
+    else ball(m, -.27, 5.6, 0, .17, .15, .14, shade(hair, .94), CLOTH);
+  } else shock(m, 5.12, 5.715, -Math.PI, Math.PI, (y, a) => { // short at the back and sides, fuller on top
+    const side = Math.abs(a), line = 5.5 - .07 * smooth(.55, 1.15, side) - .06 * smooth(1.2, 1.65, side) - .2 * smooth(1.9, 2.7, side);
+    return (.018 + .032 * smooth(5.45, 5.62, y)) * smooth(line, line + .04, y);
+  }, hair, skin, 10, 24);
   if (o.hat) hat(m, o.hat, hair);
 }
 
@@ -150,7 +192,7 @@ function elbow(a, b, pole) {
 }
 // Wrist, elbow direction and fingers, with z outward from the body.
 const POSES = {
-  down: [[.12, 2.92, .8], [-1, -.1, .45], [.05, -1, -.05]], fist: [[.2, 2.95, .86], [-1, -.1, .5], [.12, -.6, -.1]],
+  down: [[.1, 2.95, .71], [-1, -.1, .35], [.05, -1, -.08]], fist: [[.2, 2.95, .86], [-1, -.1, .5], [.12, -.6, -.1]],
   hip: [[.13, 3.3, .57], [-.3, -.1, 1], [.6, -.35, -.35]], pocket: [[.2, 2.95, .5], [-.55, -.1, 1], null],
   folded: [[.52, 3.3, .2], [-.25, -.4, 1], [.15, -.1, -1]], chin: [[.44, 4.56, .2], [.25, -1, .55], [.05, .75, -.45]],
   lap: [[1, 3.42, .22], [-.3, -.4, 1], [.8, -.1, -.4]], reins: [[1.12, 3.78, .3], [-.3, -.6, .8], [.9, .1, -.25]],
@@ -165,7 +207,7 @@ function arm(m, s, pose, sleeve, cuff, width, bare, short = false, tone = SKIN) 
   const ring = (p, r, q = r) => [...p, r, q], w = width;
   if (short) {
     loft(m, [ring([shoulder[0], shoulder[1] + .1, shoulder[2] - s * .14], .12 + w, .15 + w), ring(shoulder, .185 + w, .2 + w), ring(at(shoulder, mid, .45), .17 + w, .18 + w), ring(at(shoulder, mid, .5), .14, .15)], 10, CLOTH, sleeve, KEEP, { across });
-    loft(m, [ring(at(shoulder, mid, .4), .12, .13), ring(mid, .1, .105), ring(at(mid, wrist, .5), .09, .095), ring(at(mid, wrist, .93), .072, .076)], 8, P, skin, KEEP, { across });
+    loft(m, [ring(at(shoulder, mid, .4), .125, .13), ring(mid, .112, .118), ring(at(mid, wrist, .5), .1, .105), ring(at(mid, wrist, .93), .078, .082)], 8, P, skin, KEEP, { across });
   } else loft(m, [ring([shoulder[0], shoulder[1] + .1, shoulder[2] - s * .14], .12 + w, .15 + w), ring(shoulder, .185 + w, .2 + w), ring(at(shoulder, mid, .5), .165 + w, .175 + w),
     ring(mid, .142 + w, .15 + w), ring(at(mid, wrist, .5), .128 + w, .135 + w), ring(at(mid, wrist, .93), .105 + w, .112 + w)], 10, CLOTH, sleeve, KEEP, { across });
   if (cuff && !short) loft(m, [ring(at(mid, wrist, .88), .098, .105), ring(wrist, .096, .102)], 9, P, cuff, KEEP, { across });
@@ -234,7 +276,7 @@ function dress(m, o, hands) {
   if (o.vest) {
     const vest = words(o.vest + ' vest')[1];
     wrap(m, body(3.12, 4.72, .028, y => y < 4.02 ? 0 : lerp(0, .62, clamp((y - 4.02) / .62, 0, 1))), vest);
-    for (let i = 0; i < 4; i++) ball(m, .415 + i * .016, 3.35 + i * .19, 0, .022, .022, .016, shade(vest, .5));
+    if (!m.coarse) for (let i = 0; i < 4; i++) ball(m, .415 + i * .016, 3.35 + i * .19, 0, .022, .022, .016, shade(vest, .5)); // too small to see from the street
   }
   if (o.chain) for (let i = 0; i < 6; i++) { const q = t => [.455 + .02 * Math.sin(t * Math.PI), 3.72 - .17 * Math.sin(t * Math.PI), lerp(.03, .3, t)]; bar(m, q(i / 6), q((i + 1) / 6), .022, rgb(0xb89550)); }
   if (o.tie === 'bow') for (const s of [-1, 1]) loft(m, [[.215, 4.82, s * .015, .022, .02], [.22, 4.825, s * .075, .05, .022], [.2, 4.83, s * .13, .048, .018]], 6, P, rgb(COLORS.black), KEEP, { across: [0, 1, 0] });
@@ -245,12 +287,12 @@ function dress(m, o, hands) {
   if (coatKind && !seat) part(m, PART.hem);
   if (coatKind === 'jacket' || coatKind === 'blouse') {
     const buttoned = o.buttoned, open = o.open ?? .42;
-    const gap = y => buttoned ? y < 3.1 ? lerp(.3, 0, clamp((y - 2.3) / .8, 0, 1)) : y < 4.15 ? 0 : lerp(0, .6, clamp((y - 4.15) / .55, 0, 1)) : lerp(open + .12, open, clamp((y - 2.3) / 1.1, 0, 1)) + (y > 4.3 ? (y - 4.3) * .55 : 0);
+    const gap = y => buttoned && coatKind === 'blouse' ? 0 : buttoned ? y < 3.1 ? lerp(.3, 0, clamp((y - 2.3) / .8, 0, 1)) : y < 4.15 ? 0 : lerp(0, .6, clamp((y - 4.15) / .55, 0, 1)) : lerp(open + .12, open, clamp((y - 2.3) / 1.1, 0, 1)) + (y > 4.3 ? (y - 4.3) * .55 : 0);
     const skirt = coatKind === 'blouse' ? [] : seat ? [[2.86, .6, .45, 0, gap(2.8), TAU - gap(2.8)]] : [[2.3, .6, .47, -.02, gap(2.3), TAU - gap(2.3)], [2.72, .59, .45, -.01, gap(2.72), TAU - gap(2.72)]];
     wrap(m, [...skirt, ...body(coatKind === 'blouse' ? 3.36 : 3.02, 4.84, .062, gap)], coat);
     if (coatKind === 'jacket') lapels(4.84, buttoned ? 4.1 : 3.62, gap, shade(coat, 1.13));
     else wrap(m, [[4.55, .62, .4, -.03, .5, TAU - .5], [4.7, .5, .34, -.03, .55, TAU - .55], [4.86, .22, .23, -.01, .7, TAU - .7]], shade(coat, 1.15));
-    if (buttoned) for (let i = 0; i < 3; i++) ball(m, .455 + .008 * i, 3.3 + i * .33, .03, .026, .026, .018, shade(coat, .5));
+    if (buttoned && !m.coarse) for (let i = 0; i < 3; i++) ball(m, .455 + .008 * i, 3.3 + i * .33, .03, .026, .026, .018, shade(coat, .5));
     cloth = coat; width = .035; cuff = shade(shirt, 1.03);
   } else if (coatKind === 'overcoat') {
     // A long double-breasted coat with a broad collar, which the hunters wear in fleece.
@@ -305,7 +347,6 @@ export function sitter(m, o, hands = o.hands || ['down', 'down'], look = 0) {
   part(m, PART.body);
   place(m, top, { turn: look, scale: big, about: [0, 4.9, 0] });
   place(m, first, { scale, y: o.seated ? -2.62 * scale : 0 });
-  for (let i = first; i < m.n; i++) if (m.meta[i * 2] === CLOTH) { m.uv[i * 2] *= 2.5; m.uv[i * 2 + 1] *= 2.5; } // a finer weave than plaster
   m.fill();
   return scale;
 }
