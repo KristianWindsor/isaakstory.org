@@ -142,6 +142,17 @@ export function mutedPane(m, w, s0, s1, y0, y1, off, bottom = .53, ao = 1) {
   m.t(a, b, c); m.t(a, c, d);
 }
 
+/** Round or oval attic opening, measured on the wall of a gable. */
+export function gableLight(m, w, s, y, rx, ry, trim, inside) {
+  for (const [size, off, color] of [[1, .1, trim], [.77, .15, inside]]) {
+    const points = Array.from({ length: 16 }, (_, i) => {
+      const a = i * Math.PI / 8;
+      return w.at(s + size * rx * Math.cos(a), y + size * ry * Math.sin(a), off);
+    });
+    m.face(points, points.map(() => [0, 0]), L.paint, color);
+  }
+}
+
 /** Double-hung window with casing, sill, meeting rail and glazing bars. */
 export function sash(m, w, s, y, wide, high, { trim, bars = 2, glass = 'curtains', hood = false, off = 0, frame = trim, plain = false, ao = 1 } = {}) {
   const a = s - wide / 2, b = s + wide / 2, t = y + high;

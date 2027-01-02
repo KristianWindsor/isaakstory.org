@@ -29,6 +29,12 @@ await withScripts(async load => {
         fail(`${here}: misplaced photographer or tripod for ${photo.id}`);
       }
     }
+    // Photographed cars can stand in the street even when the album is closed.
+    for (const scene of place.scenes) if (scene.years.includes(year)) {
+      for (const item of scene.things || []) if (item.kind === 'touring car' && life.inTraffic(...item.at)) {
+        fail(`${here}: traffic passes through a car in ${scene.view}`);
+      }
+    }
     const names = new Map(players.list.map(p => [p, `${p.kind} ${p.index} of ${p.scene}`]));
     if (density === 1) { count.people += players.list.length; count.wagons += bustle.rigs.length; count.walkers += bustle.walkers.length; }
     const wagons = scenes.flatMap(s => life.photographed.get(s));

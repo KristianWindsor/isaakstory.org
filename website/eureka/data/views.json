@@ -76,7 +76,7 @@
       "title": "The Bank of Eureka", "date": "About 1900", "match": "Camera matched to the map",
       "src": "/img/photos/1900-bank-of-eureka-corner.jpg", "size": [3339, 2695], "credit": "Eureka Pioneer Museum", "source": "museum-bank",
       "alt": "Men stand outside a corner bank with an angled entrance, insurance notices by the door and a pole braced on its roof.",
-      "text": "The door faces the crossing of Main and Market. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. The mount names Mort Richards in the long coat at left and [Charles Pfeffer](/history/bank-of-eureka) in the bowler to the right of the door. The others are unnamed. Faces and colors are imagined.",
+      "text": "The door faces the crossing of Main and Market. Follow the boardwalk past both ends of the bank. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. The mount names Mort Richards in the long coat at left and [Charles Pfeffer](/history/bank-of-eureka) in the bowler to the right of the door. The others are unnamed. Faces and colors are imagined.",
       "position": [371.1, 26.0, 5.08], "bearing": 237.89, "pitch": 6.18, "roll": 1.0, "fov": 43.68, "center": 0.4913, "shift": 0.4544,
       "print": [0.013, 0.012, 0.972, 0.874]
     },
@@ -131,14 +131,14 @@
       "src": "/img/photos/1910s-eureka-market-street-south.jpg", "size": [503, 326], "credit": "McPherson County photo library", "source": "county-market-south",
       "alt": "A wide dirt street with a belfry over a two-storey frame building at the left and brick store fronts with round arches at the right.",
       "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the two awnings on the Bazaar’s brick front. Match the belfry, the arches and the long row of poles. By June 1921 the fire department was at Fourth and Main. The fire hall beside City Hall was gone.",
-      "position": [361.29, -344.48, 3.71], "bearing": 180.25, "pitch": 5.72, "roll": -0.65, "fov": 22.52, "center": 0.5, "shift": 0.5
+      "position": [371.61, -381.8, 3.85], "bearing": 181.29, "pitch": 2.96, "roll": -0.43, "fov": 18.74, "center": 0.4527, "shift": 0.5871
     },
     {
       "id": "market-north", "building": "market-240-241", "years": [1921],
       "title": "Market Street, looking north", "date": "1920s", "match": "Camera matched to the map",
       "src": "/img/photos/1920s-eureka-market-street-north.jpg", "size": [820, 490], "credit": "McPherson County photo library · card 90444", "source": "county-market-north",
-      "alt": "A dirt street with a lamp standard in the middle, shop fronts along the left, large trees and houses at the right and a grain elevator at the far end.",
-      "text": "Looking up Market from just south of Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The elevator stands a little farther right on the card than on the 1921 map.",
+      "alt": "A dirt street with a lamp standard in the middle, two cars behind it, shop fronts along the left, large trees and houses at the right and a grain elevator at the far end.",
+      "text": "Looking up Market from just south of Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. Two cars face the camera behind the nearest lamp. Their makes are unknown. The elevator stands a little farther right on the card than on the 1921 map.",
       "position": [369, 442.2, 3.85], "bearing": 0.42, "pitch": 2.54, "roll": 0.08, "fov": 27.78, "center": 0.5, "shift": 0.5
     },
     {
@@ -212,7 +212,7 @@
       "title": "The Eureka Creamery", "date": "Published July 11, 1920", "match": "Corner identified",
       "src": "/img/photos/1920-eureka-creamery.jpg", "size": [1488, 1032], "credit": "The Aberdeen Sunday American · July 11, 1920", "source": "market-photos",
       "alt": "Teams stand outside a clapboard building with two gables and a long Eureka Creamery Co. Inc. sign below three windows.",
-      "text": "The old school stood at Market and Pfeffer by the time this picture appeared. The pair of windows above the door at left suggests we’re looking southwest, with the sign facing Pfeffer. The print has a glare on the left gable. The roof fittings and the teams are approximate.",
+      "text": "The old school stood at Market and Pfeffer by the time this picture appeared. The pair of windows above the door at left suggests we’re looking southwest, with the sign facing Pfeffer. Look just to the right of the chimney for a pale fixture with a wide cap. Its purpose is unknown. The round opening above the sign is clearer than the small one on the left gable, where there is glare.",
       "position": [373, 363, 6], "bearing": 223.48, "pitch": 8.12, "roll": -1.14, "fov": 26.43, "center": 0.514, "shift": 0.505
     },
     {

@@ -69,7 +69,7 @@
       "sources": ["market-photos"],
       "jubilee": {
         "form": "frameSchool", "viewFrom": 44, "years": [1913, 1921],
-        "why": "The school board sold the two-story school in 1909. Henry Straub’s biography on p. 149 says the school became a creamery. The stepped plans and the pair of windows over the entrance match. We use the school shell here without the bell. The sign on the north gable follows the July 1920 photograph and is absent in 1913 when this was a dance hall."
+        "why": "The school board sold the two-story school in 1909. Henry Straub’s biography on p. 149 says the school became a creamery. The stepped plans and the pair of windows over the entrance match. We use the school shell here without the bell. The 1920 newspaper photograph shows a small pale fitting with a broad cap beside the chimney and a round opening in the gable over the creamery sign. The use of the fitting is unknown. We show the fitting and the sign only in the creamery years."
       }
     },
     "market-110": {
@@ -149,20 +149,28 @@
     "market-229": {
       "walk": {
         "years": [1893, 1898, 1904],
-        "why": "The walk turns the corner at the entrance in the bank portrait on p. 113. It lies almost level with the street there. Its extent is an estimate.",
+        "why": "The bank portrait shows the walk continuing past both ends of the bank and two strips of planking running into the foreground. The model carries them across Market toward the German Bank and across Main toward the hotel. Their widths and far ends are estimates.",
         "decks": [
-          [[285, 42, 0.15], [341, 42, 0.15], [341, 50.3, 0.15], [285, 50.3, 0.15]],
-          [[327.5, 50.3, 0.15], [341, 50.3, 0.15], [341, 74, 0.15], [333, 74, 0.15], [333, 55.8, 0.15]]
+          [[216.5, 40.5, 0.5], [285, 40.5, 0.42], [285, 50.3, 0.4], [216.5, 50, 0.43]],
+          [[285, 40.5, 0.42], [320, 40.5, 0.15], [320, 50.3, 0.15], [285, 50.3, 0.4]],
+          [[320, 40.5, 0.15], [342.2, 40.5, 0.15], [342.2, 50.3, 0.15], [320, 50.3, 0.15]],
+          [[327.5, 50.3, 0.15], [342.2, 50.3, 0.15], [342.2, 76.6, 0.15], [332.6, 76.6, 0.15], [332.6, 55.3, 0.15]],
+          [[332.6, 76.6, 0.15], [342.2, 76.6, 0.15], [342.2, 101.1, 0.49], [331.95, 101.1, 0.45]],
+          [[342.2, 42.5, 0.15], [366, 42.5, 0.13], [366, 47.5, 0.13], [342.2, 47.5, 0.15]],
+          [[366, 42.5, 0.13], [391, 42.5, 0.6], [391, 47.5, 0.6], [366, 47.5, 0.13]],
+          [[336, 0, 0.13], [341, 0, 0.13], [341, 40.5, 0.15], [336, 40.5, 0.15]],
+          [[336, -41.1, 0.2], [341, -41.1, 0.2], [341, 0, 0.13], [336, 0, 0.13]],
+          [[323.5, -50.6, 0.4], [341, -50.6, 0.2], [341, -41.1, 0.2], [323.5, -41.1, 0.4]]
         ]
       },
       "jubilee": {
         "form": "eurekaBank", "viewFrom": 46, "years": [1893, 1898, 1904],
-        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
+        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The walk continues down both streets. Plank crossings lead toward the hotel and the German Bank. Their far ends are estimates. The paint colors are guesses."
       },
       "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
       "viewFrom": 46,
       "align2026": [[[250, 49.4], [334.4, 49.4], [334.4, 75.1], [250, 75.1]]],
-      "sources": ["german-bank"],
+      "sources": ["museum-bank", "german-bank"],
       "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
     },
     "market-237": {
@@ -438,7 +446,7 @@
       },
       "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
-    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The upper openings and front gable are inferred for the later surveys. The lumber yard photograph shows three chimneys. Their positions are estimates. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The north gable, round opening and pole behind the fire hall follow Market Street looking south. The fit places the belfry about five feet back from the west front. The roof details and the height of the spike are estimates. The lumber yard photograph shows three chimneys. Their positions are estimates. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }

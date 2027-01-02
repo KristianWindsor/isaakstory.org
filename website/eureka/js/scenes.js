@@ -1,8 +1,9 @@
 // Set out the people and things in front of each historic camera. The places come
 // from data/scenes.json. The models are period types, not portraits.
 import * as THREE from 'three';
-import { Figure, RIGS, animal, loft, wagon, wheel } from './figures.js';
+import { Figure, RIGS, animal, detail, figure, loft, wagon, wheel } from './figures.js';
 import { sweep } from './bustle.js';
+import { tires } from './model-t.js';
 import { Stroll } from './players.js';
 import { cameraFor } from './lens.js';
 import { place, sitter } from './posed.js';
@@ -28,7 +29,7 @@ function tub(m, plan, y0, y1, color, lining) {
 }
 
 /** Open five-passenger car of the 1910s with its top folded back. */
-function touring(m) {
+function touring(m, tyre) {
   const plan = [[-4.95, -1.2], [-4.55, -1.72], [.85, -1.72], [1.75, -1.2], [1.75, 1.2], [.85, 1.72], [-4.55, 1.72], [-4.95, 1.2]];
   tub(m, plan, 1.95, 3.82, BLACK, LEATHER);
   m.prism([[-4.8, -1.6], [1.7, -1.6], [1.7, 1.6], [-4.8, 1.6]], 1.9, 2.1, P, shade(BLACK, 1.3), { bottom: true });
@@ -53,7 +54,7 @@ function touring(m) {
   for (let i = 0; i < 16; i++) bar(m, rim(i), rim(i + 1), .085, rgb(0x3b2a20));
   for (const i of [0, 4, 8, 12]) bar(m, [-.02, 4.55, -.82], rim(i), .05, METAL);
   bar(m, [-.02, 4.55, -.82], [1.7, 3.2, -.82], .1, METAL);
-  // Fenders, running boards, springs, lamps and light-colored tires.
+  // Fenders, running boards, springs, lamps and tires.
   for (const s of [-1, 1]) {
     const back = [[-5.6, 1.9], [-5.15, 2.75], [-4.2, 3.02], [-3.3, 2.75], [-2.75, 1.45]], front = [[2.25, 1.45], [3, 2.6], [3.9, 2.98], [4.9, 2.85], [5.55, 2.4]];
     for (const line of [back, front]) for (let i = 0; i + 1 < line.length; i++) bar(m, [...line[i], s * 2.33], [...line[i + 1], s * 2.33], .86, BLACK, .07);
@@ -61,7 +62,7 @@ function touring(m) {
     m.prism([[-2.7, s * 1.72 - .02], [2.2, s * 1.72 - .02], [2.2, s * 1.72 + .02], [-2.7, s * 1.72 + .02]], 1.45, 1.96, P, BLACK);
     loft(m, [[4, 3.05, s * .98, .16, .16], [4.2, 3.05, s * .98, .34, .34], [4.5, 3.05, s * .98, .36, .36]], 12, P, BLACK, KEEP);
     loft(m, [[4.5, 3.05, s * .98, .32, .32], [4.53, 3.05, s * .98, .3, .3]], 12, P, rgb(0xd8d3c4), KEEP);
-    for (const x of [-4.15, 4.15]) wheel(m, 1.25, s * 2.33, { x, spokes: 12, rubber: true, wide: .3, tyre: rgb(0xc9c2b3), wood: rgb(0x2a2725) });
+    for (const x of [-4.15, 4.15]) wheel(m, 1.25, s * 2.33, { x, spokes: 12, rubber: true, wide: .3, tyre, wood: rgb(0x2a2725) });
   }
   for (const x of [-4.15, 4.15]) bar(m, [x, 1.25, -2.3], [x, 1.25, 2.3], .17, METAL);
   bar(m, [-4.7, 1.72, 0], [3.9, 1.72, 0], 1.9, shade(BLACK, 1.2), .16);
@@ -185,7 +186,10 @@ function sack(m, { tall = 2.6 }) {
 
 const THINGS = {
   sack, chair, bench, slab, 'hose cart': hoseCart, 'baby carriage': carriage,
-  'touring car': m => touring(m),
+  'touring car': (m, o) => {
+    if (o.raisedTop) append(m, figure('auto'));
+    else touring(m, o.darkTires ? tires(detail.year) : rgb(0xc9c2b3));
+  },
   'farm wagon': (m, o) => team(m, o),
   ducks: (m, o, local) => ducks(m, o.line.map(local), o.count),
   shotgun: (m, o, local) => shotgun(m, local(o.muzzle)),
@@ -215,6 +219,8 @@ export function reserve(life, scenes, views) {
     life.posts.push([x, z], [x - dx * 3.3, z - dz * 3.3]);
   }
   for (const s of scenes) {
+    // Let passing traffic skirt the photographed cars as it does a tripod.
+    for (const car of s.things || []) if (car.kind === 'touring car') life.posts.push(car.at);
     const rigs = [];
     for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
       const a = turned(heading);

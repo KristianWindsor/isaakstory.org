@@ -1,9 +1,21 @@
 // The two successive schools at Third and Pfeffer, photographed on
 // pp. 182–183 of Eureka 1887–1937. Dimensions are in feet.
 import { Frame, bounds, rgb, LAYER as L, walls } from './kit.js';
-import { bell, chimney, cornice, door, gable, hip, post, sash, spire } from './carpentry.js';
+import { bell, chimney, cornice, door, gable, gableLight, hip, post, sash, spire } from './carpentry.js';
 
 const white = rgb(0xf5efe0), dark = rgb(0x534137);
+
+/** The 1920 creamery picture shows a light-colored neck, a dark rim
+ *  and a shallow cap. Its purpose and the hidden side are uncertain. */
+function creameryCap(m, f, x, z, eave) {
+  const base = f.rect([x - 2, z - 2, x + 2, z + 2]);
+  m.prism(base, eave, eave + 3.5, L.clapboard, white);
+  m.prism(f.rect([x - 2.15, z - 2.15, x + 2.15, z + 2.15]), eave + 3.5, eave + 3.77, L.paint, dark);
+  m.cylinder(x, z, eave + 3.77, eave + 5.65, 1.22, 1.22, 20, L.tin, white);
+  m.cylinder(x, z, eave + 5.65, eave + 5.85, 1.22, 1.9, 24, L.paint, dark, { cap: false });
+  m.cylinder(x, z, eave + 5.85, eave + 6.18, 1.9, 1.9, 24, L.paint, dark);
+  m.cylinder(x, z, eave + 6.18, eave + 6.82, 1.9, .1, 24, L.tin, white);
+}
 
 export function frameSchool(t, b, rnd) {
   const m = t.m, p = b.parts[0], f = new Frame();
@@ -16,10 +28,14 @@ export function frameSchool(t, b, rnd) {
   // The low hip returns around the corner between the two pediments.
   hip(m, f, [x0, east.p[1], x1, east.q[1]], top, .3, look, { over: 1.05 });
   gable(m, f, [x0, z0, south.p[0], z1], top, 'v', .48, look, { over: 1.35 });
-  gable(m, f, [x0 + 12, east.p[1], x1, east.q[1] - 10], top, 'u', .5, look, { ends: [false, true], over: 1.35 });
+  const moved = b.id === 'market-242-b', creamery = b.kind === 'creamery';
+  const end = east.q[1] - (moved ? 3.5 : 10);
+  gable(m, f, [x0 + 12, east.p[1], x1, end], top, 'u', moved ? .39 : .5, look, { ends: [false, true], over: 1.35 });
+  gableLight(m, east, east.q[1] - (east.p[1] + end) / 2, top + 3, .35, .92, white, dark);
+  const pediment = moved ? list.find(w => w.n[1] < -.9 && w.len > 20) : south;
+  gableLight(m, pediment, pediment.len / 2, top + (moved ? 2.55 : 3.5), .95, .95, white, dark);
   // At the new corner the paired lights still face east. The newspaper
   // photograph looks back at the other side of the entrance, from the north.
-  const moved = b.id === 'market-242-b', creamery = b.kind === 'creamery';
   const window = (w, s, h, height = 6.6) => sash(m, w, s, y + h, 2.55, height, { trim: white, frame: dark, hood: true, glass: 'dark' });
   for (const w of list) {
     if (w.len < 5) continue;
@@ -41,12 +57,14 @@ export function frameSchool(t, b, rnd) {
       for (let i = 0; i < count; i++) for (const h of [low, high]) window(w, (i + .5) * w.len / count, h);
     }
   }
-  chimney(m, moved ? x1 - 5 : x0 + 13, z0 + 10, top, top + 9);
   if (moved) {
+    chimney(m, x1 - 6.6, z0 + 8.9, top, top + 5.75);
+    if (creamery) creameryCap(m, f, x1 - 10.5, z0 + 6.4, top);
     const info = { b, look, main: p, face: t.facing(b), lv, top, rnd };
     for (const part of b.parts.slice(1)) t.wing(info, part);
     return;
   }
+  chimney(m, x0 + 13, z0 + 10, top, top + 9);
   const x = x1 - 6, z = z1 - 7, base = top + 3.4, deck = [x - 2.6, z - 2.6, x + 2.6, z + 2.6];
   m.prism(f.rect(deck), top, base, L.clapboard, white);
   for (const [u, v] of f.rect(deck)) post(m, u, v, base, base + 3.8, white, .18, true);

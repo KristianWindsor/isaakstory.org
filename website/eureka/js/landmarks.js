@@ -7,7 +7,7 @@ import { brickSchool, frameSchool } from './schools.js';
 import { college } from './college.js';
 import { hardwareInterior } from './interior.js';
 import { marketBuilding } from './market.js';
-import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice, bell } from './carpentry.js';
+import { gable, gableLight, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice, bell } from './carpentry.js';
 
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
@@ -354,16 +354,26 @@ function cityHall(t, b, rnd) {
   hip(m, f, u, top, 0.5, style, { over: 2, deck: 0 });
   const later = t.looks[b.id].belfry.includes(t.year);
   const mz = (u[1] + u[3]) / 2, dz = later ? 11 : 5.5, g = [u[0] + (later ? 1 : 5), mz - dz, u[0] + 19, mz + dz]; gable(m, f, g, top + 1.8, 'u', 0.7, { ...style, barge: true }, { over: 0.8, ends: [true, false] });
+  if (later) {
+    // The small gable behind the engine house faces the photographer.
+    // Its round opening and the slender pole show above the nearer roof.
+    const center = (u[0] + u[2]) / 2;
+    gable(m, f, [center - 13, u[1], center + 13, u[1] + 20], top, 'v', .69, style, { over: .9, ends: [true, false] });
+    const north = list.find(w => w.n[1] < -.9);
+    gableLight(m, north, north.len / 2, top + 5.5, 1.48, 1.48, look.trim, look.door);
+    m.cylinder(center - 3.3, u[1] + 5, top + 4, top + 29, .15, .09, 7, L.paint, look.trim);
+  }
   // The belfry: on the roof in the lumber-yard photograph of the 1890s, and in Market Street looking south, between 1907 and 1922,
   // with pinnacles at the corners and a tall spike. Only the later picture shows the bell in the open stage.
-  // Measured in Market Street looking south: the stage from about 10 feet above the eaves, the cap to 23 and the spike to 36.
-  const x = u[0] + 10;
-  m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 10.5, L.clapboard, look.wallColor);
-  for (const a of [-3, 3]) for (const c of [-3, 3]) post(m, x + a, mz + c, top + 10.5, top + 17.8, look.trim, .28);
-  hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 17.8, 1.3, style, { over: .7 });
-  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 17.8, top + 21, look.trim, .32);
-  m.cylinder(x, mz, top + 22.2, top + 36.5, .17, .07, 6, L.paint, look.trim);
-  if (later) bell(m, x, mz, top + 15.2, 1.25, top + 17.6);
+  // From the south-facing postcard, the stage sits over the west gable.
+  const x = u[0] + 4.85, stage = top + 9.5, cap = top + 15.2;
+  m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 1, stage, L.clapboard, look.wallColor);
+  m.prism(f.rect([x - 3.75, mz - 3.75, x + 3.75, mz + 3.75]), stage - .4, stage, L.paint, look.trim);
+  for (const a of [-3, 3]) for (const c of [-3, 3]) post(m, x + a, mz + c, stage, cap, look.trim, .33);
+  hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], cap, 1.3, style, { over: .7 });
+  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, cap, cap + 3.2, look.trim, .32);
+  m.cylinder(x, mz, cap + 4.4, top + 30.5, .17, .07, 6, L.paint, look.trim);
+  if (later) bell(m, x, mz, cap - 2.65, 1.32, cap - .12);
   // Three stacks in the yard print. The pair at the east is nearest the photographer.
   for (const [cx, cz] of [[u[0] + 10, u[3] - 10], [u[2] - 6, u[3] - 8], [u[2] - 6, u[1] + 9]]) {
     chimney(m, cx, cz, top + 1, top + 11, 1.9);

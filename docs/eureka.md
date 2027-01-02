@@ -85,6 +85,7 @@ Open [Main Street in 1913](http://localhost:8000/eureka/#1913/photo/main-west) a
 - `crowd` fills in teams that are too dense to count, and `others` does the same for people. Phones leave both out. `plain` draws someone far from the camera with fewer details.
 - Whoever has an `on` of more than 3 feet beside a wagon stands on it and goes where it goes. So does an upright `sack`.
 - `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
+- For a photographed `touring car`, `raisedTop` uses the survey’s Ford with its canvas up. The open car can have `darkTires` as in the 1920s view of Market. Passing traffic goes around both cars.
 - A `buggy` includes its horse. A `saddle` is one horse on its own. The man with `drum` carries the bass drum at Main and Market.
 - A person’s `positions` can override `at` by survey year if the doorway moves, as at 426 Main in 1904.
 - A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.

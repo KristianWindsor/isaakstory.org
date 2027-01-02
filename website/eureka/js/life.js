@@ -118,7 +118,7 @@ export class Life extends THREE.Group {
     const loops = [loop([-740, 0], [330, 0], 13), loop([366, 820], [366, -150], 9), loop([-640, 0], [550, 0], 21), loop([0, 780], [0, -900], 10), loop([-366, 700], [-366, -625], 9), loop([-340, 383], [340, 383], 9)].map(path => this.skirt(path));
     day.movers.forEach((name, i) => { const path = loops[i % loops.length], ds = [0]; for (let k = 1; k < path.length; k++) ds.push(ds[k - 1] + Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1])); this.movers.push({ name, path, ds, total: ds[ds.length - 1], s: this.rnd() * ds[ds.length - 1], speed: name === 'auto' ? 15 : name === 'buggy' ? 8.5 : 5, own: HORSES[Math.floor(this.rnd() * HORSES.length)] }); });
   }
-  /** Bend a path around the photographers who set up in the street. */
+  /** Bend a path around tripods and cars standing in the street. */
   skirt(path) {
     const out = [];
     for (let i = 0; i + 1 < path.length; i++) {
@@ -343,10 +343,19 @@ export class Life extends THREE.Group {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first, pins);
     }
-    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); if (survey.year === 1913) run([[388, 60], [388, 800]], 134, 26, 1); }
-    // The card of Market Street looking north, compared with 1921, has no poles on the east curb south of Main.
-    // Market Street looking south, compared with 1913: three tall poles on the west curb north of Main, about 100 feet apart.
-    if (survey.year === 1913) run([[340, -266], [346, -65]], 100, 29.5, 2, null, [-3.6, -2.6, -1.6, -.7, .7, 1.6, 2.6, 3.6]);
+    if (survey.year >= 1913) run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1);
+    if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2);
+    // The north card has no poles on the east curb south of Main in 1921.
+    if (survey.year === 1913) {
+      // The first east-side pole in the south view stands beside City Hall.
+      const eastPost = pole(389.8, -64, 0, 1, 29, 1);
+      run([[388, -74], [388, 800]], 134, 26, 1, eastPost);
+      // West curb north of Main, about 100 feet apart.
+      const pins = [-3.6, -2.6, -1.6, -.7, .7, 1.6, 2.6, 3.6];
+      // The lower arm of the nearest pole is just inside the top edge of the print.
+      const first = pole(341, -266, 0, 1, 34.2, 2, pins);
+      run([[341, -266], [344, -166], [344.7, -66]], 100, 31, 2, first, pins);
+    }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */
