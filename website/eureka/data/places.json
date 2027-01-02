@@ -267,7 +267,7 @@
       "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel", "2026": "Hotel site" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
       "where": "Main Street, at Market", "today": "northwest corner of G Avenue and 7th Street",
       "buildings": { "1893": "main-320-321", "1898": "main-320-321", "1904": "main-320-321", "1913": "main-320-321", "1921": "main-320-321", "2026": "7th-614" },
-      "story": ["The first four surveys name [the Knickerbocker](/history/eureka-south-dakota#the-end-of-the-track) at Main and Market. By 1913 it had steam heat."],
+      "story": ["The first four surveys name [the Knickerbocker](/history/knickerbocker-hotel) at Main and Market. By 1913 it had steam heat."],
       "years": { "1921": "The map marks a hotel with a shop for auto supplies. It does not give the hotel’s name.", "2026": "The hotel is gone. A commercial building covers the corner." },
       "photos": [{ "src": "/eureka/archive/p393-street-scene-in-the-fall.jpg", "alt": "Crowded street with horses, wagons and a bandstand", "caption": "A street scene in the fall, published in 1900. The hotel is not identified in the picture.", "credit": "The Northwestern Miller, p. 393" }],
       "sources": ["map-1893", "map-1913", "map-1921", "miller-1900"]

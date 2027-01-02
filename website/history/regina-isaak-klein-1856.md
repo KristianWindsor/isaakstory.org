@@ -17,7 +17,7 @@ Regina Isaak was born on February 7, 1856, in [Kulm](kulm-bessarabia.md), Bessar
 
 ## Marriage
 
-In 1879 Regina married Johannes Klein, known as John. He was born in Teplitz, Bessarabia, on March 19, 1855. He came to America in 1875 and took up a homestead in Hutchinson County. Part of Tripp, South Dakota, was later built on his land.[^sketch][^stone] By June 1880 the couple were farming there with their first child, Jacob, born the previous December.[^census80]
+In 1879 Regina married Johannes Klein, known as John. He was born in Teplitz, Bessarabia, on March 19, 1855. He came to America in 1875 and took up a homestead in Hutchinson County. Part of [Tripp, South Dakota](tripp-south-dakota.md), was later built on his land.[^sketch][^stone] By June 1880 the couple were farming there with their first child, Jacob, born the previous December.[^census80]
 
 ## North Dakota
 

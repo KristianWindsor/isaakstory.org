@@ -40,12 +40,12 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | [Karolina](karolina-isaak-borth-1823.md) | December 5, 1823 | Married Johann Borth of Klöstitz in 1843 |
 | Karl Ludwig | March 15, 1826 | Died May 7, 1829 |
 | Johann Samuel | May 23, 1828 | Died July 17, 1828 |
-| Andreas | September 1, 1829 | Married Wilhelmina Heim in 1850. Lived at Dennewitz for about ten years[^andreas] |
+| Andreas | September 1, 1829 | Married Wilhelmina Heim in 1850. Lived at [Dennewitz](dennewitz-bessarabia.md) for about ten years[^andreas] |
 | Carl | February 6, 1832 | Married Justina Lobe in 1853 |
-| [Gottlieb](gottlieb-isaak-1834.md) | October 24, 1834 | Emigrated in 1878, died at Tripp, South Dakota, in 1921 |
+| [Gottlieb](gottlieb-isaak-1834.md) | October 24, 1834 | Emigrated in 1878, died at [Tripp, South Dakota](tripp-south-dakota.md), in 1921 |
 | Justine | January 30, 1837 | Died March 16, 1837 |
 | Louise | June 9, 1838 | Died July 4, 1838 |
-| [August](august-isaak-1839.md) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, on October 23, 1922.[^august] |
+| [August](august-isaak-1839.md) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](milltown-south-dakota.md).[^milltown] Died at American Falls, Idaho, on October 23, 1922.[^august] |
 | [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at [Parkston, South Dakota](parkston-south-dakota.md), in 1926 |
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |

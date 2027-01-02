@@ -7,7 +7,7 @@ facts:
 ---
 # Daniel Isaak
 
-Daniel Isaak (1862–1928) homesteaded near Krem, North Dakota, and later carried the mail from Jewell to Ashley. At different times he made his home with two of his sisters, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and Antonia Bruntsch.[^census00][^april][^mail]
+Daniel Isaak (1862–1928) homesteaded near [Krem, North Dakota](krem-north-dakota.md), and later carried the mail from Jewell to Ashley. At different times he made his home with two of his sisters, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and Antonia Bruntsch.[^census00][^april][^mail]
 
 ## Early life
 
@@ -27,7 +27,7 @@ Daniel carried the mail from Jewell to Ashley until January 1906, when the Jewel
 
 ## Last years
 
-In January 1920 Daniel and his father shared a home in Tripp, South Dakota, with Magdalena, by then a widow. Daniel was still single.[^post05][^tripp] Gottlieb died a year later.[^ledger] Daniel died on October 18, 1928, at 66.[^grhs]
+In January 1920 Daniel and his father shared a home in [Tripp, South Dakota](tripp-south-dakota.md), with Magdalena, by then a widow. Daniel was still single.[^post05][^tripp] Gottlieb died a year later.[^ledger] Daniel died on October 18, 1928, at 66.[^grhs]
 
 ## References
 

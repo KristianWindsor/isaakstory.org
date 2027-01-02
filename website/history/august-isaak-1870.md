@@ -36,7 +36,7 @@ August and his fellow farmers built the river town of Expansion. For a boat they
 
 The Northern Pacific bought thirty acres from August for a right of way along the Missouri at $13 an acre. The railroad never built the line there.[^story]
 
-August helped build the mill at Krem. In 1922 the family moved to the town. He rented his farm to David and went into business with his sons [Richard](richard-isaak-1894.md#from-parkston-to-bismarck) and [Arthur](/family-tree/#person/c683), selling cars and farm machinery.[^story][^anna][^richard][^obit]
+August helped build the mill at [Krem](krem-north-dakota.md). In 1922 the family moved to the town. He rented his farm to David and went into business with his sons [Richard](richard-isaak-1894.md#from-parkston-to-bismarck) and [Arthur](/family-tree/#person/c683), selling cars and farm machinery.[^story][^anna][^richard][^obit]
 
 ## Public office
 

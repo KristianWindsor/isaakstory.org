@@ -30,7 +30,7 @@ In 1912 a stage still carried the mail between Mannhaven and Stanton, the county
 
 ## The railroad
 
-A sandbar cut off the landing at the grain elevator. A second elevator opened farther south, but some merchants began moving to Krem.[^albers]
+A sandbar cut off the landing at the grain elevator. A second elevator opened farther south, but some merchants began moving to [Krem](krem-north-dakota.md).[^albers]
 
 In 1914 the Northern Pacific completed a line up the valleys of the Knife River and Spring Creek to Killdeer. Farmers could now sell their grain at towns along the tracks, and the landing lost its trade.[^albers][^zap] August Isaak had sold the railroad thirty acres for a line along the Missouri past his farm. It was never built.[^august]
 

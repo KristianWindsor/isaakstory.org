@@ -21,7 +21,7 @@ David married Rosalia Guenthner, known as Rose, on December 5, 1915, at the Luth
 
 ## The dairy farm
 
-David and Rose began farming 21 miles northeast of Hazen in 1915.[^obit][^rose] In 1923 David rented his father’s river farm when August went into the farm machinery business in Krem. August had bought land on the former Fort Stevenson military reservation in 1904, seven miles northwest of Mannhaven, and had added to the farm over the years.[^augobit]
+David and Rose began farming 21 miles northeast of Hazen in 1915.[^obit][^rose] In 1923 David rented his father’s river farm when August went into the farm machinery business in [Krem](krem-north-dakota.md). August had bought land on the former Fort Stevenson military reservation in 1904, seven miles northwest of Mannhaven, and had added to the farm over the years.[^augobit]
 
 The Isaaks kept a herd of Holsteins. In 1928 they built a large dairy barn. A fire destroyed it in the summer of 1933, killing some of the animals. They rebuilt that year. After a second fire in 1946, they put up a smaller barn.[^history]
 

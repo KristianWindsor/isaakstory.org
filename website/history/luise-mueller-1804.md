@@ -6,7 +6,7 @@ facts:
 ---
 # Luise Mueller
 
-Luise Mueller (born 1804) raised a family in the German colonies of Kulm, Tarutino and Dennewitz in Bessarabia. In Dennewitz, four families chose her as godmother to six of their children.[^den][^supp]
+Luise Mueller (born 1804) raised a family in the German colonies of Kulm, Tarutino and [Dennewitz](dennewitz-bessarabia.md) in Bessarabia. In Dennewitz, four families chose her as godmother to six of their children.[^den][^supp]
 
 ## From Poland to Bessarabia
 

@@ -21,7 +21,7 @@ Johann was godfather to Wilhelmine Glass, born in Tarutino in July 1830. His own
 
 ## Dennewitz
 
-By December 1835 the family had moved to Dennewitz, a colony founded the year before in the parish of Alt Elft.[^births30][^kurz] Four more children were born there between 1835 and 1844. Their youngest child, Karolina, was born in 1846.[^births30][^births40][^suppl][^book]
+By December 1835 the family had moved to [Dennewitz](dennewitz-bessarabia.md), a colony founded the year before in the parish of Alt Elft.[^births30][^kurz] Four more children were born there between 1835 and 1844. Their youngest child, Karolina, was born in 1846.[^births30][^births40][^suppl][^book]
 
 Two daughters died young, Rosina at fourteen and Wilhelmina in infancy.[^rosina][^deaths40] In the autumn of 1852 three sons died in just over five weeks. Karl Ludwig died on September 4, a week before his 27th birthday. Friedrich, eight, died on October 5 and Daniel, eleven, on October 10.[^deaths52]
 

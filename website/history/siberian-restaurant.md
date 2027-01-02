@@ -15,7 +15,7 @@ Clarence Parkhurst’s Siberian Restaurant on Market Street housed the first tel
 
 Ten investors put up equal shares to start the Eureka Telephone Company. In 1898 the Western Dakota Telephone Company built a line from Aberdeen to Eureka with branches to Leola and Bowdle. The last stretch followed the railroad from Roscoe.[^telephone][^zietlow]
 
-In 1900 the Dakota Central Telephone Company bought the local exchange. The telephone office moved from the restaurant to City Hall that year.[^telephone]
+In 1900 the Dakota Central Telephone Company bought the local exchange. The telephone office moved from the restaurant to [City Hall](eureka-city-hall.md) that year.[^telephone]
 
 ## Meals and rooms
 

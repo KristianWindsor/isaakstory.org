@@ -20,7 +20,7 @@ Eureka is a small city in northern South Dakota, founded in 1887 where a new rai
 
 In the summer of 1887 the Chicago, Milwaukee & St. Paul Railway built a branch north from Roscoe and stopped about twelve miles short of what is now North Dakota. A camp called St. Petersburg sprang up beside the track, with a saloon, a store, a butcher and a machinery shed lined with bunks, which served as the lodging house. Anyone who got a lower berth considered himself in luck, a lodger remembered, “as the uppers served as a sort of protection from the summer storms and rains.”
 
-The first train came on July 27. People besieged the railroad’s agent, Charles Pfeffer, for lots, but the company hadn’t laid out a town. George Knickerbocker and his wife went ahead without it and put up a hotel on the railroad’s own land. Others copied them, and within days a string of buildings reached to the depot. The town was finally platted in October. Until then the place had been shown on the map only as “the end of the track.” Nobody recorded why it was named Eureka.[^founding]
+The first train came on July 27. People besieged the railroad’s agent, Charles Pfeffer, for lots, but the company hadn’t laid out a town. George Knickerbocker and his wife went ahead without it and put up [a hotel](knickerbocker-hotel.md) on the railroad’s own land. Others copied them, and within days a string of buildings reached to the depot. The town was finally platted in October. Until then the place had been shown on the map only as “the end of the track.” Nobody recorded why it was named Eureka.[^founding]
 
 By 1888 it had 250 people, [two banks](bank-of-eureka.md), three hardware dealers and four saloons.[^directory-1888] Most of the settlers around it were Germans from the Black Sea coast of the Russian Empire, who had begun to arrive in the county in 1884.[^miller] One of their pastors, [Heinrich Reinhardt](heinrich-reinhardt.md), was warned before he arrived never to call them Russians.[^reinhardt]
 
@@ -54,7 +54,7 @@ Eureka’s population stood at 961 in both 1900 and 1910. By 1920 it had grown t
 
 ## Town life
 
-Eureka became a city in 1892 and wanted to be the county seat as well. It offered McPherson County its new city hall for a dollar a year, but Leola kept the courthouse by four votes. According to a rumor, Leola’s supporters had driven a sled to the village of Hillsview and told the voters there that the election was off because of the snow.[^courthouse]
+Eureka became a city in 1892 and wanted to be the county seat as well. It offered McPherson County its new [city hall](eureka-city-hall.md) for a dollar a year, but Leola kept the courthouse by four votes. According to a rumor, Leola’s supporters had driven a sled to the village of Hillsview and told the voters there that the election was off because of the snow.[^courthouse]
 
 In a town built of wood, the great fear was fire. From 1893 every business had to keep barrels of water at hand. A windmill filled a wooden tank on a seventy-foot tower. When the alarm rang, the first person to bring a team of horses for the hose cart earned five dollars, and the second $2.50. In January 1914 the tank itself burned down.[^fire]
 
@@ -70,7 +70,7 @@ In 1909 the city council limited the “self-moving creatures” that had appear
 
 *The first school, built in 1888, with the pupils of 1890 and their teacher, Mrs. McKeever. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 181.*
 
-The school bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupils, and most of them knew no English. A few years later the school was also teaching it to adults at night. In 1906 the first and only graduate of the tenth grade, David Isaak’s son [Edward](edward-isaak-1889.md), gave a speech on the preservation of Niagara Falls.[^school]
+The [school](eureka-public-school.md) bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupils, and most of them knew no English. A few years later the school was also teaching it to adults at night. In 1906 the first and only graduate of the tenth grade, David Isaak’s son [Edward](edward-isaak-1889.md), gave a speech on the preservation of Niagara Falls.[^school]
 
 In 1909 a brick school replaced the two-story wooden one. The old building became the [Eureka Creamery](eureka-creamery.md).[^reuse] A [Lutheran college](eureka-lutheran-college.md) opened east of the tracks in 1910 and closed in 1933.[^college]
 
