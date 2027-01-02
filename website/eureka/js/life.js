@@ -118,7 +118,7 @@ export class Life extends THREE.Group {
     const loops = [loop([-740, 0], [330, 0], 13), loop([366, 820], [366, -150], 9), loop([-640, 0], [550, 0], 21), loop([0, 780], [0, -900], 10), loop([-366, 700], [-366, -625], 9), loop([-340, 383], [340, 383], 9)].map(path => this.skirt(path));
     day.movers.forEach((name, i) => { const path = loops[i % loops.length], ds = [0]; for (let k = 1; k < path.length; k++) ds.push(ds[k - 1] + Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1])); this.movers.push({ name, path, ds, total: ds[ds.length - 1], s: this.rnd() * ds[ds.length - 1], speed: name === 'auto' ? 15 : name === 'buggy' ? 8.5 : 5, own: HORSES[Math.floor(this.rnd() * HORSES.length)] }); });
   }
-  /** Bend a path around the photographers who set up in the street. */
+  /** Bend a path around tripods and cars standing in the street. */
   skirt(path) {
     const out = [];
     for (let i = 0; i + 1 < path.length; i++) {
@@ -240,20 +240,20 @@ export class Life extends THREE.Group {
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(m, cuts, town) {
     const { year } = this.survey, trees = [];
-    for (const { kind, at: [x, z], height, guard, arm, wide, lean, forks, bare, head = 1 } of town.pictured) {
+    for (const { kind, at: [x, z], height, guard, arm, diameter, wide, lean, forks, bare, head = 1 } of town.pictured) {
       const size = height[year];
       if (!size) continue;
       const y = this.h(x, z);
       if (kind === 'tree') {
-        tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare });
+        tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare, detailed: true });
         if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
           m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
         }
         trees.push([x, z]);
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
-        const thick = size * .55 / 32, wood = [.9, .82, .7];
-        m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
+        const thick = diameter ? diameter / 2 : size * .55 / 32, wood = [.9, .82, .7];
+        m.cylinder(x, z, y - 1, y + size, thick, diameter ? thick * .72 : size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
       } else if (kind === 'stack') { // a sheet-iron smokestack
@@ -264,7 +264,9 @@ export class Life extends THREE.Group {
       } else if (kind === 'standard') { // one globe on a tapered iron post
         const iron = rgb(0x4d4a44), glass = rgb(0xf1ecda);
         for (const [a, b, r, s] of [[-.5, .35, .75, .75], [.35, 1.5, .6, .3], [1.5, size - 1.75, .26, .17], [size - 1.75, size - 1.45, .17, .3]]) m.cylinder(x, z, y + a, y + b, r, s, 10, L.paint, iron);
-        for (const [a, b, r, s] of [[1.45, 1.15, .24, .42], [1.15, .6, .42, .45], [.6, .2, .45, .28], [.2, 0, .28, .06]]) m.cylinder(x, z, y + size - a, y + size - b, r, s, 12, L.paint, glass);
+        for (const [a, b, r, s] of [[1.45, 1.25, .24, .42], [1.25, .55, .42, .55], [.55, .4, .55, .45]]) m.cylinder(x, z, y + size - a, y + size - b, r, s, 12, L.paint, glass);
+        for (const [a, b, r, s] of [[.4, .22, .62, .15], [.22, 0, .15, .055], [1.75, 1.56, .25, .41], [1.56, 1.42, .41, .41]]) m.cylinder(x, z, y + size - a, y + size - b, r, s, 12, L.paint, iron);
+        m.cylinder(x, z, y + .45, y + .78, .64, .56, 12, L.paint, iron);
         cuts.take(post(x, z, .6, size, .12));
       } else {
         const iron = rgb(0x262624), glass = rgb(0x8d938c);
@@ -341,10 +343,19 @@ export class Life extends THREE.Group {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first, pins);
     }
-    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); if (survey.year === 1913) run([[388, 60], [388, 800]], 134, 26, 1); }
-    // The card of Market Street looking north, compared with 1921, has no poles on the east curb south of Main.
-    // Market Street looking south, compared with 1913: three tall poles on the west curb north of Main, about 98 feet apart.
-    if (survey.year === 1913) run([[342, -266], [342, -69]], 98.5, 30, 2);
+    if (survey.year >= 1913) run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1);
+    if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2);
+    // The north card has no poles on the east curb south of Main in 1921.
+    if (survey.year === 1913) {
+      // The first east-side pole in the south view stands beside City Hall.
+      const eastPost = pole(389.8, -64, 0, 1, 29, 1);
+      run([[388, -74], [388, 800]], 134, 26, 1, eastPost);
+      // West curb north of Main, about 100 feet apart.
+      const pins = [-3.6, -2.6, -1.6, -.7, .7, 1.6, 2.6, 3.6];
+      // The lower arm of the nearest pole is just inside the top edge of the print.
+      const first = pole(341, -266, 0, 1, 34.2, 2, pins);
+      run([[341, -266], [344, -166], [344.7, -66]], 100, 31, 2, first, pins);
+    }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */
@@ -378,14 +389,16 @@ class Smoke extends THREE.Mesh {
 /** A tree that forks from its trunk outward, with small, uneven clusters of leaves. `key` names it: a tree has the same
  *  limbs in every year, and only its leaves follow the season. `lean` tips it, in feet per foot of height, and `forks`
  *  is how many times its limbs divide. Leaves hide the finer twigs, so those are drawn only on a bare tree. */
-function tree(m, key, x, y, z, h, year, { wide = 1, lean = [0, 0], forks = 4, bare = year === 1904 || year === 1913 } = {}) {
+function tree(m, key, x, y, z, h, year, { wide = 1, lean = [0, 0], forks = 4, detailed = false, bare = year === 1904 || year === 1913 } = {}) {
   const rnd = seeded('tree-' + key), leaf = seeded('leaf-' + key), kind = Math.floor(leaf() * 5);
   const bark = rgb(rnd.pick([0x715745, 0x544638, 0x766155]));
   const leaves = rgb(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438][kind % 3] : [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635][kind]);
-  const spread = Math.sqrt(wide), cluster = ([a, b, c]) => {
-    const color = shade(leaves, leaf.range(.77, 1.18)), radius = h * leaf.range(.08, .15) * spread, ring = [];
+  const spread = Math.sqrt(wide);
+  const cluster = ([a, b, c], scale = 1) => {
+    const color = shade(leaves, leaf.range(.77, 1.18)), radius = h * leaf.range(.08, .15) * spread * scale, ring = [];
+    const turn = detailed ? leaf() * Math.PI : 0;
     for (let i = 0; i < 6; i++) {
-      const angle = i * Math.PI / 3, d = radius * leaf.range(.8, 1.2);
+      const angle = turn + i * Math.PI / 3, d = radius * leaf.range(.8, 1.2);
       ring.push([a + Math.cos(angle) * d * spread, b + radius * leaf.range(-.4, .4), c + Math.sin(angle) * d * spread]);
     }
     for (let i = 0; i < 6; i++) {
@@ -403,7 +416,17 @@ function tree(m, key, x, y, z, h, year, { wide = 1, lean = [0, 0], forks = 4, ba
       m.beam(p, q, r * 2, L.paint, bark);
       m.beam(q, end, r * 1.7, L.paint, bark);
     } else if (bare || depth < 4) m.beam(p, end, r * 1.9, L.paint, bark);
-    if (!bare && (depth === 2 || depth === 3)) cluster(end);
+    if (!bare && (depth === 2 || depth === 3)) {
+      if (detailed) {
+        // Break up the silhouette of the trees closest to the photographic
+        // lenses. Leaf randomness stays independent of the branching.
+        cluster(end, .8);
+        for (let i = 0; i < 5; i++) {
+          const a = i * 2.4, r = h * .077 * wide;
+          cluster([end[0] + Math.cos(a) * r, end[1] + h * leaf.range(-.105, .07), end[2] + Math.sin(a) * r], .56);
+        }
+      } else cluster(end);
+    }
     if (depth === forks) return;
     const turn = rnd() * Math.PI * 2, n = depth < 2 ? 3 : 2 + (rnd() < .4);
     for (let i = 0; i < n; i++) {

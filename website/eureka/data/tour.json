@@ -199,7 +199,7 @@
       "photo": "grain-house",
       "text": "We’ve come west along Main to the tracks. It’s December 1913. [Solomon Isaak](/history/isaak-grain-company#solomons-elevator), David’s brother, built the tall elevator on the left in 1910. Life published this picture in 1937. Follow the tracks past the engine. That little building in the distance is our next stop.",
       "try": "What name can you read high above the freight cars?",
-      "found": "ISAAK GRAIN CO. runs across the wall just under the roof. We don’t know when the name went up, so the 1913 wall is plain.",
+      "found": "ISAAK GRAIN CO. The model borrows the lettering from this 1937 photograph. We don’t know when the name went up.",
       "ring": [0.12, 0.415, 0.186, 0.049],
       "loupe": [0.403, 0.072, 0.538],
       "next": "Go back to the depot in 1898",
@@ -304,7 +304,7 @@
       "found": "It hangs in the open tower above the fire hall, on the left.",
       "ring": [0.165, 0.12, 0.07, 0.29],
       "next": "Look west along Main",
-      "sources": ["county-market-south", "map-1913", "photo-finds"]
+      "sources": ["county-market-south", "map-1913", "map-1921", "photo-finds"]
     },
     {
       "id": "west",
@@ -408,7 +408,7 @@
       "title": "Lamps down the middle of Market",
       "year": 1921,
       "photo": "market-north",
-      "text": "From Pfeffer, look north up Market to the grain elevator at the far end. A row of lamps runs down the middle of the street.",
+      "text": "From just south of Pfeffer, look north up Market to the grain elevator at the far end. A row of lamps runs down the middle of the street.",
       "try": "How many lamps can you count?",
       "found": "Four, one behind the other. The farthest stands at the crossing with Main.",
       "ring": [0.41, 0.22, 0.08, 0.5],

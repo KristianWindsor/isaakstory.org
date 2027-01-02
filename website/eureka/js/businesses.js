@@ -140,24 +140,59 @@ export function bank(t, b, rnd) {
     w.quad(m, .4, w.len - .4, y0, y1, .06, L.clapboard, shade(white, .97), 1, uv);
     w.block(m, .4, w.len - .4, y1, y1 + .3, .14, L.paint, white);
   }
-  const window = (w, s) => sash(m, w, s, up(4.9), 3.1, 4.4, { trim: white, bars: 1, glass: 'shade' });
+  // Two dark, sloping glazed frames at the foot of the Main wall. The
+  // photograph doesn't establish whether they open into a cellar.
+  const stile = rgb(0x756d5f);
+  for (const x of [409.5, 414.5]) {
+    const center = along(north, x, z0);
+    const point = (s, f) => north.at(center + s, up(.65 + 2.7 * f), 1.15 - f);
+    const panel = [point(-2.45, 0), point(2.45, 0), point(2.45, 1), point(-2.45, 1)];
+    m.face(panel, panel.map(() => [0, 0]), L.paint, rgb(0x343d41));
+    for (const s of [-2.4, 0, 2.4]) m.beam(point(s, 0), point(s, 1), .25, L.paint, stile);
+    for (const h of [0, .5, 1]) m.beam(point(-2.45, h), point(2.45, h), .21, L.paint, stile);
+  }
+  const window = (w, s) => sash(m, w, s, up(4.9), 3.1, 4.4, { trim: white, bars: 1, glass: 'dark' });
   for (const x of [428.5, 419.9, 411.1]) window(north, along(north, x, z0));
-  for (const z of [64.6, 70]) window(market, along(market, x0, z));
+  for (const z of [59, 64.6, 70]) window(market, along(market, x0, z));
   // The corner: pilasters, a narrow window beside the door, a tall panel with a diamond, and over the cornice
   // a pediment dated 1891 with a roundel. The steps rise about two feet from the walk.
   const s = (x, z) => along(chamfer, x, z);
   for (const [a, c] of [[0, .75], [chamfer.len - .75, chamfer.len]]) chamfer.block(m, a, c, lv.floor, up(18.6), .35, L.paint, white);
   sash(m, chamfer, s(403.7, 52.2), up(5.2), 1.6, 3.2, { trim: white, bars: 1, glass: 'dark' });
   door(m, chamfer, s(401.9, 54), lv.floor, 2.8, 7.2, { trim: white, color: rgb(0x3a2c23), transom: 1.6 });
-  t.steps(chamfer, s(401.9, 54), lv, 2.2);
+  for (let i = 0; i < 3; i++) {
+    const margin = .55 - i * .35;
+    chamfer.block(m, margin, chamfer.len - margin, up(.45), lv.floor - .58 * i, 1.05 * (i + 1), L.plank, [.86, .8, .7]);
+  }
   chamfer.block(m, 1, chamfer.len - 1, up(12.4), up(18.3), .12, L.paint, shade(white, .96));
+  const relief = rgb(0x998e7a);
+  const diamond = (w, h, size, depth) => {
+    for (const scale of [1, .62, .27]) {
+      const r = size * scale, mid = w.len / 2;
+      const pts = [[-r, 0], [0, r * .58], [r, 0], [0, -r * .58]].map(([a, b]) => w.at(mid + a, up(h + b), depth));
+      for (let i = 0; i < 4; i++) m.beam(pts[i], pts[(i + 1) % 4], .085, L.paint, relief);
+    }
+  };
+  for (const h of [12.1, 15.8, 18.95, 20.4]) chamfer.block(m, .7, chamfer.len - .7, up(h), up(h + .17), .36, L.paint, white);
+  chamfer.block(m, .7, chamfer.len - .7, up(18.85), up(20.46), .24, L.paint, white);
+  diamond(chamfer, 19.78, .86, .31);
+  for (const a of [.58, chamfer.len - .58]) {
+    for (const [h, width, d] of [[12, .5, .48], [18.5, .58, .53], [19, .65, .63], [19.55, .72, .8]]) {
+      chamfer.block(m, a - width / 2, a + width / 2, up(h), up(h + .46), d, L.paint, white);
+    }
+  }
   const cap = new Frame(Math.atan2(chamfer.r[1], chamfer.r[0]), ...chamfer.plan(chamfer.len / 2, .3)), half = chamfer.len / 2 + .2;
   m.prism(cap.rect([-half, -.5, half, .5]), up(21.3), up(24.4), L.paint, white);
   gable(m, cap, [-half, -.5, half, .5], up(24.4), 'v', 2.1 / half, { ...look, roof: L.paint, roofColor: white, edge: white, wall: L.paint, wallColor: white, barge: true }, { over: .35, rake: .3 });
   const face = walls(cap.rect([-half, -.5, half, .5])).find(w => w.n[0] * chamfer.n[0] + w.n[1] * chamfer.n[1] > .9);
   face.block(m, 0, face.len, up(22.2), up(22.6), .35, L.paint, white);
   t.signs?.board(m, face, .6, face.len - .6, up(22.75), up(24.2), .06, '1  8  9  1', null, 'white');
-  m.cylinder(...face.plan(face.len / 2, .1), up(24.9), up(25.5), .32, .32, 10, L.paint, shade(white, .8));
+  diamond(face, 22.35, .56, .41);
+  // Face the roundel out toward the street, below the peak.
+  for (const [r, off, color] of [[.39, .12, dark], [.28, .14, white], [.2, .16, relief], [.1, .18, dark]]) {
+    const ring = Array.from({ length: 16 }, (_, i) => face.at(face.len / 2 + r * Math.cos(i * Math.PI / 8), up(24.66 + r * Math.sin(i * Math.PI / 8)), off));
+    m.face(ring, ring.map(() => [0, 0]), L.paint, color);
+  }
   m.cylinder(...cap.from(0, 0), up(26.3), up(28.2), .05, .04, 6, L.paint, dark);
   // The name stands on the cornice of the Main Street front, as in both pictures.
   const [from, to] = [431.6, 411.2].map(x => along(north, x, z0));
@@ -170,38 +205,52 @@ export function bank(t, b, rnd) {
  *  Each front keeps its own map's outline. The 1893 map draws the two as one building, divided here where the later maps divide it. */
 export function agency(t, b, rnd) {
   const main = b.parts[0], [x0, z0, x1, z1] = bounds(main.poly), rect = (a, c) => [[a, z0], [c, z0], [c, z1], [a, z1]];
-  const halves = b.id === 'main-426' && x1 > 470 ? [[x0, 462.1], [462.1, x1]] : [[x0, x1]];
+  // The 1904 outlines overlap by 1.2 feet. Use 425’s east wall for the
+  // common edge, as on the 1898 plan, without moving either door.
+  const west = t.year === 1904 && b.id === 'main-426' ? 449.6 : x0;
+  const halves = b.id === 'main-426' && x1 > 470 ? [[x0, 462.1], [462.1, x1]] : [[west, x1]];
   for (const [a, c] of halves) agencyFront(t, b, rnd, a < 462, rect(a, c));
   const lv = t.level(main.poly, .9), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim: rgb(0xa89a82) };
   for (const p of b.parts.slice(1)) t.wing({ b, main, look, lv, top: lv.floor + 17, face: t.facing(b), rnd }, p);
 }
 function agencyFront(t, b, rnd, west, plan) {
   const m = t.m, [x0, z0, x1] = bounds(plan);
-  const g = t.ground((x0 + x1) / 2, z0), up = h => g + .6 + h, lv = t.level(plan, .9);
+  const g = t.ground(462.1, z0), up = h => g + .6 + h, lv = t.level(plan, .9);
   const trim = rgb(0xa89a82), look = { ...t.look(b, b.parts[0], rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim };
-  const list = t.shell(plan, lv.foot, lv.floor, up(17.05), look);
+  const list = t.shell(plan, lv.foot, lv.floor, up(17.55), look);
   const front = list.find(w => w.n[1] < -.9), at = x => along(front, x, z0);
-  m.prism(plan, up(16.8), up(17.05), L.tin, [.78, .78, .76]);
+  m.prism(plan, up(17.3), up(17.55), L.tin, [.78, .78, .76]);
   for (const w of list) if (w !== front) w.block(m, 0, w.len, up(16.5), up(17.05), .15, L.paint, trim);
   // One deep cornice runs across both fronts. Over the east front it juts past the corner.
   const [s0, s1] = [at(x1), at(x0)].sort((a, c) => a - c);
-  cornice(m, front, s0 - (west ? 0 : 1.1), s1, up(18.5), 1.45, 1.2, trim, { brackets: 0 });
+  const edge = s0 - (west ? 0 : .9);
+  front.block(m, edge, s1, up(17.05), up(18.3), .58, L.paint, shade(trim, .78));
+  cornice(m, front, edge, s1, up(18.35), 1.25, .98, trim, { brackets: 0 });
   for (const [a, c] of [[s0, s0 + .45], [s1 - .45, s1]]) front.block(m, a, c, lv.floor, up(17.05), .12, L.paint, trim);
-  const window = (x, wide) => sash(m, front, at(x), up(10.9), wide, 5.55, { trim, bars: 1, glass: 'shade' });
+  const window = (x, wide) => sash(m, front, at(x), up(10.9), wide, 5.2, { trim, bars: 1, glass: west ? 'curtains' : 'shade' });
   if (west) {
-    for (const x of [457.65, 453.5]) window(x, 2.6);
+    for (const x of [457.65, 453.5]) window(x, 2.2);
     if (t.year >= 1898) { // the sign in both photographs, which are later than the map of 1893
-      front.block(m, at(461.4), at(449.6), up(18.5), up(19.9), .3, L.paint, rgb(0xe8e1cf));
-      t.signs?.board(m, front, at(461.2), at(449.8), up(18.55), up(19.85), .31, 'MITSCHRICH & MARCKS', null, 'white');
-      t.signs?.board(m, front, at(458.6), at(452.7), up(9.4), up(10.6), .02, 'EUREKA', null, 'stencil');
-      t.signs?.board(m, front, at(460.6), at(450.4), up(8.05), up(9.2), .02, 'COLLECTION AGENCY.', null, 'stencil');
+      front.block(m, at(461.4), at(449.6), up(18.35), up(19.85), .3, L.paint, rgb(0xe8e1cf));
+      t.signs?.board(m, front, at(461.2), at(449.8), up(18.4), up(19.8), .31, 'MITSCHRICH & MARCKS', null, 'painted');
+      t.signs?.board(m, front, at(458.6), at(452.7), up(9.28), up(10.7), .04, 'EUREKA', null, 'script');
+      t.signs?.board(m, front, at(460.6), at(450.4), up(7.95), up(9.22), .04, 'COLLECTION AGENCY.', null, 'script');
     }
-    sash(m, front, at(457.65), up(1.4), 5.4, 6.1, { trim, bars: 2, glass: 'goods' });
+    sash(m, front, at(457.65), up(1.6), 5, 5.55, { trim, bars: 2, glass: 'screen' });
     door(m, front, at(452.15), up(0), 2.5, 7.36, { trim, color: rgb(0x2e241d) });
   } else {
-    for (const x of [470.2, 465.1]) window(x, 2.45);
-    sash(m, front, at(465.9), up(1.4), 7.3, 6.5, { trim, bars: 2, glass: 'goods' });
-    door(m, front, at(471.4), up(0), 2.2, 7.4, { trim, color: rgb(0x5a4a3b), transom: 1.3 });
+    for (const x of [470.2, 465.1]) window(x, 2);
+    const middle = at(466.4), entry = at(471.4);
+    sash(m, front, middle, up(1.7), 6.4, 5.9, { trim, bars: 1, glass: 'screen' });
+    for (const s of [middle - 1.07, middle + 1.07]) front.block(m, s - .065, s + .065, up(1.7), up(7.6), .1, L.paint, trim);
+    front.block(m, middle - 3.75, middle + 3.75, up(1.15), up(1.4), .9, L.paint, trim);
+    door(m, front, entry, up(0), 2.25, 6.95, { trim, color: rgb(0x614736), transom: 1.5, double: true });
+    // The two tall door lights have round heads under a single transom.
+    for (const s of [entry - .56, entry + .56]) {
+      const head = Array.from({ length: 9 }, (_, i) => front.at(s + .38 * Math.cos(i * Math.PI / 8), up(6.03 + .38 * Math.sin(i * Math.PI / 8)), .11));
+      const glass = [front.at(s - .38, up(3), .11), front.at(s + .38, up(3), .11), ...head];
+      m.face(glass, glass.map(() => [0, 0]), L.paint, rgb(0x91a09a));
+    }
   }
   t.steps(front, at(west ? 452.15 : 471.4), { floor: up(0) }, 1.5);
 }

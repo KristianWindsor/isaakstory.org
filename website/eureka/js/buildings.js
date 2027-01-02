@@ -7,6 +7,7 @@ import {
 } from './kit.js';
 import { bell, gable, clippedGable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
 import { landmark } from './landmarks.js';
+import { shopDisplay } from './market.js';
 
 const WHITE = rgb(0xf1eee4), OLD_WHITE = rgb(0xe2ddd0);
 const HOUSE_PAINT = [WHITE, WHITE, WHITE, OLD_WHITE, rgb(0xe9dfc3), rgb(0xd8c79d), rgb(0xc9b27c), rgb(0xb9bfb8), rgb(0xa9b2a6), rgb(0xc7b7a0), rgb(0xaeb6bd)];
@@ -195,10 +196,19 @@ export class Builder {
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
     // `storefront` in looks.json gives a small office the false front a photograph shows, and `fronts` the other parts along the street that have one.
     const set = this.looks[b.id], more = set?.fronts?.[this.year] || [];
+    info.display = set?.display?.[this.year];
+    // The two contiguous parts of 237 Market have different walls and roofs but share one street front.
+    if (info.display && more.length) {
+      const [, north, east, south] = bounds([main, ...more.map(i => b.parts[i])].flatMap(p => p.poly));
+      info.shared = new Wall([east, north], [east, south]);
+    }
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
     else if (k === 'office' && (Math.abs(area(main.poly)) > 330 || set?.storefront?.includes(this.year))) this.shop(info, main);
     else this.mass(info, main, true);
-    for (const p of solid) if (p !== main) { if (more.includes(b.parts.indexOf(p))) this.shop({ ...info, main: p }, p); else this.wing(info, p); }
+    for (const p of solid) if (p !== main) {
+      if (more.includes(b.parts.indexOf(p))) this.shop({ ...info, main: p, look: this.look(b, p, rnd) }, p);
+      else this.wing(info, p);
+    }
     const bells = this.looks[b.id]?.bells;
     if (bells?.years.includes(this.year)) this.bells(info, bells);
     for (const p of porches) this.porch(info, p);
@@ -539,9 +549,12 @@ export class Builder {
       leanTo(m, f, r, g.floor + 13 + depth * 0.3, side, 0.3, { ...look, edge: shade(look.wallColor, 0.8) }, { over: 0.8 });
       return;
     }
-    const slope = 0.12; leanTo(m, f, r, y + depth * slope, side, slope, { roof: L.plank, roofColor: [0.9, 0.88, 0.85], wall: L.paint, wallColor: look.trim, edge: look.trim, soffit: rgb(0x9a9184) }, { over: 0.3 });
+    const awning = this.looks[b.id]?.awning;
+    const canvas = awning?.years.includes(this.year) && awning.posts;
+    const slope = .12;
+    if (!canvas) leanTo(m, f, r, y + depth * slope, side, slope, { roof: L.plank, roofColor: [0.9, 0.88, 0.85], wall: L.paint, wallColor: look.trim, edge: look.trim, soffit: rgb(0x9a9184) }, { over: 0.3 });
     const w = walls(p.poly).filter((q) => { const [x, z] = q.plan(q.len / 2, 1); return !this.site.at(x, z); }).reduce((a, q) => (!a || q.len > a.len ? q : a), null);
-    if (w) { const n = Math.max(1, Math.round(w.len / 9)); for (let i = 0; i <= n; i++) { const [x, z] = w.plan(clamp((w.len * i) / n, 0.4, w.len - 0.4), -0.5); post(m, x, z, this.ground(x, z) - 0.3, y - 0.1, look.trim, 0.19); } }
+    if (w) { const n = Math.max(1, Math.round(w.len / 9)); for (let i = 0; i <= n; i++) { const [x, z] = w.plan(clamp((w.len * i) / n, 0.4, w.len - 0.4), -0.5); post(m, x, z, this.ground(x, z) - .3, canvas ? g.floor + awning.edge + .8 : y - .1, look.trim, .19); } }
   }
 
   /** An open bell turret on a ridge. `at` is its place and `top` its peak, in feet above the floor. */
@@ -572,8 +585,15 @@ export class Builder {
     if (look.flat || wide > 46) {
       for (const r of rects) { const dd = dir[0] === 'u' ? r[2] - r[0] : r[3] - r[1], s = Math.min(0.04, 2.4 / dd); leanTo(m, f, r, body + 0.9, dir, s, { ...roofLook, roof: look.flat ? look.roof : L.composition }, { over: 0.4 }); }
       crest = body + 0.9;
-    } else for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(0.42, 7.5 / (wide / 2)), roofLook, { over: 0.6, rake: 0.5, cut: dir === 'u+' || dir === 'v+' ? [0, 0.52] : [0.52, 0], inset: dir === 'u+' || dir === 'v+' ? [0, 0.3] : [0.3, 0] }));
-    for (const w of fronts) this.front(info, w, w === front, crest, body, n);
+    } else if (info.display === 'gable') {
+      crest = gable(m, f, main, body, dir[0], .7, { ...roofLook, barge: true }, { over: .85, rake: .9 });
+    } else {
+      const rise = info.display && info.cornice ? clamp(info.cornice - body - .3, .5, 7.5) : 7.5;
+      for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(.42, rise / (wide / 2)), roofLook, { over: .6, rake: .5, cut: dir === 'u+' || dir === 'v+' ? [0, .52] : [.52, 0], inset: dir === 'u+' || dir === 'v+' ? [0, .3] : [.3, 0] }));
+    }
+    if (info.display) {
+      if (!info.shared || p === b._main) shopDisplay(this, info, info.shared || front, body, crest);
+    } else for (const w of fronts) this.front(info, w, w === front, crest, body, n);
     // rear and side openings
     for (const w of list) {
       if (fronts.includes(w) || w.len < 5) continue;
@@ -604,8 +624,7 @@ export class Builder {
     m.face([A(len, body - 0.5), B(len, body - 0.5), B(len, top), A(len, top)], [[0, 0], [back, 0], [back, 4], [0, 4]], L.paint, shade(color, 0.92));
     m.face([A(0, top), A(len, top), B(len, top), B(0, top)], [[0, 0], [len, 0], [len, back], [0, back]], L.paint, trim);
     const works = k === 'smithy' || DRIVEN.has(k);
-    const restaurant = principal && this.looks[b.id]?.restaurant?.includes(this.year);
-    if (works || !principal || len < 9 || k === 'hall' || (k === 'hotel' && !restaurant)) {
+    if (works || !principal || len < 9 || k === 'hall' || k === 'hotel') {
       quad(0, len, lv.foot, lv.floor - 0.3, 0.04, masonry ? wall : L.stone, masonry ? color : [0.8, 0.78, 0.74], [0.55, 0.55, 0.8, 0.8]);
       quad(0, len, lv.floor - 0.3, top, 0, wall, color, [0.8, 0.8, 1, 1]);
       if (works && principal) {
@@ -649,27 +668,16 @@ export class Builder {
       quad(0, len, shopTop, top, 0, wall, color);
       const canvas = rnd('awning'), hung = principal && this.looks[b.id]?.awning; // taken down for the winter
       if (hung?.years.includes(this.year)) this.awning(w, pier * 0.6, len - pier * 0.6, info.grade + hung.top, canvas, hung);
-      else if (canvas() < 0.42 && this.year !== 1904 && this.year !== 1913) this.awning(w, pier * 0.6, len - pier * 0.6, shopTop + 0.2, canvas);
+      else if (!this.looks[b.id]?.noAwning?.includes(this.year) && canvas() < 0.42 && this.year !== 1904 && this.year !== 1913) this.awning(w, pier * 0.6, len - pier * 0.6, shopTop + 0.2, canvas);
     }
-    if (restaurant) {
-      for (const middle of [.31, .72]) for (const offset of [-1.45, 1.45]) {
-        sash(m, w, len * middle + offset, lv.floor + per + 2, 2.65, 6, { trim, bars: 1, glass: 'curtains', hood: true });
-      }
-      // The painted board over the door was repeated on a post at the walk.
-      const edge = w.plan(len * .66, 7.5), inner = w.plan(len * .66, .45);
-      m.beam(w.at(len * .66, info.grade, 7.5), w.at(len * .66, shopTop + 4, 7.5), .22, L.paint, trim);
-      for (const face of [new Wall(inner, edge), new Wall(edge, inner)]) {
-        face.block(m, 0, face.len, shopTop + 2.45, shopTop + 3.85, .09, L.paint, trim);
-        this.signs?.board(m, face, 0, face.len, shopTop + 2.45, shopTop + 3.85, .11, 'RESTAURANT', null, 'white');
-      }
-    } else if (n > 1) for (let s = 1; s < n; s++) spaced(len, len > 34 ? 7.6 : 6.4, Math.min(4.2, len * 0.24)).forEach((q, i) => sash(m, w, q, lv.floor + s * per + 2, 2.8, Math.min(6, per - 4), { trim, bars: 2, glass: rnd(['front', s, i].join(' ')).pick(['curtains', 'shade', 'dark']), hood: true }));
+    if (n > 1) for (let s = 1; s < n; s++) spaced(len, len > 34 ? 7.6 : 6.4, Math.min(4.2, len * 0.24)).forEach((q, i) => sash(m, w, q, lv.floor + s * per + 2, 2.8, Math.min(6, per - 4), { trim, bars: 2, glass: rnd(['front', s, i].join(' ')).pick(['curtains', 'shade', 'dark']), hood: true }));
     if (!masonry) for (const [a, c] of [[0, 0.7], [len - 0.7, len]]) w.block(m, a, c, n > 1 ? shopTop + 0.2 : lv.floor, top - 0.6, 0.14, L.paint, trim, 0, { under: false });
     // sign band and cornice
-    const text = restaurant ? 'RESTAURANT' : principal ? signText(b) : '', bandTop = n > 1 ? shopTop + 2.5 : Math.min(top - 1.6, shopTop + 3.1), signH = clamp(len * 0.09, 1.3, 2.1);
+    const text = principal ? signText(b) : '', bandTop = n > 1 ? shopTop + 2.5 : Math.min(top - 1.6, shopTop + 3.1), signH = clamp(len * 0.09, 1.3, 2.1);
     if (n > 1) { w.block(m, 0, len, shopTop, shopTop + 0.55, 0.34, L.paint, trim); }
     if (text && this.signs) {
       const wide = Math.min(len - 2.4, text.length * signH * 0.62 + 2), y1 = n > 1 ? shopTop + 0.75 + signH : bandTop, y0 = y1 - signH, a = len / 2 - wide / 2;
-      if (wide > 3 && y1 < top - 0.8) { w.block(m, a - 0.12, a + wide + 0.12, y0 - 0.12, y1 + 0.12, 0.14, L.paint, shade(trim, 0.7)); this.signs.board(m, w, a, a + wide, y0, y1, 0.16, text, rnd('sign'), restaurant ? 'white' : undefined); }
+      if (wide > 3 && y1 < top - 0.8) { w.block(m, a - 0.12, a + wide + 0.12, y0 - 0.12, y1 + 0.12, 0.14, L.paint, shade(trim, 0.7)); this.signs.board(m, w, a, a + wide, y0, y1, 0.16, text, rnd('sign')); }
     }
     const crown = rnd('cornice'), plain = this.looks[b.id]?.plainCornice?.includes(this.year), style = masonry ? 'corbel' : plain ? 'plain' : crown() < (n > 1 ? 0.85 : 0.5) ? 'bracket' : 'cap';
     if (style === 'corbel') { cornice(m, w, 0, len, top, 2.2, 0.75, rgb(0xcbbfa6), { brackets: 2.2, accent: shade(color, 0.8), layer: L.paint }); }
@@ -680,7 +688,7 @@ export class Builder {
   /** `hung` gives an awning measured in a photograph: its top and lower edge above the ground, its reach, plain
    *  canvas and any `text` painted on the valance. */
   awning(w, a, c, y, rnd, hung) {
-    const m = this.m, out = hung?.out ?? 6, drop = hung ? hung.top - hung.edge - .8 : 2.7, base = hung ? rgb(0xece6d6) : rnd.pick([rgb(0xe9e1cc), rgb(0xd9cdb0), rgb(0xe4ddd0)]), stripe = hung ? base : rnd.pick([rgb(0x8b3a2e), rgb(0x3f5a4c), rgb(0x3c4d66), base]), n = Math.max(2, Math.round((c - a) / 1.6));
+    const m = this.m, out = hung?.out ?? 6, drop = hung ? hung.top - hung.edge - .8 : 2.7, base = hung ? rgb(0xece6d6) : rnd.pick([rgb(0xe9e1cc), rgb(0xd9cdb0), rgb(0xe4ddd0)]), stripe = hung ? (hung.stripe ? hex(hung.stripe) : base) : rnd.pick([rgb(0x8b3a2e), rgb(0x3f5a4c), rgb(0x3c4d66), base]), n = Math.max(2, Math.round((c - a) / (hung?.stripe ? .39 : 1.6)));
     for (let i = 0; i < n; i++) {
       const s0 = a + ((c - a) * i) / n, s1 = a + ((c - a) * (i + 1)) / n, col = i % 2 ? stripe : base, P = [w.at(s0, y - drop, out), w.at(s1, y - drop, out), w.at(s1, y, 0.1), w.at(s0, y, 0.1)], uv = [[0, 0], [1, 0], [1, 6], [0, 6]];
       m.face(P, uv, L.stucco, col); m.face(P.slice().reverse(), uv, L.stucco, shade(col, 0.75), 0.7);

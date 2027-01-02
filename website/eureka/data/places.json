@@ -135,7 +135,8 @@
         "1921": "The elevator now runs on electricity. In 1937 [Life published photographs](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) of the elevator and of Solomon and Maria at home.",
         "2026": "The elevator here matches the angle, crib and cupola on the 1921 and 1939 maps. The 1939 map dates it to 1916, so it may have replaced Solomon’s original elevator."
       },
-      "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
+      "model": "The white ISAAK GRAIN CO. lettering in the two early views comes from the 1937 photograph. The company incorporated in 1935. The date of the lettering is unknown.",
+      "sources": ["map-1913", "solomon-sketch", "life-1937", "jubilee-book", "dossier"]
     },
     {
       "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2026": "Feed store site" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",

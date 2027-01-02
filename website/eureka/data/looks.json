@@ -18,9 +18,10 @@
       "why": "The mill photograph on p. 113 of Eureka 1887–1937 shows this warehouse behind the wagons. Its walls and roof were measured there. The maps give the iron walls and metal roof."
     },
     "main-201": {
+      "sources": ["county-zion"],
       "jubilee": {
         "form": "zion", "viewFrom": 333, "years": [1898, 1904, 1913, 1921],
-        "why": "David Isaak was on the committee that raised money for this church in 1891. We matched the cameras of two photographs in Eureka 1887–1937 (pp. 193, 195) to the maps and measured the walls, windows, steeple and bell from them. Neither shows the side wings of 1907–08. The paint colors are guesses."
+        "why": "David Isaak was on the committee that raised money for this church in 1891. We matched the cameras of two photographs in Eureka 1887–1937 (pp. 193, 195) to the maps and measured the walls, windows, steeple and bell from them. Neither shows the side wings of 1907–08. The county card gives the lower cross ridge, paired windows in the west gable and projections above the roof. Their positions along the ridge are estimates. The paint colors are guesses."
       }
     },
     "main-326": {
@@ -68,32 +69,46 @@
       "sources": ["market-photos"],
       "jubilee": {
         "form": "frameSchool", "viewFrom": 44, "years": [1913, 1921],
-        "why": "The school board sold the two-story school in 1909. Henry Straub’s biography on p. 149 says the school became a creamery. The stepped plans and the pair of windows over the entrance match. We use the school shell here without the bell. The sign on the north gable follows the July 1920 photograph and is absent in 1913 when this was a dance hall."
+        "why": "The school board sold the two-story school in 1909. Henry Straub’s biography on p. 149 says the school became a creamery. The stepped plans and the pair of windows over the entrance match. We use the school shell here without the bell. The 1920 newspaper photograph shows a small pale fitting with a broad cap beside the chimney and a round opening in the gable over the creamery sign. The use of the fitting is unknown. We show the fitting and the sign only in the creamery years."
       }
     },
     "market-110": {
       "paint": "#e1d9c9", "trim": "#705243", "siding": "clapboard", "until": 1913,
-      "restaurant": [1898, 1904], "plainCornice": [1893, 1898, 1904, 1913],
+      "display": { "1898": "restaurant", "1904": "restaurant" },
+      "plainCornice": [1893, 1898, 1904, 1913],
       "cornice": { "1893": 29, "1898": 29, "1904": 29, "1913": 29 },
-      "awning": { "years": [1898], "top": 11.3, "edge": 9.7, "out": 6, "text": "SIBERIAN RESTAURANT." },
+      "awning": { "years": [1898, 1904], "top": 11.5, "edge": 10.1, "out": 1.45, "text": "SIBERIAN RESTAURANT." },
       "sources": ["museum-siberian", "market-photos", "market-plan", "parkhurst-ad"],
-      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a plain cornice, a recessed entrance, an awning lettered SIBERIAN RESTAURANT. and a second sign at right angles to the wall. Its front rises about 29 feet above the walk. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
+      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a plain cornice, a recessed entrance, an awning lettered SIBERIAN RESTAURANT. and a second sign at right angles to the wall. Its front rises about 29 feet above the walk. The camera angle follows the projecting sign and the slope of the cornice. Both comparisons show the canvas as in the print. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
     },
     "market-109": {
+      "display": { "1898": "northShop", "1904": "northShop", "1913": "northShop" },
+      "siding": "clapboard", "paint": "#ebe3cf", "trim": "#ddcdae", "until": 1913,
+      "awning": { "years": [1898, 1904], "top": 11.8, "edge": 8.3, "out": 4.9, "stripe": "#968066" },
       "cornice": { "1898": 18.4, "1904": 18.4, "1913": 18.4 },
       "sources": ["museum-siberian"],
-      "why": "The Siberian Restaurant print shows the jeweler’s front next door about 18½ feet high, well above the 10 and 12 feet the maps of 1904 and 1913 print for its walls. We keep one front from 1898 to 1913. The narrower cigar factory on the 1893 plan may be another building."
+      "why": "The Siberian Restaurant print shows the jeweler’s front next door about 18½ feet high, well above the 10 and 12 feet the maps of 1904 and 1913 print for its walls. The door is on the left and a broad display on the right. The striped canvas comes from the undated print and is shown in both comparisons. The 1898 map calls the earlier premises vacant. We keep one front from 1898 to 1913. The narrower cigar factory on the 1893 plan may be another building."
     },
     "market-111": {
+      "display": { "1893": "southShop", "1898": "southShop", "1904": "southShop" },
+      "siding": "clapboard", "paint": "#e3dac2", "trim": "#f0e9d8", "until": 1904,
       "cornice": { "1893": 20.8, "1898": 20.8, "1904": 20.8 },
       "sources": ["museum-siberian"],
-      "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
+      "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. The high transom has six lights and the upper wall is plain clapboard. The left half is beyond the edge of the photograph and repeats the right by guess. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
+    },
+    "main-425": {
+      "storefront": [1893, 1898, 1904],
+      "cornice": { "1893": 15.5, "1898": 15.5, "1904": 15.5 },
+      "plainCornice": [1893, 1898, 1904],
+      "siding": "clapboard", "paint": "#e6dfcc", "trim": "#786754", "until": 1904,
+      "sources": ["museum-agency", "museum-crowd"],
+      "why": "At the right edge of the Mitschrich & Marcks print a flat cap stands about three feet below theirs. The view from the hotel shows it between the agency and the bank. The rest of the store window and the entrance are estimates."
     },
     "main-426": {
       "sources": ["museum-agency", "museum-crowd"],
       "jubilee": {
         "form": "agency", "viewFrom": 0, "years": [1893, 1898, 1904],
-        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. Each map keeps its own outline: the map of 1893 draws both halves as one two-storey building, divided here where the later maps divide it, and the map of 1904 draws their fronts a few feet farther forward. The sign is left off in 1893. The colors are guesses."
+        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. In 1893 one building is divided where the later maps divide it. In 1904 the fronts stand 3.2 feet farther forward. The outlines overlap slightly at 425 and 426, so the model takes their common edge from 425. The sign is left off in 1893. The colors are guesses."
       },
       "walk": {
         "years": [1898, 1904],
@@ -112,7 +127,9 @@
     },
     "market-202": {
       "pitch": 0.15,
-      "why": "Neither the photograph of Mitschrich & Marcks nor the crowd at Main and Market shows a roof above the fronts along Main, so the meat market’s two-storey back part has a low roof. Its pitch is an estimate."
+      "awning": { "years": [1898], "top": 13, "edge": 8.9, "out": 7.6, "posts": true },
+      "sources": ["museum-crowd", "museum-agency"],
+      "why": "The crowd print shows a light awning over the entrance. Neither the photograph of Mitschrich & Marcks nor the crowd at Main and Market shows a roof above the fronts along Main, so the meat market’s two-storey back part has a low roof. Its pitch is an estimate."
     },
     "market-201": {
       "sources": ["museum-german-bank", "museum-crowd"],
@@ -126,35 +143,57 @@
       },
       "jubilee": {
         "form": "bank", "viewFrom": 311, "years": [1893, 1898, 1904],
-        "why": "The pioneer plat in Eureka 1887–1937 (pp. 14–15, I4) puts the German Bank here, and the museum’s print of the bank notes that the Dierenfeldt building replaced it. We matched that photograph’s camera, so the clapboard walls, the windows on both streets, the diagonal boards under them, the cornice about 21 feet up, the pediment dated 1891 over the corner door and the name board on the Main Street front are measured from it. The map prints 14 feet. The same building stands in the crowd at Main and Market. The colors are estimates."
+        "why": "The pioneer plat in Eureka 1887–1937 (pp. 14–15, I4) puts the German Bank here, and the museum’s print of the bank notes that the Dierenfeldt building replaced it. We matched that photograph’s camera, so the clapboard walls, the windows on both streets, the diagonal boards and two glazed frames below them on Main, the diamond trim and roundel, the cornice about 21 feet up, the pediment dated 1891 over the corner door and the name board on the Main Street front are measured from it. The map prints 14 feet. The same building stands in the crowd at Main and Market. The colors are estimates."
       }
     },
     "market-229": {
       "walk": {
         "years": [1893, 1898, 1904],
-        "why": "The walk turns the corner at the entrance in the bank portrait on p. 113. It lies almost level with the street there. Its extent is an estimate.",
+        "why": "The bank portrait shows the walk continuing past both ends of the bank and two strips of planking running into the foreground. The model carries them across Market toward the German Bank and across Main toward the hotel. Their widths and far ends are estimates.",
         "decks": [
-          [[285, 42, 0.15], [341, 42, 0.15], [341, 50.3, 0.15], [285, 50.3, 0.15]],
-          [[327.5, 50.3, 0.15], [341, 50.3, 0.15], [341, 74, 0.15], [333, 74, 0.15], [333, 55.8, 0.15]]
+          [[216.5, 40.5, 0.5], [285, 40.5, 0.42], [285, 50.3, 0.4], [216.5, 50, 0.43]],
+          [[285, 40.5, 0.42], [320, 40.5, 0.15], [320, 50.3, 0.15], [285, 50.3, 0.4]],
+          [[320, 40.5, 0.15], [342.2, 40.5, 0.15], [342.2, 50.3, 0.15], [320, 50.3, 0.15]],
+          [[327.5, 50.3, 0.15], [342.2, 50.3, 0.15], [342.2, 76.6, 0.15], [332.6, 76.6, 0.15], [332.6, 55.3, 0.15]],
+          [[332.6, 76.6, 0.15], [342.2, 76.6, 0.15], [342.2, 101.1, 0.49], [331.95, 101.1, 0.45]],
+          [[342.2, 42.5, 0.15], [366, 42.5, 0.13], [366, 47.5, 0.13], [342.2, 47.5, 0.15]],
+          [[366, 42.5, 0.13], [391, 42.5, 0.6], [391, 47.5, 0.6], [366, 47.5, 0.13]],
+          [[336, 0, 0.13], [341, 0, 0.13], [341, 40.5, 0.15], [336, 40.5, 0.15]],
+          [[336, -41.1, 0.2], [341, -41.1, 0.2], [341, 0, 0.13], [336, 0, 0.13]],
+          [[323.5, -50.6, 0.4], [341, -50.6, 0.2], [341, -41.1, 0.2], [323.5, -41.1, 0.4]]
         ]
       },
       "jubilee": {
         "form": "eurekaBank", "viewFrom": 46, "years": [1893, 1898, 1904],
-        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
+        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The walk continues down both streets. Plank crossings lead toward the hotel and the German Bank. Their far ends are estimates. The paint colors are guesses."
       },
       "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
       "viewFrom": 46,
       "align2026": [[[250, 49.4], [334.4, 49.4], [334.4, 75.1], [250, 75.1]]],
-      "sources": ["german-bank"],
+      "sources": ["museum-bank", "german-bank"],
       "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
     },
     "market-237": {
       "cornice": { "1898": 20.5, "1904": 20.5, "1913": 20.5, "1921": 20.5 },
-      "fronts": { "1921": [1] },
+      "fronts": { "1913": [1], "1921": [1] },
+      "display": { "1913": "store", "1921": "store" },
       "sources": ["county-market-north"],
-      "why": "The card of Market Street looking north shows the front of this store, the second on the left, about 20½ feet high, where the maps print 10 to 14 for its walls. The store stands on every map from 1898, so the front keeps this height. In 1921 the map draws it in two parts, and the card shows one front across both."
+      "why": "The card of Market Street looking north shows the front of this store, the second on the left, about 20½ feet high, where the maps print 10 to 14 for its walls. The store stands on every map from 1898, so the front keeps this height. The 1913 and 1921 maps draw the store in two parts. The card shows one front across both, with the awning rolled up."
+    },
+    "market-212": {
+      "storefront": [1913, 1921], "plainSides": true,
+      "cornice": { "1913": 17.5, "1921": 17.5 },
+      "plainCornice": [1913, 1921],
+      "sources": ["county-market-north"],
+      "why": "Behind the trees on the right the office has a blank south wall and a roof running back from Market. The trees hide most of the front."
+    },
+    "market-236": {
+      "display": { "1913": "gable", "1921": "gable" },
+      "sources": ["county-market-north"],
+      "why": "The third front on the left has a gable with a small light above two tall windows. The two-storey shop has much the same plan in 1913."
     },
     "market-240-241": {
+      "display": { "1893": "store", "1898": "store", "1904": "store", "1913": "store", "1921": "store" },
       "cornice": { "1893": 20, "1898": 20, "1904": 20, "1913": 20, "1921": 20 },
       "sources": ["county-market-north"],
       "why": "The card of Market Street looking north shows the two fronts of this store about 20 feet high, where the maps print 12 for its walls. The store at 241 is on every map and the one at 240 joins it in 1898, so the fronts keep this height in every year."
@@ -166,25 +205,52 @@
     },
     "f5-office-1": {
       "storefront": [1898, 1904],
+      "cornice": { "1898": 11.6, "1904": 11.6 },
+      "plainCornice": [1898, 1904], "noAwning": [1898, 1904],
+      "paint": "#e6dfcd", "trim": "#796653", "siding": "clapboard",
       "sources": ["museum-crowd"],
-      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small shop with a false front, a wide window and a door."
+      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small office with a plain false front, a wide window and a door. Its top is just above the ground-floor windows of the agency."
+    },
+    "main-528-529": {
+      "openYard": "s",
+      "sources": ["museum-lumber", "map-1898"],
+      "why": "The yard photograph shows a low, open shed with boards in the shade on the right. The 1898 plan has a longer, two-storey run of sheds backing onto Main. The model keeps that outline and opens the bays toward the lumber stacks. The heights of the loft and the roof overhang are estimates. The lower roof over the piles comes from the print."
     },
     "main-528": {
-      "pitch": 0.93,
       "sources": ["museum-lumber"],
-      "why": "The photograph of City Hall from S. H. Bowman’s lumber yard shows the yard office with steep gables to the north and south, about 9 feet to the eaves and 18 to the peak."
+      "jubilee": {
+        "form": "bowman", "viewFrom": 135, "years": [1898],
+        "why": "The photograph of City Hall from S. H. Bowman’s lumber yard shows a steep south gable with two windows one above the other, a door near the corner and a low roof over the side room. The office measures about 9 feet to the eaves and 18 to the peak. The street side and colors are estimates."
+      }
+    },
+    "c4-shed-7": {
+      "siding": "clapboard", "paint": "#e3ddcf", "trim": "#eee9db", "until": 1913,
+      "sources": ["museum-tank"],
+      "why": "The Water-Tank postcard shows a light pump house with a dark roof behind the windmill. The paint color is a guess."
+    },
+    "market-129": {
+      "sources": ["county-market-south"],
+      "jubilee": {
+        "form": "fireHall", "viewFrom": 324, "years": [1898, 1904, 1913],
+        "why": "Market Street looking south shows a hipped roof, a chimney, two upper windows and a blank wall below them. The doors on Market are estimates. The earlier, narrower engine house takes the same roof shape."
+      }
+    },
+    "market-115-116": {
+      "display": { "1913": "bazaar", "1921": "bazaar" },
+      "sources": ["county-market-south"],
+      "why": "Market Street looking south shows the Bazaar’s tall central panel, bands of masonry and two awnings. The 1921 sheet specifies a brick front on concrete block. The colors and divisions of the glass are estimates."
     },
     "market-112": {
       "marketFront": { "1913": "arches", "1921": "arches" },
       "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
       "sources": ["county-market-south"],
-      "why": "The photograph of Market Street looking south, from between 1907 and 1922, shows three tall round arches spread along this brick front, with the entrance under the middle one. The Aberdeen drawing of 1920 also has three arches. The 1913 map draws the bank and the office as one building and the 1921 map as two, so in 1921 the same front runs across both, with the entrance in the bank."
+      "why": "The photograph of Market Street looking south, from between 1907 and 1922, shows three tall round arches spread along this brick front, with the entrance recessed under the middle one. The Aberdeen drawing of 1920 also shows the stone bands and broad fanlights. The front stands about 22 feet high in both years. The depth of the door and the colors are estimates. The 1913 map draws the bank and the office as one building and the 1921 map as two, so in 1921 the same front runs across both, with the entrance in the bank."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
       "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
       "sources": ["county-market-south"],
-      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a one-storey front. The 1921 map divides the building of 1907 into this bank and an office to the north, so the arches of the 1913 photograph run across both fronts, with the entrance here."
+      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a one-storey front. The 1921 map divides the building of 1907 into this bank and an office to the north, so the arches on the Market Street postcard run across both fronts, with the entrance here."
     },
     "market-207-208": {
       "marketFront": { "1921": "print" },
@@ -236,6 +302,11 @@
       "measured": { "years": [1893, 1898], "eaves": 19.1, "pitch": 0.8, "top": 36.8, "cupola": [780.8, 716.3], "plan": [[752, 668.1], [775.3, 751.2], [802.5, 743.5], [779.2, 660.5]] },
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the body and its horse-power shed under one roof, with a straight east wall. The eaves, roof and cupola are measured from it. The 1898 map steps the shed back 3½ feet from the body and prints 24 and 38 feet. The cupola stands about 20 feet farther south in the photograph, which is probably a few years older than the map."
     },
+    "g5-elevator-1": {
+      "ridgeWithCupola": [1893, 1898], "blankEastGable": true, "viewFrom": 103,
+      "sources": ["museum-lumber", "miller-1900"],
+      "why": "In the view from Bowman’s yard the large gable and the little one above it face the same way. There is a window in the side of the cupola and no visible opening in its east gable. The elevator row shows only a strip of this building behind the Eureka Grain Co. The model keeps the map heights."
+    },
     "g5-elevator-2": {
       "ridgeWithCupola": [1904],
       "siding": "clapboard", "paint": "#d9d0ba", "trim": "#e4ddcb",
@@ -244,8 +315,10 @@
     },
     "f4-elevator-1": {
       "ridgeWithCupola": [1913, 1921], "singleSouthWindow": true,
+      "lettering": { "years": [1913, 1921], "text": "ISAAK GRAIN CO." },
+      "sources": ["life-1937", "isaak-plan", "map-1921", "jubilee-book"],
       "viewFrom": 116,
-      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The 1937 Life photograph and the surviving elevator both show one high window on the south side of the cupola. Its use in 1913 and 1921 is an estimate."
+      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The 1937 Life photograph and the surviving elevator both show one high window on the south side of the cupola. The model borrows the white lettering under the eaves from the 1937 photograph. The company incorporated in 1935. We don’t know when the name was painted on the building."
     },
     "main-310": {
       "inscription": "1892",
@@ -373,7 +446,7 @@
       },
       "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
-    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The upper openings and front gable are inferred for the later surveys. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The north gable, round opening and pole behind the fire hall follow Market Street looking south. The fit places the belfry about five feet back from the west front. The roof details and the height of the spike are estimates. The lumber yard photograph shows three chimneys. Their positions are estimates. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }

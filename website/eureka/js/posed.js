@@ -337,10 +337,28 @@ export function place(m, first, { x = 0, y = 0, z = 0, turn = 0, scale = 1, abou
   }
 }
 
+/** A bass drum carried on a strap. Its broad head faces the side of
+ *  the player, as in the view from the Knickerbocker Hotel. */
+function bassDrum(m) {
+  const leather = rgb(0x493629), wood = rgb(0x905237), skin = rgb(0xece0bc);
+  const shell = (a, b, radius, color) => loft(m, [[1.84, 3.15, a, radius], [1.84, 3.15, b, radius]], 24, P, color, KEEP, { across: [1, 0, 0] });
+  shell(-.59, .59, 1.33, wood);
+  for (const d of [-1, 1]) {
+    shell(.55 * d, .66 * d, 1.42, leather);
+    shell(.66 * d, .68 * d, 1.3, skin);
+    m.beam([-.06, 4.72, d * .45], [1.56, 4.4, d * .58], .12, P, leather);
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, x = 1.84 + Math.cos(a) * 1.36, y = 3.15 + Math.sin(a) * 1.36;
+    m.beam([x, y, -.63], [x, y, .63], .055, P, skin);
+  }
+}
+
 /** Draw one person standing at the origin and facing +x. `tall` leaves out the hat. */
 export function sitter(m, o, hands = o.hands || ['down', 'down'], look = 0) {
   const first = m.n, tall = o.tall || 5.6, big = tall < 3.9 ? 1.24 : tall < 4.9 ? 1.1 : 1, scale = tall / (4.94 + .77 * big);
   dress(m, o, hands);
+  if (o.drum) { part(m, PART.body); bassDrum(m); }
   const top = m.n;
   part(m, PART.head);
   head(m, o);

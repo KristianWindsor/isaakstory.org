@@ -1,6 +1,7 @@
 // Everything on the surveys that is not a building: railway, platforms, wagon ramps, stacks of lumber,
 // fences, hydrants, wells, the water tower, reservoir and tanks. Board walks are reconstruction.
 import { LAYER as L, Cuts, rgb, shade, clamp, lerp, centroid, bounds, clockwise, seeded, Frame, gridAngle, walls, area } from './kit.js';
+import { gable } from './carpentry.js';
 import { bulk, drum, post } from './things.js';
 
 const RAW = [1, 0.97, 0.92], TIE = [0.5, 0.42, 0.35], RUST = [0.42, 0.3, 0.24], STEEL = [0.62, 0.62, 0.64], GAUGE = 4.708;
@@ -51,6 +52,48 @@ function bumper(m, line, ground) {
 }
 
 const level = (poly, ground) => Math.max(...poly.map(([x, z]) => ground(x, z)));
+/** The low stack in front of the lumber-yard camera has separate rails
+ *  and courses of boards. Keep each stack together when struck. */
+function stackedBoards(m, f, ground, cuts) {
+  const frame = new Frame(gridAngle(f.poly), ...f.poly[0]), [a, b, c, d] = bounds(frame.poly(f.poly));
+  const y = level(f.poly, ground), rnd = seeded('planks-' + f.poly[0]);
+  const plank = (rect, base, high) => m.prism(frame.rect(rect), y + base, y + high, L.plank,
+    shade([1, .9, .73], rnd.range(.65, 1.08)), { bottom: true });
+  const layers = Math.ceil(f.height / .42), step = f.height / layers;
+  for (let i = 0; i < layers; i++) {
+    const bottom = i * step, top = bottom + step;
+    for (const u of [a + .5, c - 1.1]) plank([u, b, u + .6, d], bottom, bottom + step * .43);
+    const count = f.slats ? 6 : Math.max(2, Math.round((d - b) / 1.05));
+    for (let k = 0; k < count; k++) {
+      const width = f.slats ? .62 : (d - b) / count - .03, v = b + (d - b - width) * k / (count - 1);
+      plank([a + rnd.range(-.3, .25), v, c + rnd.range(-.3, .25), v + width], bottom + step * .43, top);
+    }
+  }
+  cuts.take(block(frame, [a, b, c, d], y, ground, f.height));
+}
+
+/** The nearby roof at the right edge of the yard print. Leave the
+ *  lumber beneath it as separate stacks, just as in the open yard. */
+function lumberCover(m, [west, north, east, south], ground, cuts) {
+  const f = new Frame(), rect = [west, north, east, south], y = level(f.rect(rect), ground);
+  const wood = rgb(0x86674e), eaves = 9, span = east - west, depth = south - north;
+  const peak = gable(m, f, rect, y + eaves, 'u', .62, {
+    roof: L.shingle, roofColor: rgb(0x998a75), edge: wood, soffit: shade(wood, .52),
+  }, { over: 1.2, rake: 1.4, ends: [false, false] });
+  const cover = block(f, rect, y, ground, peak - y);
+  cover.boxes = [[0, eaves + 1.4, 0, span, 3, depth]];
+  const yard = walls(f.rect(rect)).find(w => w.n[1] > .9);
+  yard.quad(m, 0, span, y, y + eaves, .1 - depth, L.batten, shade(RAW, .42));
+  for (const z of [north, south]) {
+    m.beam([west, y + eaves, z], [east, y + eaves, z], .52, L.weathered, RAW);
+    for (const x of [west, (west + east) / 2, east]) {
+      m.beam([x, ground(x, z) - .3, z], [x, y + eaves, z], .48, L.weathered, RAW);
+      cover.boxes.push([x - cover.x, eaves / 2, z - cover.z, .5, eaves, .5]);
+    }
+  }
+  cuts.take(cover);
+}
+
 const make = {
   platform(m, f, ground) { const y = level(f.poly, ground); m.prism(f.poly, y - 2, y + f.height, L.weathered, shade(RAW, 0.8), { topLayer: L.plank, topColor: [0.95, 0.92, 0.88], ao0: 0.5 }); },
   ramp(m, f, ground) {
@@ -59,6 +102,18 @@ const make = {
     for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ha = h[i], hb = h[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); m.face([[b[0], y - 1, b[1]], [a[0], y - 1, a[1]], [a[0], ha, a[1]], [b[0], hb, b[1]]], [[l, 0], [0, 0], [0, ha - y + 1], [l, hb - y + 1]], L.weathered, shade(RAW, 0.75), 0.7); if (low[i] !== low[(i + 1) % p.length]) m.beam([a[0], ha + 1.2, a[1]], [b[0], hb + 1.2, b[1]], 0.35, L.weathered, shade(RAW, 0.7)); }
   },
   pile(m, f, ground, rnd, cuts) {
+    if (f.boards) return stackedBoards(m, f, ground, cuts);
+    if (f.cover) lumberCover(m, f.cover, ground, cuts);
+    if (f.stacks) {
+      const frame = new Frame();
+      for (const [a, b, c, d, height] of f.stacks) {
+        const rect = [a, b, c, d], poly = frame.rect(rect), y = level(poly, ground);
+        const tint = shade(RAW, c < 945 ? .84 : .72);
+        m.prism(poly, y - .5, y + height, L.stack, tint, { topLayer: L.plank, ao0: .5 });
+        cuts.take(block(frame, rect, y, ground, height));
+      }
+      return;
+    }
     const y = level(f.poly, ground), what = f.what || 'lumber';
     if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); const fr = new Frame(gridAngle(f.poly), ...f.poly[0]); cuts.take(block(fr, bounds(fr.poly(f.poly)), y, ground, f.height, .3)); return; }
     // separate stacks inside the outline, with gaps to walk between
@@ -74,11 +129,14 @@ const make = {
   fence(m, f, ground, rnd, cuts) {
     const pens = f.height < 6;
     for (let i = 0; i + 1 < f.line.length; i++) {
-      const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 9)), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
+      const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = f.rail ? 1 : Math.max(1, Math.round(l / 9)), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
       for (let k = 0; k < n; k++) {
         const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], y0 = ground(...p), y1 = ground(...q);
         m.beam([p[0], y0 - 0.5, p[1]], [p[0], y0 + f.height + 0.2, p[1]], 0.42, f.pickets ? L.paint : L.weathered, f.pickets ? [0.93, 0.92, 0.88] : shade(RAW, 0.6));
-        if (f.pickets) { // white pickets on two rails, as in a photograph
+        if (f.rail) {
+          const h = f.height;
+          m.beam([p[0] - dx, y0 + h, p[1] - dz], [q[0] + dx, y1 + h, q[1] + dz], .26, L.weathered, RAW, .43);
+        } else if (f.pickets) { // white pickets on two rails, as in a photograph
           const white = [0.93, 0.92, 0.88], count = Math.round(l / n / 0.42);
           for (const h of [0.6, f.height - 0.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.12, L.paint, white, 0.5);
           for (let j = 0; j < count; j++) { const u = (j + .5) / count, x = lerp(p[0], q[0], u), z = lerp(p[1], q[1], u), y = lerp(y0, y1, u); m.beam([x, y + 0.1, z], [x, y + f.height, z], 0.22, L.paint, white, 0.2); }
@@ -101,9 +159,10 @@ const make = {
     }));
   },
   windmill(m, f, ground, rnd, cuts) {
-    const h = f.height || 40;
-    mill(m, f.at[0], f.at[1], ground(...f.at), h, 5.3);
-    cuts.take(post(...f.at, 5.7, h + 6, .45, { boxes: [[0, h * .15, 0, 9, h * .3, 9], [0, h * .5, 0, 3, h, 3], [0, h + .6, 0, 9, 10, 9]] }));
+    const h = f.height || 40, r = (f.wheel || 10.6) / 2;
+    mill(m, f.at[0], f.at[1], ground(...f.at), h, r);
+    const wheel = f.wheel || 9;
+    cuts.take(post(...f.at, 5.7, h + r + .7, .45, { boxes: [[0, h * .15, 0, 9, h * .3, 9], [0, h * .5, 0, 3, h, 3], [0, h + .6, 0, wheel, f.wheel || 10, wheel]] }));
   },
   reservoir(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + 2.2, r, r, 40, L.concrete, [1, 0.99, 0.96], { cap: false, ao0: 0.6 }); m.cylinder(x, z, y + 2.2, y + 2.7, r + 0.5, r + 0.5, 40, L.concrete, [1, 1, 0.98], { cap: false }); m.cylinder(x, z, y + 2.7, y + 6.4, r + 0.5, 0.6, 40, L.composition, [1.0, 0.97, 0.92]); m.cylinder(x, z, y + 6.3, y + 7.6, 0.9, 0.9, 10, L.tin, [0.8, 0.8, 0.78]); cuts.take(drum(x, z, f.across, 6)); },
   tank(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2, h = f.height || r * 2.4, c = rgb(0xa9adab); m.cylinder(x, z, y - 0.4, y + 0.6, r + 0.4, r + 0.4, 20, L.concrete, [0.9, 0.9, 0.88]); m.cylinder(x, z, y + 0.6, y + 0.6 + h, r, r, 24, L.tin, c, { ao0: 0.8 }); m.cylinder(x, z, y + 0.6 + h, y + 0.9 + h + r * 0.25, r + 0.1, 0.3, 24, L.tin, shade(c, 0.95)); for (let i = 1; i < 3; i++) m.cylinder(x, z, y + 0.6 + (h * i) / 3 - 0.08, y + 0.6 + (h * i) / 3 + 0.08, r + 0.05, r + 0.05, 24, L.paint, shade(c, 0.8), { cap: false }); cuts.take(drum(x, z, f.across, h + .6)); },
@@ -140,7 +199,21 @@ function tower(m, f, ground) {
     for (const [a, b, c, e] of [[-w, -w, w, -i], [-w, i, w, w], [i, -i, w, i], [-w, -i, -i, i]]) m.prism([[x + a, z + b], [x + c, z + b], [x + c, z + e], [x + a, z + e]], d - 0.6, d, L.plank, shade(RAW, 0.62), { bottom: true });
     for (const [c, s] of [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]) m.beam([x + c * (w - .2), d, z + s * (w - .2)], [x + c * (w - .2), d + 2.6, z + s * (w - .2)], 0.28, L.weathered, wood);
     for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0]]) m.beam([deck[a][0], d + 2.4, deck[a][1]], [deck[b][0], d + 2.4, deck[b][1]], 0.18, L.weathered, wood);
-    if (f.valve_house) { const [x0, z0, x1, z1, tall2] = f.valve_house, g = ground((x0 + x1) / 2, (z0 + z1) / 2); m.prism([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], g - 0.5, g + tall2, L.batten, shade(RAW, 0.58), { ao0: 0.7 }); }
+    // The ladder continues down the east face. Brace the overhanging corners
+    // of the walk back to the trestle, leaving the rungs clear.
+    for (const a of arms) for (const e of [-1, 1]) {
+      m.beam(at(a, 11.6, side * e, cap - 3), at(a, w - 1, (w - 1) * e, d - y - .55), .31, L.weathered, wood);
+    }
+    for (let j = 0; j < 5; j++) {
+      const h = base + 1.5 + j * 3.2, radius = r + .16 - .6 * (h - base) / tall;
+      m.cylinder(x, z, h, h + .14, radius, radius, 36, L.paint, shade(shingle, .52), { cap: false });
+    }
+    if (f.valve_house) {
+      const [x0, z0, x1, z1, high] = f.valve_house, g = ground((x0 + x1) / 2, (z0 + z1) / 2);
+      const frame = new Frame();
+      m.prism(frame.rect([x0, z0, x1, z1]), g - .5, g + high, L.batten, shade(RAW, .58), { ao0: .7 });
+      m.prism(frame.rect([x0 - .45, z0 - .45, x1 + .45, z1 + .45]), g + high, g + high + .4, L.plank, dark, { bottom: true });
+    }
   }
   m.prism(ring(r + 1.1), top - 0.25, top + 0.15, L.plank, dark, { bottom: true });
   m.cylinder(x, z, top + 0.15, top + 9, r + 1.15, 0.25, 36, L.shingle, rgb(0x8d8070));
@@ -165,6 +238,11 @@ function mill(m, x, z, y, h, r) {
   const deck = y + h * 0.66; m.prism([[x - 4.5, z - 1.6], [x + 4.5, z - 1.6], [x + 4.5, z + 1.6], [x - 4.5, z + 1.6]], deck, deck + 0.25, L.plank, shade(RAW, 0.6)); m.prism([[x - 1.6, z - 4.5], [x + 1.6, z - 4.5], [x + 1.6, z + 4.5], [x - 1.6, z + 4.5]], deck + 0.01, deck + 0.26, L.plank, shade(RAW, 0.6));
   const hy = y + h + 0.6, w = [0.85, 0.53], n = [-w[1], w[0]], P = (a, q, o) => [x + n[0] * Math.cos(a) * q + w[0] * o, hy + Math.sin(a) * q, z + n[1] * Math.cos(a) * q + w[1] * o], blade = [0.72, 0.7, 0.66], count = 18;
   for (let i = 0; i < count; i++) { const a = (i / count) * Math.PI * 2, b = a + (0.72 * Math.PI * 2) / count, pts = [P(a, r * 0.34, 1.7), P(b, r * 0.34, 2), P(b, r, 2.1), P(a, r, 1.6)], uv = [[0, 0], [1, 0], [2, 4], [0, 4]]; m.face(pts, uv, L.paint, blade); m.face(pts.slice().reverse(), uv, L.paint, shade(blade, 0.8)); }
+  for (let i = 0; i < count; i++) {
+    const a = i * 2 * Math.PI / count, b = (i + 1) * 2 * Math.PI / count;
+    m.beam(P(a, r * .89, 1.9), P(b, r * .89, 1.9), .08, L.paint, c);
+    if (i % 3 === 0) m.beam(P(a, 0, 2), P(a, r * .89, 2), .12, L.paint, c);
+  }
   m.beam([x, hy, z], [x + w[0] * 2, hy, z + w[1] * 2], 0.4, L.paint, [0.3, 0.28, 0.26]); m.beam([x, hy, z], [x - w[0] * r * 0.9, hy, z - w[1] * r * 0.9], 0.16, L.paint, [0.4, 0.38, 0.35]);
   const t = [[-r * 0.8, -1.3], [-r * 1.45, -1.9], [-r * 1.45, 1.9], [-r * 0.8, 1.3]].map(([o, e]) => [x + w[0] * o, hy + e, z + w[1] * o]), uv = [[0, 0], [4, 0], [4, 3], [0, 3]]; m.face(t, uv, L.paint, rgb(0x9c4a38)); m.face(t.slice().reverse(), uv, L.paint, rgb(0x9c4a38));
 }

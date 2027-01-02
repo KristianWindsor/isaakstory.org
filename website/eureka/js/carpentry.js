@@ -134,18 +134,29 @@ export function leanTo(m, f, r, high, side, pitch, look, { over = 0.8, minLow = 
 /** Soft gray-green glass, lighter where it catches the sky. Both atlases
  * have fabric at the left of the curtain tile. The older curtains part
  * near the sill, so sample higher up to avoid a hard black triangle. */
-export function mutedPane(m, w, s0, s1, y0, y1, off, bottom = .53) {
+export function mutedPane(m, w, s0, s1, y0, y1, off, bottom = .53, ao = 1) {
   const low = rgb(0x485353), high = rgb(0x87969b);
-  const vertex = (s, y, u, v, tint) => m.v(...w.at(s, y, off), w.n[0], 0, w.n[1], u, v, L.window, tint);
+  const vertex = (s, y, u, v, tint) => m.v(...w.at(s, y, off), w.n[0], 0, w.n[1], u, v, L.window, tint, ao);
   const a = vertex(s0, y0, .016, bottom, low), b = vertex(s1, y0, .1, bottom, low);
   const c = vertex(s1, y1, .1, .965, high), d = vertex(s0, y1, .016, .965, high);
   m.t(a, b, c); m.t(a, c, d);
 }
 
+/** Round or oval attic opening, measured on the wall of a gable. */
+export function gableLight(m, w, s, y, rx, ry, trim, inside) {
+  for (const [size, off, color] of [[1, .1, trim], [.77, .15, inside]]) {
+    const points = Array.from({ length: 16 }, (_, i) => {
+      const a = i * Math.PI / 8;
+      return w.at(s + size * rx * Math.cos(a), y + size * ry * Math.sin(a), off);
+    });
+    m.face(points, points.map(() => [0, 0]), L.paint, color);
+  }
+}
+
 /** Double-hung window with casing, sill, meeting rail and glazing bars. */
-export function sash(m, w, s, y, wide, high, { trim, bars = 2, glass = 'curtains', hood = false, off = 0, frame = trim, plain = false } = {}) {
+export function sash(m, w, s, y, wide, high, { trim, bars = 2, glass = 'curtains', hood = false, off = 0, frame = trim, plain = false, ao = 1 } = {}) {
   const a = s - wide / 2, b = s + wide / 2, t = y + high;
-  if (glass === 'screen') mutedPane(m, w, a, b, y, t, off + .03, .73);
+  if (glass === 'screen') mutedPane(m, w, a, b, y, t, off + .03, .73, ao);
   else {
     const [gu, gv] = GLASS[glass];
     w.quad(m, a, b, y, t, off + 0.03, L.window, [1, 1, 1], 1, [[gu, gv], [gu + 0.5, gv], [gu + 0.5, gv + 0.5], [gu, gv + 0.5]].map(([p, q]) => [p * 8, q * 8]));

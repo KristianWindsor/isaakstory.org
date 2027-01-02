@@ -29,6 +29,12 @@ await withScripts(async load => {
         fail(`${here}: misplaced photographer or tripod for ${photo.id}`);
       }
     }
+    // Photographed cars can stand in the street even when the album is closed.
+    for (const scene of place.scenes) if (scene.years.includes(year)) {
+      for (const item of scene.things || []) if (item.kind === 'touring car' && life.inTraffic(...item.at)) {
+        fail(`${here}: traffic passes through a car in ${scene.view}`);
+      }
+    }
     const names = new Map(players.list.map(p => [p, `${p.kind} ${p.index} of ${p.scene}`]));
     if (density === 1) { count.people += players.list.length; count.wagons += bustle.rigs.length; count.walkers += bustle.walkers.length; }
     const wagons = scenes.flatMap(s => life.photographed.get(s));
@@ -40,6 +46,7 @@ await withScripts(async load => {
     // `on` counts from the ground, so a change to the ground or to a floor leaves people in the air or up to their ankles in a step
     if (density === 1) {
       const placed = scenes.flatMap(view => { const s = place.scenes.find(q => q.view === view); return ['people', 'others', 'things'].flatMap(k => (s[k] || []).filter(o => o.on > 0 && !o.seated && (o.building || o.on < 3)).map(o => ({ view, o, benches: (s.things || []).filter(b => b !== o && b.kind === 'bench') }))); });
+      for (const q of placed) if (q.o.positions?.[year]) q.o = { ...q.o, at: q.o.positions[year] };
       const above = new Map(placed.map(q => [q, []]));
       for (const { geometry } of town.children) if (geometry?.index) {
         const { array: p } = geometry.attributes.position, { array: index } = geometry.index;
@@ -63,7 +70,15 @@ await withScripts(async load => {
     if (!same(drawn, state())) fail(`${here}: something moves without time passing`);
 
     /** Is this place inside a wagon or its team? */
-    const inWagon = (q, x, z) => { const a = x - q.x - q.dx * 3.7, b = z - q.z - q.dz * 3.7, idle = q.name === 'idle'; return Math.abs((idle ? x - q.x : a) * q.dx + (idle ? z - q.z : b) * q.dz) < (idle ? 5 : 9.6) && Math.abs(b * q.dx - a * q.dz) < 2.2; };
+    const inWagon = (q, x, z) => {
+      const a = x - q.x, b = z - q.z, along = a * q.dx + b * q.dz;
+      if (Math.abs(b * q.dx - a * q.dz) >= 2.2) return false;
+      // A saddle horse is centered on its mark. A buggy has one horse
+      // 6.4 feet ahead of the seat. Both are shorter than a farm team.
+      if (q.name === 'saddle') return Math.abs(along) < 4;
+      if (q.name === 'buggy') return along > -3.5 && along < 10.5;
+      return q.name === 'idle' ? Math.abs(along) < 5 : Math.abs(along - 3.7) < 9.6;
+    };
     const close = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
     let last = null;
     const watch = (hurry, crowded) => {
