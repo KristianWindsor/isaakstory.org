@@ -44,7 +44,8 @@
 
 .home header svg { position: absolute; }
 .home header picture { display: contents; }
-.home header img {
+/* The painting and the ship that previews.js sails across it print together */
+.crossing {
     position: relative;
     z-index: -1;
     margin-top: -11.85vw;
@@ -131,6 +132,29 @@
     margin-top: 22px;
     background: var(--rust);
     mask: var(--arrow) no-repeat center / contain;
+}
+
+/* What previews.js lays over a picture while the pointer rests on it. At rest each layer matches the picture. */
+/* The pictures let clicks through to the entry's link, which Firefox would otherwise paint below a positioned picture */
+.still { position: relative; pointer-events: none; }
+.preview { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.preview.live { display: block; }
+.preview.on { opacity: 1; transition-duration: .2s; }
+.still .preview:not(:has(video)) { transition: none; }
+.preview > * { position: absolute; }
+.still .preview > :not(.year) { inset: 0; width: 100%; height: 100%; }
+.preview .ship { transform-origin: 70% 90%; will-change: transform, opacity; }
+.preview .shore { inset: 0; width: 100%; height: 100%; }
+.preview .year {
+    left: 3.5%;
+    top: 4.5%;
+    padding: .05em .4em .1em;
+    font: clamp(17px, 1.9vw, 25px)/1.25 var(--display);
+    color: #2f2820;
+    background: #fbf7eee6;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px #4a2e1026;
+    font-variant-numeric: tabular-nums;
 }
 
 .home figcaption { color: #625d55; }
@@ -241,7 +265,7 @@
 @media (max-width: 1060px) {
     .home { --width: 86%; }
     .heading p { max-width: 75%; }
-    .home header img { margin-top: -10.8vw; }
+    .crossing { margin-top: -10.8vw; }
     .closing { grid-template-columns: 1.25fr 1fr; gap: 5.5%; }
     .closing p { font-size: 16px; }
     .signature { font-size: 17px; column-gap: 12px; }
@@ -253,7 +277,7 @@
     .heading p { max-width: min(90%, 28em); }
     .eyebrow { font-size: 10px; letter-spacing: .22em; }
     .home h1 { font-size: 10.1vw; margin: .22em auto .25em; }
-    .home header img { margin-top: -7.6vw; }
+    .crossing { margin-top: -7.6vw; }
     .entry, .entry:nth-child(even), .closing { grid-template-columns: 1fr; }
     .entry:nth-child(even) > :first-child { order: 0; }
     .entry { gap: 23px; padding-block: 36px; }
