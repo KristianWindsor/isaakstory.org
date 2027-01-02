@@ -1,10 +1,11 @@
-// Take the homepage's pictures of the 3D town, the 1880 map, the family tree and the border globe again, together with
-// the files that bring them to life under the pointer, so that each preview starts from its still picture.
+// Take the homepage's pictures of the 3D town, the journey globe, the 1880 map, the family tree and the border globe again,
+// together with
+// the files that bring them to life, so that each preview starts from its still picture.
 // See docs/homepage.md.
 //
-//   deno run --allow-all scripts/homepage-pictures.mjs [eureka] [dakota] [tree] [borders] [--url URL]
+//   deno run --allow-all scripts/homepage-pictures.mjs [eureka] [globe] [dakota] [tree] [borders] [--url URL]
 //
-// With no names it takes all four. URL is a running copy of this worktree's site, by default http://localhost:8000
+// With no names it takes all five. URL is a running copy of this worktree's site, by default http://localhost:8000
 // (see AGENTS.md). The files go straight into website/home and website/home/previews, so look at the diff afterwards.
 // It needs Chrome, which draws with the graphics card, and ImageMagick, cwebp and ffmpeg. CHROME names another browser.
 import { Buffer } from 'node:buffer';
@@ -15,7 +16,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-const PICTURES = ['eureka', 'dakota', 'tree', 'borders'];
+const PICTURES = ['eureka', 'globe', 'dakota', 'tree', 'borders'];
 const args = process.argv.slice(2), asked = [];
 let url = 'http://localhost:8000';
 for (let i = 0; i < args.length; i++) {
@@ -44,7 +45,7 @@ const sh = (command, ...rest) => {
 };
 
 // The site must serve this worktree's pages, or the pictures show another version.
-const pages = { eureka: 'eureka/js/photographs.js', dakota: 'dakota/js/main.js', tree: 'family-tree/js/scene.js', borders: 'borders/js/main.js' };
+const pages = { eureka: 'eureka/js/photographs.js', globe: 'globe/js/main.js', dakota: 'dakota/js/main.js', tree: 'family-tree/js/scene.js', borders: 'borders/js/main.js' };
 try {
   for (const name of wanted) {
     const answer = await fetch(`${url}/${pages[name]}`);
@@ -175,6 +176,39 @@ try {
       ['eureka-photo.webp', 'eureka-model.webp']);
   }
 
+  if (wanted.includes('globe')) {
+    // The Mosel's crossing as the journey globe plays it in a 600 × 450 window without its panel, a frame every 1/30 s of
+    // the page's clock. The film starts just past Southampton, 9.5 s after she sails from Bremerhaven, and ends off Cape
+    // Cod before the camera goes down into New York harbor. Its last half second fades into the half second before its
+    // first frame, so that it loops without a jump.
+    const first = 270, fade = 15, last = 575;
+    await open('/globe/#journey/europe', 600, 450, 1.6);
+    await until(`window.globe?.view && document.getElementById('next')`, 'Drawing the journey globe');
+    await sleep(6000);
+    // Without its header the globe fills the window
+    await hide('header, nav { display: none !important; } #panel, #strip, #zoom, #key, #credits, #chip, #loading, #map-year, #bar { visibility: hidden !important; }');
+    await run(`dispatchEvent(new Event('resize'))`);
+    await sleep(3000);
+    await run('__clock.freeze()');
+    await run(`document.getElementById('next').click()`);
+    const frames = join(work, 'globe');
+    mkdirSync(frames);
+    for (let i = 0; i <= last; i++) {
+      await run(`__clock.advance(${1000 / 30}); __drawn()`);
+      // Time for the relief and water of the places that come into view
+      await sleep(i < first ? 40 : 150);
+      if (i >= first) await shoot(join(frames, `${String(i).padStart(4, '0')}.png`));
+    }
+    webp(join(frames, `${String(first + fade).padStart(4, '0')}.png`), 'globe.webp', 78, '-sharp_yuv');
+    sh('ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', String(first + fade), '-i', join(frames, '%04d.png'),
+      '-framerate', '30', '-start_number', String(first), '-i', join(frames, '%04d.png'),
+      '-filter_complex', `[0]trim=end_frame=${last + 1 - first - fade},setpts=PTS-STARTPTS[a];[1]trim=end_frame=${fade},setpts=PTS-STARTPTS[b];` +
+        `[a][b]xfade=transition=fade:duration=${fade / 30}:offset=${(last + 1 - first - 2 * fade) / 30},fps=24,scale=720:540:flags=lanczos`,
+      '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '32', '-g', '240', '-pix_fmt', 'yuv420p', '-an', '-map_metadata', '-1',
+      '-movflags', '+faststart', file('previews/globe.mp4'));
+    console.log(`globe: ${((last + 1 - first - fade) / 30).toFixed(1)} s from Southampton toward New York`);
+  }
+
   if (wanted.includes('dakota')) {
     // The map in Compare with the panel closed, around the curtain: 1880 alone, today alone and the curtain alone
     await open('/dakota/', 1200, 800, 2);
@@ -261,7 +295,7 @@ try {
   }
 
   if (errors.length) console.error(`The pages reported errors:\n${[...new Set(errors)].slice(0, 5).join('\n')}`);
-  for (const [name, path] of [['eureka', 'eureka.webp'], ['dakota', 'dakota.webp'], ['tree', 'family-tree.webp'], ['borders', 'borders.webp']]) {
+  for (const [name, path] of [['eureka', 'eureka.webp'], ['globe', 'globe.webp'], ['dakota', 'dakota.webp'], ['tree', 'family-tree.webp'], ['borders', 'borders.webp']]) {
     if (!wanted.includes(name)) continue;
     const size = statSync(file(path)).size;
     console.log(`${path}: ${Math.round(size / 1000)} kB${size > 100000 ? ', over the 100 kB that a picture of the homepage may have' : ''}`);

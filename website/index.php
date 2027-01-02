@@ -329,8 +329,10 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <img src="/home/globe.webp" width="960" height="720" loading="lazy"
-                 alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            <figure class="still" data-film="<?= assetUrl('/home/previews/globe.mp4') ?>">
+                <img src="/home/globe.webp" width="960" height="720" loading="lazy"
+                     alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            </figure>
             <div>
                 <h2><a href="/globe/">From Prussia to Dakota</a></h2>
                 <p>Follow the family’s journey on a 3D globe. Cross the Atlantic with them

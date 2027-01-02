@@ -182,7 +182,7 @@ foreach (array_unique($previews[1]) as $address) {
     [, $headers] = get($address, 'Accept-Encoding: gzip');
     check(str_contains($headers, "Content-Type: $type") && (str_contains($headers, 'Content-Encoding: gzip') === ($type === 'text/javascript')), "$address is sent as the wrong kind of file");
 }
-foreach (['eureka', 'dakota', 'family-tree', 'borders'] as $still) {
+foreach (['eureka', 'globe', 'dakota', 'family-tree', 'borders'] as $still) {
     check(getimagesize("website/home/$still.webp")[0] === 960 && getimagesize("website/home/$still.webp")[1] === 720, "$still.webp should be 960 × 720, the size of its preview");
 }
 
