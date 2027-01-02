@@ -173,7 +173,7 @@
       "title": "Milk cans at the creamery",
       "year": 1898,
       "photo": "separator-creamery",
-      "text": "At the south end of Market, farmers lined up their wagons at the Eureka Separator Creamery. By October 1898 the map calls it closed, so the picture is older.",
+      "text": "At the south end of Market, farmers lined up their wagons at the Eureka Separator Creamery. By October 1898 it was no longer working, so the picture is older.",
       "try": "What did the farmers bring in their wagons?",
       "found": "Milk. Look for the tall cans standing in the wagon boxes.",
       "ring": [0.5, 0.46, 0.33, 0.2],

@@ -100,7 +100,7 @@
       "title": "Mitschrich & Marcks", "date": "Undated photograph", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-collection-agency.jpg", "size": [3607, 2494], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-agency",
       "alt": "A man in a cap and vest stands in the doorway of two joined two-storey shops under a sign reading Mitschrich & Marcks and the painted words Eureka Collection Agency.",
-      "text": "Two joined fronts on Main, just east of the German Bank, photographed from across the street. They stand beside the bank in the crowd photograph too. Match the sign board, the painted lettering and the two doors. In 1898 the map calls the west half an office and the east half a dwelling, and in 1904 the east half is a jeweler’s. We don’t know who the man in the doorway was.",
+      "text": "Two joined fronts on Main, two doors east of the German Bank, photographed from across the street. They are in the crowd photograph too, left of the bank. Match the sign board, the painted lettering and the two doors. In 1898 the map calls the west half an office and the east half a dwelling, and in 1904 the east half is a jeweler’s. We don’t know who the man in the doorway was.",
       "position": [463.25, -45.35, 5.0], "bearing": 180, "pitch": 0, "roll": -0.02, "fov": 14.42, "center": 0.5, "shift": 0.783
     },
     {
@@ -134,7 +134,7 @@
       "title": "Market Street, looking north", "date": "1920s", "match": "Camera matched to the map",
       "src": "/img/photos/1920s-eureka-market-street-north.jpg", "size": [820, 490], "credit": "McPherson County photo library · card 90444", "source": "county-market-north",
       "alt": "A dirt street with a lamp standard in the middle, shop fronts along the left, large trees and houses at the right and a grain elevator at the far end.",
-      "text": "Looking up Market from Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The card is from the same series as the one of the bank and drugstore. The elevator stands a little farther right on the card than on the 1921 map.",
+      "text": "Looking up Market from Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The elevator stands a little farther right on the card than on the 1921 map.",
       "position": [369.22, 408, 4.5], "bearing": 0.08, "pitch": 2.51, "roll": 0, "fov": 34.97, "center": 0.5, "shift": 0.5
     },
     {
@@ -215,7 +215,7 @@
       "title": "The Eureka Separator Creamery", "date": "Before October 1898", "match": "Building identified",
       "src": "/img/photos/eureka-separator-creamery.jpg", "size": [968, 675], "credit": "Lillian Mehlhaff album, p. 11 · Eureka Pioneer Museum · JSTOR", "source": "mehlhaff-11",
       "alt": "Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front.",
-      "text": "The creamery at the south end of Market, busy with farmers’ wagons and milk cans. By October 1898 the map calls it not in operation, so the photograph is older. The building and its stack are certain. The camera’s place is estimated from the layout, because the print is worn and the land around the creamery changed. Match the tall front with its name and the lower wing beside it.",
+      "text": "The creamery at the south end of Market, busy with farmers’ wagons and milk cans. By October 1898 the map calls it not in operation, so the photograph is older. The building and its stack are certain. The camera’s place is estimated, because no position fits both the creamery and the houses beside it on the map of 1898. Match the tall front with its name and the lower wing beside it.",
       "position": [81.5, 1234, 16], "bearing": 120, "pitch": -4, "roll": 0, "fov": 30, "center": 0.5, "shift": 0.5,
       "print": [0.068, 0.0, 0.85, 0.84]
     },
