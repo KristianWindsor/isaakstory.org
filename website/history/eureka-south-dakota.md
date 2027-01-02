@@ -54,6 +54,10 @@ Eureka’s population stood at 961 in both 1900 and 1910. By 1920 it had grown t
 
 ## Town life
 
+![Seen from a roof, hundreds of people and a band fill the crossing of two dirt streets in front of a frame bank, a pair of two-storey shops and a meat market](../img/photos/1890s-eureka-crowd-at-the-german-bank.jpg)
+
+*A crowd at Main and Market in the mid-1890s, seen from the roof of the Knickerbocker Hotel. Ink on the mount names the law office of Herreid, Williams and Williamson, Mitschrich and Marcks, the [German Bank](first-national-bank-eureka.md) and Worthy’s meat market. Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199196). [In the 3D model](/eureka/#1898/photo/crowd).*
+
 Eureka became a city in 1892 and wanted to be the county seat as well. It offered McPherson County its new city hall for a dollar a year, but Leola kept the courthouse by four votes. According to a rumor, Leola’s supporters had driven a sled to the village of Hillsview and told the voters there that the election was off because of the snow.[^courthouse]
 
 In a town built of wood, the great fear was fire. From 1893 every business had to keep barrels of water at hand. A windmill filled a wooden tank on a seventy-foot tower. When the alarm rang, the first person to bring a team of horses for the hose cart earned five dollars, and the second $2.50. In January 1914 the tank itself burned down.[^fire]
@@ -61,6 +65,10 @@ In a town built of wood, the great fear was fire. From 1893 every business had t
 ![Firemen with wheeled hose reels and a team of horses stand below a wooden water tower and a windmill](../../research/sources/dakota/img/eureka-1887-1937/p033-pioneer-fire-department.jpg)
 
 *The [volunteer fire department on Main Street](/eureka/#1898/photo/firemen) in 1896. [Eureka 1887–1937](../../research/sources/dakota/img/eureka-1887-1937/p033-pioneer-fire-department.jpg), p. 33.*
+
+![A wooden tank on a tall braced trestle with a walkway round its foot, a windmill and a small house beside it](../img/photos/1900s-eureka-water-tank.jpg)
+
+*The tank about 1910, looking west along Main, with the windmill and its pump house. Photograph postcard signed PH, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199077). [In the 3D model](/eureka/#1913/photo/water-tank).*
 
 Eureka’s first telephone exchange was in [Parkhurst’s restaurant](siberian-restaurant.md) on Market Street. A line along the railroad connected Eureka with Roscoe. In 1900 the telephone office moved to City Hall.[^telephone]
 

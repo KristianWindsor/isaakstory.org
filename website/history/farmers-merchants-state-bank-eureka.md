@@ -27,6 +27,10 @@ It grew slowly at first, with $64,610 in deposits after two years against the Ge
 
 The bank built its home in the spring of 1907, during the same building boom that produced the German Bank’s new corner block.[^building] It stood on the west side of Market Street north of Main, where Jim Johnson’s restaurant had once been.[^restaurant] The brick building was one story tall, about 41 feet wide and 55 feet deep. Three arches crossed the front, with the entrance recessed behind the middle one. The bank and its vault occupied the south half and an office the north. In 1913 there was a printing shop in the basement,[^map-1913][^arches] where the American Legion later held its meetings.[^legion]
 
+![A wide dirt street with a belfry over a two-storey frame building at the left and brick fronts with round arches at the right](../img/photos/1910s-eureka-market-street-south.jpg)
+
+*Market Street looking south about 1913. The bank’s arches are at the right, with the Bazaar beyond them and the bell of City Hall over the fire hall at the left. [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg). [In the 3D model](/eureka/#1913/photo/market-south).*
+
 ## Schamber years
 
 Philip Schamber came to Eureka in 1889 to sell hardware and machinery with his father and brothers. He was postmaster from 1901 to 1913 and became president of the bank in 1914.[^schamber] John Doering was his vice president, followed in 1921 by John Liedle.[^directory] In June 1920 Schamber’s daughter Lorchen married R. H. Isaak, Solomon’s son.[^lorchen]
