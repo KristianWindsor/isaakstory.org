@@ -21,19 +21,19 @@ places:
 
 # Georg Roloff (c. 1797–1881)
 
-Last researched 2027-01-01.
+Last researched 2027-01-02.
 
-Georg Roloff of farm 21 in Kulm was the second husband of [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) and so the stepfather of [Christian Isaak](christian-isaak-1821.md). The indexes show **four marriages and at least eighteen children between 1825 and 1862**. His wives were Anna Dorothea Lengner, Anna Elisabeth Thum, Karoline Schimke and the widow Dorothea Marks. He died at Kulm on 3 May 1881, aged 84.[^births][^marr][^fourth][^death]
+Georg Roloff of farm 21 in Kulm was the second husband of [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) and so the stepfather of [Christian Isaak](christian-isaak-1821.md). The indexes show **four marriages and at least nineteen children between 1825 and 1862**. His wives were Anna Dorothea Lengner, Anna Elisabeth Thum, Karoline Schimke and the widow Dorothea Marks. He died at Kulm on 3 May 1881, aged 84.[^births][^marr][^fourth][^death]
 
 **The biggest uncertainty** is whether all of this is one man. Three records put his birth about 1796–97, and the marriage of 1837 puts it six years later. See [one Georg or two](#one-georg-or-two).
 
-**Resume here.** Read page **176** of the Kulm family book, film **1768288/1**, house 21, for Georg's full birth date, parents and wives. It is the page cited for him in Wahl's index, and the same number appears with his third wife's death in 1864.[^wahl][^schimke] Then page 21 of the earlier book, which holds births from both the [Isaak and Roloff families](#a-shared-page-with-christian-isaak).
+**Resume here.** Read page **176** of the Kulm family book, film **1768288/1**, Wahl’s **frame 181**, house 21, for Georg's full birth date, parents and wives. It is the page cited for him in Wahl's index, and the same number appears with his third wife's death in 1864.[^wahl][^schimke] Then page 21 of the earlier book, which holds births from both the [Isaak and Roloff families](#a-shared-page-with-christian-isaak).
 
 ## Origins and farm
 
 His death entry gives **Poland** and an age of 84 years and 2 months, for a birth around March 1797.[^death] The marriage of 1837 also gives Poland and names his late father **Johann**.[^marr] A list of the founders' origins in Kulm's community history has *Roloff from Parlin*.[^origin] I haven't identified it securely.
 
-David Treichel's list of the first farmholders has *21. Georg Roloff* and *13. Christian Roloff*.[^farms] Our Georg was about nineteen or twenty when it was drawn up. A single man of that age might hold a farm, as Karl Isaak did at no. 93 at about the same age. An older Georg is also possible. The house number stayed with the family. Wahl places Georg (1797) and five younger Roloffs there: Karl (1825), Samuel (1832), Adam (1837), August (1841) and Johann (1859). All but August match children indexed to Georg by year and name.[^wahl]
+David Treichel's list of the first farmholders has *21. Georg Roloff* and *13. Christian Roloff*.[^farms] Our Georg was about nineteen or twenty when it was drawn up. A single man of that age might hold a farm, as Karl Isaak did at no. 93 at about the same age. An older Georg is also possible. The house number stayed with the family. Wahl places Georg (1797) and five younger Roloffs there: Karl (1825), Samuel (1832), Adam (1837), August (1841) and Johann (1859). All but August match children indexed to Georg by year and name. The August born in 1840 is a year out. See [his mother](#augusts-mother).[^wahl]
 
 The indexes of his first children say **Tarutino**, and the marriage index of 1831 says the groom came *from Tarutino*. If he held no. 21 from the start he may have lived there for a while with his wife's family, or another man may have held the farm first.[^births][^widow]
 
@@ -51,7 +51,9 @@ Married at Kulm on 18 October 1831. Children: Samuel (11 December 1832), Johann 
 
 ### 3. Karoline Schimke
 
-Married at Tarutino on **30 September 1837**, seven weeks after Anna Elisabeth's death. The bride was 18, daughter of Friedrich Schimke. The groom was a widower of 34, born in Poland, son of the late Johann.[^marr] Indexed children: Wilhelmine (1839, died at thirteen days), Wilhelmine (1841), Justina (1844–45), Karoline (died 1849 aged three), Rosina (1848), Louise (1850, died at three weeks), Daniel (1851–52), Friederika (1853), Henrietta (1855), Julianna (1857), Johann (1859) and Rebecka (1862).[^births][^kdeaths] She died on 26 June 1864, aged 48 according to the index.[^schimke] At 18 in 1837 she would have been about 45.
+Married at Tarutino on **30 September 1837**, seven weeks after Anna Elisabeth's death. The bride was 18, daughter of Friedrich Schimke. The groom was a widower of 34, born in Poland, son of the late Johann.[^marr] Indexed children: Wilhelmine (1839, died at about two weeks), [August (1840)](#augusts-mother), Wilhelmine (1841), Justina (1844–45), Karoline (11 January 1846 – 25 October 1849), Rosina (1848), Louise (1850, died at three weeks), Daniel (1851–52), Friederika (1853), Henrietta (1855), Julianna (1857), Johann (1859) and Rebecka (1862).[^births][^kdeaths] She died on 26 June 1864, aged 48 according to the index.[^schimke] At 18 in 1837 she would have been about 45.
+
+**Wilhelmine’s age.** The index gives thirteen days at death. The dates 23 March and 6 April 1839 are fourteen days apart, so use about two weeks.[^births][^kdeaths]
 
 Rosine, 16, daughter of Georg, married Johann Hoenke on 3 December 1865. She is probably the Rosina Henke, née Roloff, who died at Kulm on 5 January 1882, aged 32 years 10 months.[^daughters]
 
@@ -63,7 +65,12 @@ Marks was her name as a widow. **Dorothea Stelter**, who married Georg Marks at 
 
 ### August's mother
 
-An August Roloff was born at Kulm on 18 February 1840 to a Georg and **Rosine Schulz**, between two of Karoline Schimke's children.[^births] BSGR's index of the 1840s enters the mother as Karoline Schimke and notes “recorded as Rosina Schulz - clerk error?” That is the indexer's judgment, not the register's. Wahl puts an August born in 1841 at house 21.[^wahl] Check the mother's name in the original.
+**August belongs with Georg and Karoline.** He brings the working count from eighteen to nineteen (3 + 3 + 13). The 18 February 1840 birth names Georg as father. The difficulty is the mother. The local book index has Rosine Schulz for him **and for Ludwig Redel, born the next day**. In the consistory return these are consecutive entries, nos. 9 and 10 on p. 62. The second index gives Karoline Schimke for August but explicitly flags that as a proposed correction. Both versions transmit the problem. They cannot count as independent witnesses to a correction.[^pair]
+
+- Johann Redel had children with Rosine Schulz in 1835, 1837, 1840, 1843 and 1846. Georg and Karoline had girls both named Wilhelmine on 23 March 1839 and 25 October 1841, either side of August. Both intervals fit. The repeated mother in consecutive entries is most easily explained by a copying error. August’s three sponsors differ from Ludwig’s.[^pair][^births]
+- **A second link.** Wahl indexes Georg (1797) and August (1841) together at house 21, p. 176, frame 181. Karoline’s death on 26 June 1864 has the note *pb 176*. So does the birth on 14 August of Justine, daughter of August Roloff and Friederike Justawitz. Their marriage was on 4 April 1863. The other August, husband of Louise Mueller, had daughters on *PB 13* in 1861 and 1862, then a son on *pb 175* in 1863. Wahl lists another August at house 13, p. 175, alongside a Christian of house 13 on p. 177. The earlier Kulm birth for Christian’s August is 26 July 1837, also a year off Wahl’s 1836. The page numbers and wives separate the two households better than the bare years.[^wahl][^schimke][^august][^tarmarr]
+
+The remaining risk is a second Georg or a real change of mother. Check the register for August’s exact birth and relationship and the original entries on both sides of no. 9 for ditto marks or corrections. The article counts him with Karoline. Both index readings are preserved in the parish table.
 
 ## One Georg or two
 
@@ -121,6 +128,8 @@ All four agree with the readings above.
 
 **The first wife's death, stated plainly in the article.** The early-deaths index has "Rohlof, Anna Dorothea · 19 Jul 1831 · Tarutino · 31y." The article now gives this as her death without "probably." For: Georg's Tarutino children of 1825–1830 have (Anna) Dorothea Lengner as their mother, she died where they lived, at an age that fits a mother of young children, and in October Georg married as a widower "from Tarutino." He was widowed between January 1830 and October 1831, and the index has no other Roloff woman of that age dying at Tarutino in those years. The others are Dorothea, 67, on 13 July 1831, and Anna Karoline, with no age, on 16 March 1831.[^otherroloffs] Against: two other Roloff couples had married at Tarutino, Carl Roloff and Dorothea Fitz on 6 July 1824 and Karl Ludwig Roloff and Renate Manske in 1825, and a Christian Rohlof, 3, died there on 7 April 1831.[^otherroloffs] The woman of 19 July could be Carl's wife, but then the death of Georg's wife would be missing from the index. Georg's page in the family book, p. 176, would settle it.
 
+**An earlier Dorothea, checked 2 January 2027.** Carl’s wedding to Dorothea Fitz on 6 July 1824 fell between the deaths of Anna Karoline Roloff, 19, on 29 April 1824 and Anna Dorothea Roloff, 19, on 18 January 1825. Karl Ludwig married Renate Manske on 29 March 1825. The first and last events might belong to the Karl who had a daughter with Karoline Schroeder in April 1824, but the marriages do not say so. There is a plausible earlier death for Fitz and no indexed birth to Roloff and Fitz in the early list. Georg and Dorothea had another child in 1830, excluding the 1825 death for her. The 1831 identification still stands.[^earlywives][^births]
+
 **Two leads from the mayors' lists.** The *Kulm Community Homeland Book* lists the village mayors. **Friedrich Schimke** was *Schulz* in 1822–26 and 1831–35, and again (perhaps a son) in 1862–64. **Karl Roloff** was *Schulz* in 1870–71 and *Oberschulz* in 1873–79.[^mayors] If the first Friedrich is Karoline's father, Georg's third marriage joined him to a former mayor's family. If the Karl of the 1870s is Georg's eldest son, born in 1825, he would have been in his late forties. Neither identification is made here; both names are common at Kulm.
 
 ## Source inventory
@@ -129,11 +138,13 @@ All four agree with the readings above.
 |---|---|---|---|
 | Drefs and collaborators, Odessa files[^births][^marr][^death] | Marriages, children, death | Index readings. No republication | Odessa Digital Library |
 | [Kulm parish records table](../../sources/bessarabia/kulm-parish-records-1824-1885.md) | Sponsors | Kulm only | Repository |
-| Wahl, Bessarabian Index[^wahl] | House 21, book page 176, birth year | Year only | Odessa Digital Library |
+| Wahl, Bessarabian Index[^wahl] | Houses, pages and frames for both Augusts | Year only | Odessa Digital Library |
+| BSGR birth and marriage indexes[^pair][^earlywives] | Adjacent births, dates of the two Karl marriages | Editorial correction to August’s mother | PDFs, pages below |
 | [First farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md)[^farms] | No. 21 | Printed in 1932 from an older list | Repository |
 
 ## Search notes and open questions
 
+- **2 January 2027.** Rechecked the early Tarutino names, Kulm births under Rolof, Rohloff, Roloff and Rolloff, the Redel and Roedel households, PB references in the 1860s, and Wahl’s Kulm rows. Drefs’s 1845 death of Justina gives 14 days. The BSGR age of one year three months fits the birth on 20 May 1844. Retain the years only.[^justina] No identifiable portrait of Georg surfaced under Georg Roloff or Rohloff, Kulm, Bessarabia or Bessarabien, 1797–1881. The family register image was unavailable.
 - Daniel's biography has been read and [transcribed in full](../../sources/dakota/daniel-roloff-wpa-pioneer-biography-1938.md). It names no Roloff relative in Dakota. He had three sisters and a brother. Next, his land entry in section 26, T132 R67, and the 1916 marriage record of Reinhold and Emma for the groom's parents.
 - Read all 1,350 Tarutino marriages of 1850–64 and 1867–69 under Roloff and Rohloff, as groom and bride. Beside those above, the grooms are Christian with Christine Schoelske (1852), Samuel with Louise Schaeppe (1855) and Caroline Lobe (1857), August with Louise Mueller (1860) and Friederike Justawitz (1863), Adam with Caroline Fischer (1861), and August with **Caroline Roloff** (7 November 1869). The brides are Justine (Johann Krause, 1851), Julianne (Samuel Sucko, 1855), Henriette (Christoph Krausse, 1858), Wilhelmina (Martin Marks, 1859) and Julianne (Friedrich Flegel, 1859). None gives parents.[^tarmarr] BSGR's other list, for 1841–1900, does. It has Georg's own marriage of 1865 and those of Christine and Rosine.[^fourth][^daughters]
 - Searched on 28 December 2026 under Roloff, Rolloff, Rolof, Rollof, Rohlof and Rohloff, 1815–85.
@@ -172,3 +183,7 @@ All four agree with the readings above.
 [^kroll]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Kroll, 1884093/2 p. 86 no. 73, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Roloff, Daniel, 1884093/2 p. 83 no. 68, also in the [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), and [marriages 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bess188m.txt), Roloff–Radke, 1897593/1 p. 436 no. 71.
 [^selcho]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Roloff, Wilhelmine, 1884091 p. 418 no. 20, and Isaak, Wilhelmine, p. 417 no. 14.
 [^mayors]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), lists of the men who served as mayor, nos. 5, 8, 19 and 23, and under the title Oberschulz, no. 2.
+[^pair]: Black Sea German Research, [Kulm births 1824–43, pp. 33–34](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf#page=33), film 1766535-2 p. 268, Redel and Roloff, and [Kulm births 1840s, p. 8](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=8), 828-14/25, image 11, entries 9–10. [Local table](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Redel, Roedel, Roloff and Rohloff. Drefs, [1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), film 1883190/4 p. 62 and Carolina Rohloff, 1882638/1 p. 26 no. 2.
+[^august]: Drefs, [1860s births](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Culm, Roloff, Marie (1884094/2 p. 35 no. 6), Wilhelmine (1884095/3 p. 329 no. 44), Daniel (1884099/3 p. 357 no. 63), Justine (1884124/2 p. 373 no. 45). Compare [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), August of 1837 and daughters of August, and the 1863 marriage, 828-14/131, image 46 no. 13.
+[^earlywives]: Drefs, [early deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Tarutino, film 1768270-3 pp. 11 and 16. BSGR, [Tarutino marriages 1824–32, p. 3](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-1824-1832.pdf#page=3), film 1766535-2 pp. 3 and 7. Drefs has only the year of the second wedding.
+[^justina]: [Drefs, deaths 1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xd.txt), 1882636/2 p. 57 no. 12, compared with [Kulm records](../../sources/bessarabia/kulm-parish-records-1824-1885.md), deaths 828-14/44 no. 12 and births, Rolloff, film 1766537-5 p. 96.

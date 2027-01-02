@@ -5,12 +5,12 @@ aliases: Georg Rolloff; Georg Rolof
 facts:
   Born: About March 1797, Poland[^death]
   Died: May 3, 1881, Kulm, Bessarabia[^death]
-  Spouses: Anna Dorothea Lengner; "[Anna Elisabeth Thum](anna-elisabeth-thum-1799.md), m. 1831"; Karoline Schimke, m. 1837; Dorothea Marks, m. 1865
+  Spouses: Anna Dorothea Lengner; [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md), m. 1831; Karoline Schimke, m. 1837; Dorothea Marks, m. 1865
   Farm: No. 21, Kulm[^farms]
 ---
 # Georg Roloff
 
-Georg Roloff (c. 1797–1881) was one of the first farmers of [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. He married four times and had at least eighteen children. His second wife, [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md), was the widow of [Johann Michael Isaak](johann-michael-isaak-1794.md), and her son [Christian Isaak](christian-isaak-1821.md) grew up in Georg's household.[^widow][^households]
+Georg Roloff (c. 1797–1881) was one of the first farmers of [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. He married four times and had at least nineteen children. His second wife, [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md), was the widow of [Johann Michael Isaak](johann-michael-isaak-1794.md), and her son [Christian Isaak](christian-isaak-1821.md) grew up in Georg's household.[^widow][^households][^august]
 
 ## Origins
 
@@ -22,11 +22,11 @@ In the 1820s Georg lived in [Tarutino](tarutino-bessarabia.md), about six miles 
 
 On October 18, 1831, Georg married Anna Elisabeth Thum at Kulm. Both were widowed. Her first husband, Johann Michael Isaak, had died that summer, leaving her with four sons.[^widow][^thum] Georg and Anna Elisabeth had three sons of their own: Samuel in 1832, Johann Friedrich in 1835 and Georg Adam in 1837. Anna Elisabeth died on August 9, 1837, four months after the youngest was born.[^births][^thum]
 
-Her son Christian, ten at the time of the marriage, grew up in his stepfather's household. The censuses of 1835 and 1850 list the Roloffs and the Isaaks under a single household number.[^households]
+Christian was ten when his mother married Georg. In both 1835 and 1850 the Roloffs and Isaaks shared a household number.[^households] Christian’s son [Gottlieb](gottlieb-isaak-1860.md), born in 1860, and Georg’s youngest daughter Rebecka, born in 1862, were both entered on page 21 of the village family register.[^page]
 
 ## Karoline Schimke and Dorothea Marks
 
-Seven weeks after Anna Elisabeth's death, on September 30, 1837, Georg married Karoline Schimke, the eighteen-year-old daughter of Friedrich Schimke, at Tarutino.[^marr] They had twelve children between 1839 and 1862. Several died young.[^births] Karoline died on June 26, 1864.[^schimke]
+Seven weeks after Anna Elisabeth's death, on September 30, 1837, Georg married Karoline Schimke, the eighteen-year-old daughter of Friedrich Schimke, at Tarutino.[^marr] They had thirteen children between 1839 and 1862. Their first daughter, Wilhelmine, died at about two weeks. Their son August was born in 1840. In 1841 they named a second daughter Wilhelmine.[^births][^august][^infant] Karoline died on June 26, 1864.[^schimke]
 
 On December 19, 1865, at 69, Georg married a widow of 61, Dorothea Marks, at Kulm.[^fourth] He died at Kulm on May 3, 1881, aged 84 years and two months.[^death]
 
@@ -43,3 +43,6 @@ On December 19, 1865, at 69, Georg married a widow of 61, Dorothea Marks, at Kul
 [^households]: Germans from Russia Heritage Society, census surname indexes for Kulm, [1835](https://www.grhs.org/store/census-d/kulm35.html) and [1850](https://www.grhs.org/store/census-d/kulm50.html). · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#a-shared-page-with-christian-isaak)
 [^schimke]: Drefs, [Bessarabian deaths, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Odessa Digital Library, “Roloff, Caroline,” June 26, 1864.
 [^fourth]: Black Sea German Research, [*Tarutino, Bessarabia Marriages 1841–1900*](https://www.blackseagr.org/pdfs/st-petes/tarutino%20marriages%201841-1900.pdf#page=50), p. 50, Roloff and Marks, Kulm, December 19, 1865, “both widowed.”
+[^august]: Black Sea German Research, [Kulm births, 1840s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=8), p. 8, August Roloff and Ludwig Roedel, nos. 9–10. Dale Wahl, [Bessarabian Index, part 2](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), Kulm, house 21, p. 176. · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#augusts-mother)
+[^infant]: Black Sea German Research, [Kulm deaths, 1830s](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf), April 6, 1839, no. 14. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
+[^page]: Drefs, [Bessarabian births, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Culm, Gottlieb Isaak, film 1884080/1, p. 359, no. 42, and Rebecka Roloff, film 1884095/3, p. 329, no. 43. · [Research notes](../../research/dossiers/people/georg-roloff-1797.md#a-shared-page-with-christian-isaak)

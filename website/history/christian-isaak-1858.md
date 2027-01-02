@@ -4,11 +4,11 @@ aliases: Christian Isaack; Christian Isaac
 facts:
   Parents: "[August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md)"
   Spouse: Katharina Weisz, m. 1881
-  Children: 9
+  Children: 10, nine living in 1910[^c1910]
 ---
 # Christian Isaak
 
-Christian Isaak (1858–1911) was a farmer from [Dennewitz](dennewitz-bessarabia.md) in Bessarabia who homesteaded southwest of [Parkston](parkston-south-dakota.md), South Dakota, beside his father and brothers. He moved to Louisiana for a time for his health and died in North Dakota, where two of his sons had settled. His son [Gottlieb](gottlieb-isaak-1883.md) later served in both houses of the North Dakota legislature.[^chart][^patents][^c1910]
+Christian Isaak (1858–1911) was a farmer from [Dennewitz](dennewitz-bessarabia.md) in Bessarabia who homesteaded southwest of [Parkston](parkston-south-dakota.md), South Dakota, beside his father and brothers. He later lived in Louisiana and then in Mercer County, North Dakota, near two of his sons. His son [Gottlieb](gottlieb-isaak-1883.md) served in both houses of the North Dakota legislature.[^chart][^patents][^c1910]
 
 ## Early life
 
@@ -16,13 +16,17 @@ Christian was born in Dennewitz on February 8, 1858, by the Julian calendar then
 
 ## The homestead
 
-In June 1880 Christian, 22 and single, still lived in his parents' house but had already taken up a homestead.[^census1880] Four quarter sections of the family's land met at one corner in Township 99 North, Range 61 West. His father held the southeast quarter of section 28, his brothers John and Fred the quarters to the north, and Christian the southwest quarter of section 27. In September 1885 he and his father gave notice that they were ready to prove up their claims, and Christian received the patent for his 160 acres in 1888. Two years later he gained title to a second quarter, in section 34, under the timber culture law, which granted land to settlers who planted trees on it.[^notice][^patents][^farm]
+In June 1880 Christian, 22 and single, still lived in his parents' house but had already taken up a homestead.[^census1880] Four quarter sections of the family's land met at one corner in Township 99 North, Range 61 West. His father held the southeast quarter of section 28, his brothers John and Fred the quarters to the north, and Christian the southwest quarter of section 27.[^patents][^farm]
 
-In 1881 Christian married Katharina Weisz, who had been born in Russia on October 19, 1861.[^chart][^family][^cem] They had nine children: Gottlieb, Gotthilf, Lydia, Jacob, Pauline, Emanuel, Helen, Theresa and Dorothy.[^family][^c1910]
+In 1881 Christian married Katharina Weisz, who had been born in Russia on October 19, 1861.[^chart][^family][^cem] Four years later he and his father gave notice that they were ready to prove up their claims.[^notice]
+
+In August 1886 the township elected Christian and Frank Harding as constables. His brother Fred and Daniel Gross became overseers of highways.[^office] Christian received the patent for his 160 acres in 1888. Two years later he gained title to a second quarter, in section 34, under the timber culture law, which granted land to settlers who planted trees on it.[^patents]
+
+Nine of Christian and Katharina’s ten children were living in 1910. They were [Dorothy](https://ndgenweb.com/mercer/Isaak/DorothyIsaakhistory.htm), Gottlieb, Theresa, Gotthilf, Lydia, Jacob, Pauline, Emanuel and Helen.[^family][^c1910][^chart]
 
 ## Louisiana and North Dakota
 
-Poor health later took Christian and his family to Louisiana for a time.[^chart] By 1910 they were in Mercer County, North Dakota, where his sons Gottlieb and Gotthilf had settled. Four of the children still lived with Christian and Katharina.[^c1910] The family's place was six miles northwest of Golden Valley.[^chart]
+Poor health took Christian to Louisiana for a time.[^chart] By May 1910 he and Katharina were farming six miles northwest of Golden Valley, North Dakota. Jacob, Pauline and Emanuel worked on the farm. Helen, the youngest, was nine. Their sister Dorothy headed a household of her own in the same township, as did their brothers Gotthilf and Gottlieb.[^chart][^c1910][^dorothy]
 
 Christian died in February 1911, a few days before his fifty-third birthday. Katharina died five weeks later, on March 21. Both were buried in St. Paul's cemetery at Dodge.[^cem][^chart] Their sons Jacob and Emanuel became merchants in Golden Valley, and Gotthilf farmed north of the town.[^chart]
 
@@ -36,5 +40,7 @@ Christian died in February 1911, a few days before his fifty-third birthday. Kat
 [^notice]: “Notice for Publication,” [*Dakota City Advance*](https://parkstonsd.historyarchives.online/viewer?fn=dakota_city_advance_usa_south_dakota_dakota_city_18850918_english_8&df=1&dt=10&cid=3064), September 18, 1885, p. 8. · [Transcription](../../research/sources/dakota/newspapers/isaak-dakota-city-parkston-extracts-1885-1888.md)
 [^farm]: General Land Office, Yankton, [homestead 3939](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8822396825677116214), August Isaak, August 3, 1888, section 28. · [Research notes](../../research/dossiers/people/august-isaak-1833.md#the-farm-southwest-of-parkston)
 [^family]: Betty Perkins, [“Christian Isaak family history”](https://ndgenweb.com/mercer/Isaak/ChristianIsaakhistory.htm), Mercer County NDGenWeb.
-[^c1910]: Marilyn Simpson, [Mercer County, 1910 census](https://www.odessa3.org/collections/census/link/mercer10.txt), Odessa Digital Library, pp. 339A–B, Christian, Gotthilf and Gottlieb “Isaac.”
+[^c1910]: U.S. census, 1910, Mercer County, North Dakota, district 105, [sheet 12A](https://archive.org/details/13thcensus1910po1144unit/page/n685/mode/1up), lines 11–19, and [12B](https://archive.org/details/13thcensus1910po1144unit/page/n686/mode/1up), lines 89–91. · [Transcription](../../research/sources/dakota/isaak-households-mercer-county-1910.md) · [Research notes](../../research/dossiers/people/christian-isaak-1858.md#ten-births-and-nine-surviving-children)
 [^cem]: [Mercer County cemetery index, I–J](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Dodge St. Paul's, Christian Isaak and Katharina (Weisz) Isaak.
+[^office]: [*Parkston Advance*](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_18860820_english_1&df=1&dt=10&cid=3064), August 20, 1886, p. 1, township election. · [Search extract](../../research/sources/dakota/newspapers/isaak-dakota-city-parkston-extracts-1885-1888.md#parkston-advance-20-august-1886-p-1)
+[^dorothy]: Betty Perkins, [Dorothy Isaak](https://ndgenweb.com/mercer/Isaak/DorothyIsaakhistory.htm), Mercer County NDGenWeb, portrait and family identification.

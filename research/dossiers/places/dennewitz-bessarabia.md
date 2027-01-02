@@ -29,13 +29,13 @@ dates:
 
 # Dennewitz, Bessarabia
 
-Last researched 2027-01-01.
+Last researched 2027-01-02.
 
-**Dennewitz was founded in 1834 by landless families from the older colonies, and Johann Isaak's branch of the family lived there from 1835 until the resettlement of 1940.** Johann and Luise Mueller had moved from Tarutino by December 1835. Their sons Johann and Christian raised families there, and August had his first eight children there before leaving for the Kuban in 1868. Granddaughters married into Dennewitz families, and their children were among the village's Germans resettled in October 1940.[^kurz][^births30][^koblenz][^august]
+**Dennewitz was founded in 1834 by landless families from the older colonies, and Johann Isaak's branch of the family lived there from 1835 until the resettlement of 1940.** Schill lists Johann Isak of Kulm among later arrivals. Johann and Luise Mueller were in Tarutino in 1833 and in Dennewitz by December 1835.[^schill] Their sons Johann and Christian raised families there, and August had his first eight children there before leaving for the Kuban in 1868. Granddaughters married into Dennewitz families, and their children were among the village's Germans resettled in October 1940.[^kurz][^births30][^koblenz][^august]
 
-**Biggest uncertainty.** Whether Johann's family was among the fifteen founding families or came in the second year. The first Isaak record in the village is Justina's birth on 30 December 1835.[^births30] The founders came from Alt-Posttal, Wittenberg and Kulm, or from Tarutino, Kulm, Beresina and Wittenberg, depending on the source.[^wp][^bessde]
+**Biggest uncertainty.** What killed three of Johann’s sons in September and October 1852? Neither village history identifies the cause.[^almanac][^schill][^deaths]
 
-**Resume here.** Read Emil Schill's centennial history, *Dennewitz 1834–1984* (Konrad translation, [BSGR PDF](https://www.blackseagr.org/pdfs/konrad/Dennewitz%20-1834-1984.pdf)), and the 1936 almanac history ([BSGR PDF](https://blackseagr.org/pdfs/konrad/History-Dennewitz.pdf)). BSGR refuses scripts, so Kristian would have to download them. They may list the founding families and give the epidemic, if any, behind the three Isaak deaths of autumn 1852.
+**Resume here.** Check for causes in the Alt Elft death return, film 1883185/1, pp. 231–233, especially nos. 12–15. For the arrival year compare Johann’s entries in the Dennewitz family books (1766617-1 p. 127 and 1768318-1 p. 56) with Schill’s list.[^deaths][^familybook]
 
 [Founding](#founding-and-name) · [The village](#the-village) · [Daughter colonies](#daughter-colonies) · [The Isaaks](#the-isaaks-in-dennewitz) · [1940](#romania-and-resettlement) · [Today](#today) · [Inventory](#source-inventory) · [Searches](#search-notes-and-open-questions)
 
@@ -44,11 +44,11 @@ Last researched 2027-01-01.
 - **Kurz:** "in 1834, Dennewitz Colony was settled by colonists from the old colonies of Bessarabia."[^kurz]
 - **Bessarabiendeutscher Verein:** the tenant *Chamburg* used the southern part of the "Teplitzer Steppe" as pasture. "Hier wurde den Landlosen von Tarutino, Kulm, Beresina und Wittenberg die Begründung einer neuen Kolonie gestattet." It was called Hamburg after the tenant, then officially named Dennewitz for the battle of 6 September 1813 near the village of that name in Jüterbog-Luckenwalde district, Brandenburg. The page credits the victory to Blücher. The commander at Dennewitz was Bülow, so that detail is wrong; the date and place are right. In speech the name was shortened to *Dennwitz*; the Romanian spelling was *Deneviţ*.[^bessde]
 - **German Wikipedia** (citing Kern's *Heimatbuch der Bessarabiendeutschen*, pp. 119–122): founded in 1834 by **15 families** from Alt-Posttal, Wittenberg and Kulm, later joined by emigrants from Grunbach in Württemberg, from Baden and from Poland, until 60 families belonged to it. The land had belonged to Teplitz and was rented to a man named Hambur.[^wp]
-- **BSGR almanac history (search excerpt only):** "15 families who had emigrated from the upper villages received land in 1834," and the colony "was given the name Dennewitz by higher authorities."[^almanac]
+- **Chr. Rall**, writing for the 1934 centenary, says the first fifteen families received land for 64 farms. **Emil Schill** counts 60 farmyards by 1845. Land allotted and farms occupied are different measures. Schill’s opening names Alt-Posttal, Kulm and Wittenberg. His first table also includes men from Tarutino and Beresina. I count fourteen rows before the heading for later arrivals in the available text. Treat the list as incomplete.[^almanac][^schill]
 
-The fifteen families, the pasture tenant and the battle name agree across the sources. The lists of mother villages differ. Tarutino appears only in the association's list. It matters here because the Isaaks came from Tarutino.
+**Johann’s entry.** Among the additions through 1845, between Karl Fischer and Philipp Otterstätter, Schill has “Isak, Johann” with Kulm as village of origin and “Blaka, Polen” for the family’s earlier home. This agrees with [Johann’s dossier](../people/johann-isaak-1798.md) and favors arrival after the founding party. The table lacks individual years. His son August was born at Tarutino on 14 February 1833 and daughter Justine at Dennewitz on 30 December 1835. Johann’s sponsorship at Kulm in May 1834 need not mean he lived there then. Preserve Tarutino as a documented stop, leave the immediate route open.[^schill][^births30][^sponsor]
 
-The parish was **Alt Elft** (Fere-Champenoise). BSGR headings read "Dennewitz births 1840s (Alt Elft Parish)," and all the family's marriages of 1847–1863 are in Ruff's Alt Elft index.[^altelft][^heading]
+**Two parishes.** Schill places the change from Arzis to Alt Elft in 1840. That fits the heading of the BSGR birth list for the 1840s and the six marriages of 1847–63. The later heading alone could not date the change.[^schill][^altelft][^heading]
 
 ## The village
 
@@ -59,6 +59,10 @@ From German Wikipedia, which rests on Kern. Not checked against Kern.[^wp]
 - Vineyards of **70 hectares in 1860.**
 - **Six dams in 1873**, for drinking water and fish.
 - A **church in 1879.**
+
+**Checked against Rall and Schill.** Rall counts 327 horses, 256 oxen, 340 cows and 1,002 sheep in 1853. His 64 dessiatines of vines correspond to about 70 hectares and he counts 19,595 vines. Six reservoirs were let for fishing by 1873. Both writers describe the wooden grain store of 1840 and its stone replacement in 1848. Rall describes the tools used against locusts in 1857. Schill places the church and school across the street from each other and dates the dedication to 1879. Shared details may come from the same village records or from Rall himself.[^almanac][^schill]
+
+**Deaths in 1852.** In the index only Gottlieb Gohnert on 1 October intervenes between Karl Isaak on 4 September and Friedrich and Daniel on 5 and 10 October. The list also has a child aged four on 12 October, a newborn on 22 October and a six-year-old on 30 October. No common cause is established. Rall’s mortality figures for 1845 and 1855 concern cattle.[^deaths][^almanac]
 
 The association gives **4,066 hectares** of land, in a table headed "at founding/at resettlement." Which of the two is meant isn't clear, so the figure isn't used.[^bessde]
 
@@ -104,6 +108,7 @@ These are compiled family forms of 1940, not parish entries. Use them for the pr
 - 1918: part of Romania. 1934: centenary celebration.[^wp]
 - 1930 census: **640 Germans and 69 others**. 1940: **554 Germans and 28 others.**[^bessde]
 - Autumn 1940: about 550 German residents resettled to Germany. Women, children and the elderly left in early October. The men stayed to supply the treks from other villages and left on **20 October 1940**, the last Bessarabian Germans to leave the area.[^wp]
+- Schill recalls a farewell service on 6 October. Women and children took the river route from Kilia. The men left on the 20th, gave up their horses at Galatz and took a steamer to Semlin, then a train through Austria to Wolfratshausen. He writes in the first person for the train journey. No particular Isaak household can be assigned that itinerary here.[^schill]
 
 ## Today
 
@@ -118,6 +123,8 @@ These are compiled family forms of 1940, not parish entries. Use them for the pr
 |---|---|---|---|
 | Drefs and BSGR indexes, Ruff's Alt Elft marriages[^births30][^altelft] | Every Isaak birth, death and marriage in the village | Indexes of the St. Petersburg consistory copies | See the person dossiers |
 | Koblenz extraction, Dennewitz (Wise)[^koblenz] | Isaak descendants living in Dennewitz in 1940 | Compiled family forms, some errors | odessa3.org, text file; copyright notice forbids republishing |
+| Schill, 1984[^schill] | Johann in second group, parish change, departure route | Retrospective, table lacks individual dates | BSGR pp. 1–4, 9–10, 12–13 |
+| Rall, 1934[^almanac] | Livestock, fishing, grain and vines | Centenary account | BSGR pp. 1–3 |
 | German Wikipedia, "Prjamobalka"[^wp] | Founding, economy, church, 1940, today | A summary of Kern's *Heimatbuch*, not checked | [revision 272136755](https://de.wikipedia.org/w/index.php?title=Prjamobalka&oldid=272136755) |
 | Bessarabiendeutscher Verein, "Dennewitz"[^bessde] | Founders' villages, name, 1930 and 1940 counts | Short; one error (Blücher) | [page](https://www.bessarabien.de/geschichte/heimatgemeinden-in-bessarabien/heimatgemeinde/dennewitz.html) |
 | Kurz, "Early Settlement of Bessarabia"[^kurz] | Founding year, settlers from the old colonies | One sentence | [transcription](../../sources/bessarabia/early-settlement-of-bessarabia.md) |
@@ -129,17 +136,21 @@ These are compiled family forms of 1940, not parish entries. Use them for the pr
 - **Searched 1 January 2027:** German Wikipedia (search "Dennewitz Bessarabien"), the association's village page, the Koblenz extraction for Isaak, a web search of blackseagr.org for the two village histories (excerpts only), the repository's sources for "Dennewitz."
 - **Blocked:** the archived GRHS village history to 1848 (`web.archive.org/web/20160802024106/http://www.grhs.org/vr/vhistory/dennewitz.htm`). The Wayback Machine refused the request; the live address answers 404. Don't retry by script. It is probably a translation of the 1848 *Gemeindebericht*.
 - **Not read:** Kern, *Heimatbuch der Bessarabiendeutschen* (1964), pp. 119–122; Werner Schabert's two notes in the *Mitteilungsblatt* (February and March 2020).
-- **Open:** Were the Isaaks among the fifteen founding families? What killed three of Johann's sons in five weeks in 1852? The 1850 census of Dennewitz (GRHS store item, household 34) may answer the first.
+- **2 January 2027.** Direct downloads returned 403. Read the indexed PDF text of both Konrad translations, including Schill’s table on pp. 2–3. Page images could not be checked. Search for **Isak** as well as Isaak and Isaac. Rechecked the 1833 and 1835 birth rows and the Dennewitz 1852 death series. The 1850 census (household 34) remains a lead for household membership.
 
 ## Citations
 
 [^kurz]: Johann Georg Kurz, ["Early Settlement of Bessarabia"](https://www.blackseagr.org/pdfs/konrad/Early%20Settlement%20of%20Bessarabia.pdf), translated by Allen E. Konrad. [Transcription](../../sources/bessarabia/early-settlement-of-bessarabia.md), paragraph beginning "Gnadenthal Colony was founded in 1830."
-[^births30]: R. Reuben Drefs, [Bessarabian births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), "Isaac, Justine," Dennewitz, 30 December 1835. See [Johann's dossier](../people/johann-isaak-1798.md) for the other rows.
+[^births30]: R. Reuben Drefs, [Bessarabian births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), "Isaak, August," Tarutino, 14 February 1833, 1883193/2 p. 94 no. 14, "Isaac, Justine," Dennewitz, 30 December 1835, 1882645/2 p. 73 no. 219. See [Johann's dossier](../people/johann-isaak-1798.md) for the other rows.
 [^august]: [August Isaak Sr. dossier](../people/august-isaak-1833.md), children and the move to Michaelsfeld.
 [^koblenz]: Elli Wise, [Dennewitz, Bessarabia: a Koblenz extraction](https://www.odessa3.org/collections/bess/koblenz/link/denne.txt), Odessa Digital Library, 2002, film 5 R57neu/1342, entries for Johann Fischer (1867), Emil Fischer (1908), Gottfried Joerke (1844), Gottlieb Esslinger (1867) and Eduard Hamann (1911). Read 1 January 2027.
 [^wp]: "Prjamobalka," German Wikipedia, [revision 272136755](https://de.wikipedia.org/w/index.php?title=Prjamobalka&oldid=272136755) of 13 November 2026, sections Geschichte and Geographische Lage, citing Albert Kern, ed., *Heimatbuch der Bessarabiendeutschen* (Hannover, 1964), pp. 119–122. Read 1 January 2027.
 [^bessde]: Bessarabiendeutscher Verein, ["Dennewitz"](https://www.bessarabien.de/geschichte/heimatgemeinden-in-bessarabien/heimatgemeinde/dennewitz.html), Heimatgemeinden in Bessarabien, quoting a *Sonderdruck aus Jahrbuch für Ostdeutsche Volkskunde* 10 (1966/67). Read 1 January 2027.
-[^almanac]: "History of Dennewitz," from the *Deutscher Volkskalender für Bessarabien*, translated by Allen E. Konrad, [BSGR PDF](https://blackseagr.org/pdfs/konrad/History-Dennewitz.pdf). Known only from a search-engine excerpt of 1 January 2027.
+[^almanac]: Chr. Rall, [“The German Municipality of Dennewitz in Bessarabia”](https://www.blackseagr.org/pdfs/konrad/History-Dennewitz.pdf), written for 3–4 November 1934, *Deutscher Volkskalender für Bessarabien*, 1936, pp. 55–57, translated by Allen E. Konrad, April 2020. PDF pp. 1–3, opening, reservoirs, vines and livestock, storehouse and locusts.
+[^schill]: Emil Schill, [“Dennewitz (1834–1984)”](https://www.blackseagr.org/pdfs/konrad/Dennewitz%20-1834-1984.pdf), *Bessarabischer Heimatkalender*, 1984, pp. 25–36, translated by Allen E. Konrad, February 2026. PDF pp. 1–3, founding and [Isak row](https://www.blackseagr.org/pdfs/konrad/Dennewitz%20-1834-1984.pdf#page=3), pp. 3–4, “Village Location” and “Agriculture and Livestock Farming,” pp. 9–10, schools and parish, pp. 12–13, “The Resettlement.”
+[^sponsor]: [Kulm birth index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Wilhelm Weisspfennig, 8 May 1834, film 1766535-2 p. 247.
+[^familybook]: Black Sea German Research, [Johann Isaak](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131), F215. Locators from [Johann’s dossier](../people/johann-isaak-1798.md#the-black-sea-german-profiles), images not inspected.
+[^deaths]: Drefs, [deaths 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Dennewitz, film 1883185/1, pp. 231–233, especially p. 232 nos. 12–15 and the unnumbered Wacker or Mocker entry.
 [^altelft]: Ralph Ruff, [Alt Elft marriages, 1820–99](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), Odessa Digital Library, film 1768314, Isaak grooms 1847–1855, Hensel 1856, Brost 1863.
 [^heading]: Black Sea German Research, [Dennewitz births, 1840s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-184x.pdf), heading "(Alt Elft Parish)," as cited in [Johann's dossier](../people/johann-isaak-1798.md).
 [^posttal]: Christian Neth, [Village Chronicle of Neu-Posttal](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), translated by Allen E. Konrad, 2007. [Transcription](../../sources/bessarabia/neu-posttal-village-chronicle.md), list of nos. 1–48 following the paragraph on the lease, counted by mother village.

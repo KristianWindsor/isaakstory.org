@@ -24,13 +24,13 @@ dates:
 
 # City Hall and Opera House, Eureka
 
-Last researched 2027-01-01.
+Last researched 2027-01-02.
 
 **The city hall that Eureka's voters approved on 24 August 1892 was finished in June 1893 on the east side of Market Street at Main.** The 1893 map calls the two-story building City Hall, with offices. By 1898 the map gives that name to a new hose and engine house at 129 Market and calls the first building the Opera Hall, with offices and the post office below and a stage upstairs. The city twice offered the hall to McPherson County as a courthouse. For the Isaaks it was the *Stadthalle* of the golden wedding supper in December 1904, and the hall of the school commencements, balls and recitals in which David's children took part.[^city][^s1893][^s1898][^wedding][^programs]
 
 **Biggest uncertainty.** Which rooms the 200 wedding guests used, and when the old hall was replaced by the present low building at 613 7th Street.[^wedding][^eureka]
 
-**Resume here.** Read the German *Post*'s account of the golden wedding again for *Saal* or *Oper*, and search the *Eureka Post* for "opera house" 1904–1910 to separate events in the hall upstairs from those in the council rooms.
+**Resume here.** Search the English *Eureka Post* to April 1907 and the German edition through 1910 for “opera house,” “Stadthaussaal” and “Stadthalle.” Compare a description of the supper room with the insurance plan if one turns up.
 
 ## Building the hall
 
@@ -58,13 +58,18 @@ The two-story building of 1893 is the one the 1898 map calls the Opera Hall. It 
 
 | Date | Use | Source |
 |---|---|---|
+| 22 Oct 1898 | François Martin, traveling with state treasurer candidate John Schamber, gives two political speeches in the *Stadthaussaal* | [^campaign] |
 | 1900 | The telephone exchange moves from Parkhurst's restaurant to City Hall | [^phone] |
 | 22 May 1903, 26 May 1904, May 1905 | Commencement exercises of the high school or graded school "at the city hall," on a Friday in 1903 and a Thursday in 1904 and 1905 | [^programs] |
 | 17 Dec 1904 | About 200 guests at supper in the *Stadthalle* after Gottlieb and Louise Isaak's golden wedding at Zion; games, dancing, the town band and a boys' orchestra | [^wedding] |
+| 20 Dec 1904 | The circuit court opens a session in the *Stadthalle*, three days after the wedding | [^court] |
 | 31 Oct 1905 | Halloween ball announced by the new Koch Symphony Orchestra at the city hall; Albert and Edward Isaak among its players by 8 November | [^koch] |
+| 30 Nov 1905 | A Thanksgiving concert and ball advertised for the *großen Stadthaussaal*, admission $1 | [^ball] |
 | 18 May 1906 | Miss C. Redmond's class entertainment at City Hall; Josephine Isaak first on the program | [^programs][^redmond] |
 | 1907–1909 | The primary class, crowded out of the school, finishes the term in a room in City Hall | [^school] |
 | 1909–1910 | While the brick school is built, the school board leases "the two east rooms of the City Hall" | [^school] |
+
+**The room names.** The local column and wedding story both say *Stadthalle*. Neither says which floor. Martin’s 1898 speeches and the band’s Thanksgiving notice establish that the town used a large auditorium, a good fit for the upper room on the plan. The court notice says “gestern Morgen” in the Wednesday issue of 21 December. Another item lists the visitors from Leola. A visiting court explains why Leola could keep the county seat and Eureka still host a session.[^wedding][^campaign][^ball][^court]
 
 ## Today
 
@@ -76,7 +81,8 @@ The corner of 7th Street and G Avenue (old Market and Main) has a low flat-roofe
 |---|---|---|---|
 | *Eureka 1887–1937*, city history[^city] | Bond vote, builder, cost, the courthouse offers, the deed | Written in 1937 from council minutes | [transcription](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) |
 | Sanborn maps 1893, 1898, 1904, 1913, 1921[^s1893][^s1898] | Plan, uses, height, fire equipment | One survey every few years | Library of Congress; master JP2 files read |
-| *Die Eureka Post*, 21 December 1904[^wedding] | The golden wedding supper | Which rooms isn't said | [translation](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md) |
+| *Die Eureka Post*, 1905[^campaign][^ball] | Campaign speeches and Thanksgiving concert | Retrospect and advertisement | Library of Congress |
+| *Die Eureka Post*, 21 December 1904[^wedding][^court] | The golden wedding supper | Which rooms isn't said | [translation](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md) |
 | *Eureka Post* school programs, 1903–1906[^programs] | Commencements at the hall | — | [transcription](../../sources/dakota/newspapers/eureka-post-isaak-school-programs-1903-1906.md) |
 | Jubilee school history[^school] | Classes in the hall, 1907–1910 | — | [transcription](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools) |
 
@@ -96,3 +102,6 @@ The corner of 7th Street and G Avenue (old Market and Main) has a low flat-roofe
 [^phone]: *Eureka 1887–1937*, "Dakota Central Telephone Company," p. 272: "In 1900, the telephone office was moved from the Parkhurst restaurant to the city hall." [Transcription](../../sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company).
 [^school]: *Eureka 1887–1937*, "History of Eureka Public Schools," pp. 183–184, "September, 1907–May, 1909" and "September, 1909–May, 1910." [Transcription](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools).
 [^eureka]: [Eureka dossier](eureka-south-dakota.md), table of old and present buildings, "Opera House and town hall, 130–131 Market," citing the city's page and council minutes.
+[^campaign]: Fr. M., “Ein Spaziergang durch Eureka,” [*Die Eureka Post*, 27 September 1905, p. 4](https://www.loc.gov/resource/sn99062854/1905-09-27/ed-1/?sp=4), “Es war am Samstag,” lower right. [Identity and context](knickerbocker-hotel-eureka.md#a-guest-in-1898).
+[^court]: [*Die Eureka Post*, 21 December 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), [Lokal-Bericht](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#lokal-bericht), “Gerichtsschreiber Ulrich Reue,” “Alle diejenigen Personen,” “Rev. H. Reinhardt” and “Die erste goldene Hochzeit in Eureka.”
+[^ball]: [*Die Eureka Post*, 29 November 1905, p. 4](https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4), [“Konzert und Ball”](../../sources/dakota/newspapers/die-eureka-post-band-notices-1904-1912-de.md#konzert-und-ball). German transcriptions checked 2 January 2027.
