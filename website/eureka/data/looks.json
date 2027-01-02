@@ -61,6 +61,29 @@
       "sources": ["market-photos", "market-plan", "parkhurst-ad"],
       "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a recessed entrance, an awning and a second sign at right angles to the wall. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
     },
+    "main-426": {
+      "jubilee": {
+        "form": "agency", "viewFrom": 0, "years": [1893, 1898, 1904],
+        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. The map of 1893 draws both halves as one two-storey building, and the map of 1904 draws their fronts a few feet farther forward. The model keeps the outlines of 1898 in every year. The colors are guesses."
+      },
+      "walk": {
+        "years": [1898, 1904],
+        "why": "Both photographs of this block show a boardwalk along Main. It runs in front of both fronts, as wide as the walk at the German Bank.",
+        "decks": [
+          [[450.8, 42, 0.6], [473.8, 42, 0.6], [473.8, 53.4, 0.6], [450.8, 53.4, 0.6]]
+        ]
+      }
+    },
+    "main-427": {
+      "jubilee": {
+        "form": "agency", "viewFrom": 0, "years": [1898, 1904],
+        "why": "The east half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency: a door with a transom, a wide shop window and two windows upstairs under a cornice that juts past the corner. The maps call it a dwelling in 1898 and a jeweler’s in 1904. The colors are guesses."
+      }
+    },
+    "market-202": {
+      "pitch": 0.15,
+      "why": "Neither the photograph of Mitschrich & Marcks nor the crowd at Main and Market shows a roof above the fronts along Main, so the meat market’s two-storey back part has a low roof. Its pitch is an estimate."
+    },
     "market-201": {
       "walk": {
         "years": [1893, 1898, 1904],
@@ -93,6 +116,21 @@
       "align2026": [[[250, 49.4], [334.4, 49.4], [334.4, 75.1], [250, 75.1]]],
       "sources": ["german-bank"],
       "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
+    },
+    "market-240-241": {
+      "cornice": { "1893": 18.3, "1898": 18.3, "1904": 18.3, "1913": 18.3, "1921": 18.3 },
+      "sources": ["county-market-north"],
+      "why": "The card of Market Street looking north shows the two fronts of this store about 18 feet high, where the maps print 12 for its walls. The building stands on every map and still stands, so the front is the same in every year."
+    },
+    "main-528": {
+      "pitch": 0.93,
+      "sources": ["museum-lumber"],
+      "why": "The photograph of City Hall from S. H. Bowman’s lumber yard shows the yard office with steep gables to the north and south, about 9 feet to the eaves and 18 to the peak."
+    },
+    "market-112": {
+      "marketFront": { "1913": "arches" },
+      "sources": ["county-market-south"],
+      "why": "The photograph of Market Street looking south, from about 1913, shows tall round arches along this brick front, as the Aberdeen drawing of the Farmers & Merchants Bank does in 1920. The 1913 map still draws the bank and the office as one building."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
@@ -285,7 +323,7 @@
       },
       "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
-    "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings and front gable are inferred for the later surveys. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south from about 1913. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }

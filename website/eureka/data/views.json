@@ -78,6 +78,41 @@
       "position": [371.1, 26.0, 5.08], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
     },
     {
+      "id": "frame-german-bank", "building": "market-201", "years": [1898, 1904],
+      "title": "The German Bank of 1891", "date": "Between 1891 and 1907", "match": "Camera matched to the map",
+      "src": "/img/photos/1890s-eureka-german-bank.jpg", "size": [3700, 2431], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-german-bank",
+      "alt": "Five men and a dog at the corner door of a frame bank under young trees, with 1891 on the pediment above the door.",
+      "text": "The German Bank put up this frame building on the southeast corner of Main and Market in 1891, the year on its pediment, and moved across Market into brick in 1907. Match the pediment over the corner door, the windows on both streets and the young trees along the walk. The map prints 14 feet for the building, but the photograph makes the cornice about 21 feet high. Ink on the mount names the president, F. W. Boettcher, and two of the men, John Nipolt and Bill Frankhauser. Faces and colors are imagined.",
+      "position": [362.31, 12.65, 3.59], "bearing": 131.88, "pitch": 10.59, "roll": -1.44, "fov": 41.87, "center": 0.507, "shift": 0.597,
+      "print": [0.0965, 0.2374, 0.8205, 0.7203]
+    },
+    {
+      "id": "crowd", "building": "market-201", "years": [1898],
+      "title": "A crowd at Main and Market", "date": "Mid-1890s", "match": "Camera matched to the map",
+      "src": "/img/photos/1890s-eureka-crowd-at-the-german-bank.jpg", "size": [3553, 2531], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-crowd",
+      "alt": "Seen from a roof, hundreds of people and a band fill the crossing of Main and Market in front of the German Bank.",
+      "text": "Someone inked the names over the roofs: the Herreid, Williams and Williamson law office, Mitschrich and Marcks, Boettcher’s German Bank and Worthy’s meat market. The photographer stood on the roof of the Knickerbocker Hotel. Find the band’s bass drum in the middle of the crowd. The law office is missing from the map of November 1893, and the women’s puffed sleeves belong to the middle of the decade. Only part of the crowd is shown.",
+      "position": [312.03, -61.68, 36.0], "bearing": 132.66, "pitch": -15.47, "roll": 1.84, "fov": 39.12, "center": 0.5, "shift": 0.5,
+      "print": [0.0425, 0.108, 0.912, 0.774], "elevated": true, "stand": 26.7, "stand_on": "main-320-321", "boards": 0, "overlook": {"from": [-40, 35, 18], "toward": [95, -10], "narrow": {"from": [-70, 45, 30], "toward": [95, -10]}}
+    },
+    {
+      "id": "collection-agency", "building": "main-426", "years": [1898, 1904],
+      "title": "Mitschrich & Marcks", "date": "Undated photograph", "match": "Camera matched to the map",
+      "src": "/img/photos/1890s-eureka-collection-agency.jpg", "size": [3607, 2494], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-agency",
+      "alt": "A man in a cap and vest stands in the doorway of two joined two-storey shops under a sign reading Mitschrich & Marcks and the painted words Eureka Collection Agency.",
+      "text": "Two joined fronts on Main, just east of the German Bank, photographed from across the street. They stand beside the bank in the crowd photograph too. Match the sign board, the painted lettering and the two doors. In 1898 the map calls the west half an office and the east half a dwelling, and in 1904 the east half is a jeweler’s. We don’t know who the man in the doorway was.",
+      "position": [463.25, -45.35, 5.0], "bearing": 180, "pitch": 0, "roll": -0.02, "fov": 14.42, "center": 0.5, "shift": 0.783
+    },
+    {
+      "id": "lumber-yard", "building": "main-528", "years": [1898],
+      "title": "City Hall from Bowman’s lumber yard", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
+      "src": "/img/photos/1890s-eureka-bowman-lumber-yard.jpg", "size": [3551, 2534], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-lumber",
+      "alt": "Men, dogs and a team with a wagon in a lumber yard, with the yard office, a grain elevator and the two-storey City Hall behind.",
+      "text": "S. H. Bowman’s lumber yard on Main, east of the tracks, looking west past the yard office. City Hall, finished in June 1893, stands beyond the boxcar of the Wisconsin Central, with Vorlander’s elevator at the left. Match the office’s steep south gable, City Hall’s hipped roof and the elevator’s cupola. The map of 1898 draws a fence just east of the office that the photograph doesn’t show. We don’t know who the men were.",
+      "position": [977.34, 173.24, 12.01], "bearing": 306.41, "pitch": -2.87, "roll": -1.38, "fov": 47.54, "center": 0.5, "shift": 0.5,
+      "print": [0.028, 0.045, 0.955, 0.82]
+    },
+    {
       "id": "german-bank", "building": "market-229", "years": [1913],
       "title": "The German Bank", "date": "Postcard of about 1910", "match": "Camera matched to the map",
       "src": "/img/photos/1910-eureka-german-bank.jpg", "size": [936, 600], "credit": "Society of Paper Money Collectors", "source": "german-bank",
@@ -85,6 +120,22 @@
       "text": "This brick bank took the place of the wooden Bank of Eureka in 1907. Match the column under the open corner, the cornice and the uneven spacing of the upstairs windows. The trees are bare in the town because the 1913 map dates to December. We don’t know who the men were. Faces and colors are imagined.",
       "position": [404.5, -4.1, 4.39], "bearing": 236.11, "pitch": 0.77, "roll": -1.1, "fov": 24.93, "center": 0.5547, "shift": 0.6902,
       "print": [0, 0, 1, 0.926]
+    },
+    {
+      "id": "market-south", "building": "market-112", "years": [1913],
+      "title": "Market Street, looking south", "date": "About 1913", "match": "Camera matched to the map",
+      "src": "/img/photos/1910s-eureka-market-street-south.jpg", "size": [503, 326], "credit": "McPherson County photo library", "source": "county-market-south",
+      "alt": "A wide dirt street with a belfry over a two-storey frame building at the left and brick store fronts with round arches at the right.",
+      "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the Bazaar’s concrete front. Match the belfry, the arches and the long row of poles. There are no trees yet in front of the Bazaar, where a photograph of 1922 has a row.",
+      "position": [373.4, -389.23, 4.28], "bearing": 182.78, "pitch": 4.23, "roll": -1.5, "fov": 18.75, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "market-north", "building": "market-240-241", "years": [1921],
+      "title": "Market Street, looking north", "date": "1920s", "match": "Camera matched to the map",
+      "src": "/img/photos/1920s-eureka-market-street-north.jpg", "size": [820, 490], "credit": "McPherson County photo library · card 90444", "source": "county-market-north",
+      "alt": "A dirt street with a lamp standard in the middle, shop fronts along the left, large trees and houses at the right and a grain elevator at the far end.",
+      "text": "Looking up Market from Pfeffer Street toward the elevator at the north end. Match the row of lamp standards down the middle, the tall fronts at 240 and 241 Market on the left and the big trees along the east curb. The card is from the same series as the one of the bank and drugstore. The elevator stands a little farther right on the card than on the 1921 map.",
+      "position": [369.22, 408, 4.5], "bearing": 0.08, "pitch": 2.51, "roll": 0, "fov": 34.97, "center": 0.5, "shift": 0.5
     },
     {
       "id": "mill", "place": "mill", "building": "highway-538", "years": [1898],
@@ -120,12 +171,28 @@
       "position": [-580.4, -26.1, 4.1], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
     },
     {
+      "id": "zion-wings", "place": "zion", "building": "main-201", "years": [1913],
+      "title": "Zion with its wings", "date": "Between 1908 and 1910", "match": "Camera matched to the map",
+      "src": "/img/photos/1910s-zion-lutheran-church-and-parsonage.jpg", "size": [515, 320], "credit": "McPherson County photo library", "source": "county-zion",
+      "alt": "A wooden church with a tall spire and a west wing, a picket fence along the street and a low house with a hipped roof at the left.",
+      "text": "The wings of 1907–08 are on. The low house with a hipped roof at the left is the old parsonage, which the congregation sold to the college in 1910 and moved away, so the town here has the two-storey parsonage of the 1913 map in its place. Match the spire, the pair of pointed windows in the end of the west wing and the picket fence along Main. The photographer signed the card PH.",
+      "position": [-740.26, -9.01, 3], "bearing": 136.27, "pitch": 12.13, "roll": 0.98, "fov": 36.64, "center": 0.5, "shift": 0.5
+    },
+    {
       "id": "firemen", "place": "water", "years": [1898],
       "title": "The fire department", "date": "1896", "match": "Tank and windmill identified",
       "src": "/eureka/archive/p033-pioneer-fire-department.jpg", "size": [845, 606], "credit": "Eureka 1887–1937 · p. 33", "source": "jubilee-book",
       "alt": "Firemen stand beside wheeled hose reels and a horse team below a wooden water tower and a windmill.",
       "text": "Look between the men and the horses for the windmill that filled the tank. The closer print of this scene shows a ladder beside the white strip on the tank. The survey places the tank on Main Street. We’ve estimated how far back the photographer stood and shown part of the crew.",
       "position": [-412.2, -79.5, 4.8], "bearing": 275.39, "pitch": 8.64, "roll": 0.86, "fov": 39.99, "shift": 0.5
+    },
+    {
+      "id": "water-tank", "place": "water", "years": [1913],
+      "title": "The wooden water tank", "date": "About 1910", "match": "Camera matched to the map",
+      "src": "/img/photos/1900s-eureka-water-tank.jpg", "size": [1992, 3171], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-tank",
+      "alt": "A wooden water tank on a tall braced trestle with a walkway round its foot, and a windmill and a small house at the right.",
+      "text": "Looking west along Main at the tank that burned in January 1914. The windmill that pumped the well and its pump house stand at the right. Match the walkway round the foot of the tank, which the firemen’s picture of 1896 doesn’t show, and the small house under the trestle. The photographer signed the card PH, as on the card of Zion with its wings.",
+      "position": [-465.99, -38.53, 3], "bearing": 274.5, "pitch": 13.88, "roll": -2.06, "fov": 50.54, "center": 0.5, "shift": 0.5
     },
     {
       "id": "schoolhouse", "place": "school", "building": "pfeffer-403-c", "years": [1898, 1904],
@@ -142,6 +209,15 @@
       "alt": "Teams stand outside a clapboard building with two gables and a long Eureka Creamery Co. Inc. sign below three windows.",
       "text": "The old school stood at Market and Pfeffer by the time this picture appeared. The pair of windows above the door at left suggests we’re looking southwest, with the sign facing Pfeffer. The print has a glare on the left gable. The roof fittings and the teams are approximate.",
       "position": [373, 363, 6], "bearing": 223.48, "pitch": 8.12, "roll": -1.14, "fov": 26.43, "center": 0.514, "shift": 0.505
+    },
+    {
+      "id": "separator-creamery", "building": "market-16", "years": [1898],
+      "title": "The Eureka Separator Creamery", "date": "Before October 1898", "match": "Building identified",
+      "src": "/img/photos/eureka-separator-creamery.jpg", "size": [968, 675], "credit": "Lillian Mehlhaff album, p. 11 · Eureka Pioneer Museum · JSTOR", "source": "mehlhaff-11",
+      "alt": "Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front.",
+      "text": "The creamery at the south end of Market, busy with farmers’ wagons and milk cans. By October 1898 the map calls it not in operation, so the photograph is older. The building and its stack are certain. The camera’s place is estimated from the layout, because the print is worn and the land around the creamery changed. Match the tall front with its name and the lower wing beside it.",
+      "position": [81.5, 1234, 16], "bearing": 120, "pitch": -4, "roll": 0, "fov": 30, "center": 0.5, "shift": 0.5,
+      "print": [0.068, 0.0, 0.85, 0.84]
     },
     {
       "id": "reformed", "building": "pfeffer-400", "years": [1898],

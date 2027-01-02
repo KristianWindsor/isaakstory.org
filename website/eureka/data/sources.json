@@ -59,6 +59,19 @@
     "isaak-plan": { "title": "Sanborn, December 1913, sheet 1", "note": "Solomon Isaak’s grain elevator", "url": "https://www.loc.gov/resource/g4184em.g082301913/?sp=1" },
     "market-photos": { "title": "Photographs of Market Street businesses", "repo": "research/sources/dakota/eureka-market-street.md" },
     "parkhurst-ad": { "title": "Parkhurst Hotel und Restaurant, Die Eureka Post, May 3, 1905, p. 8", "repo": "research/sources/dakota/newspapers/die-eureka-post-1905-05-03.md#parkhurst-hotel-und-restaurant" },
-    "life-1937": { "title": "Life, 2 August 1937, p. 21", "note": "Solomon and Maria Isaak at home, and the elevator row", "url": "https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21" }
+    "life-1937": { "title": "Life, 2 August 1937, p. 21", "note": "Solomon and Maria Isaak at home, and the elevator row", "url": "https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21" },
+    "museum-german-bank": { "title": "German State Bank", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43198974" },
+    "museum-crowd": { "title": "Herreid-Williams Williamson Attorney at Law, Mittrich-Marks, Buettcher Bank, Worthy Meat Market", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199196" },
+    "museum-agency": { "title": "Mitschrich & Marcks Eureka Collection Agency", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199072" },
+    "museum-tank": { "title": "Water-Tank Eureka, So. Dak.", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199077" },
+    "museum-lumber": { "title": "Eureka City Hall", "note": "S. H. Bowman Lumber Co. · Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43198934" },
+    "museum-immigrants": { "title": "Immigrants arriving in Eureka by Train", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199202" },
+    "mehlhaff-6": { "title": "Lillian Mehlhaff Photo Views, p. 6", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199236?seq=6" },
+    "mehlhaff-11": { "title": "Lillian Mehlhaff Photo Views, p. 11", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199236?seq=11" },
+    "mehlhaff-13": { "title": "Lillian Mehlhaff Photo Views, p. 13", "note": "Eureka Pioneer Museum, JSTOR", "url": "https://www.jstor.org/stable/community.43199236?seq=13" },
+    "county-zion": { "title": "Ger. Luth. Ch. and Parsonage, Eureka, So. Dak.", "note": "McPherson County photo library", "url": "https://sdgenweb.atwebpages.com/mcpherson/images/zionlutheraneurekaOld.jpg" },
+    "county-market-south": { "title": "Market St., Eureka", "note": "McPherson County photo library", "url": "https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg" },
+    "county-market-north": { "title": "Market St., Eureka, S.D., card 90444", "note": "McPherson County photo library", "url": "https://sdgenweb.atwebpages.com/mcpherson/images/marketsteureka.jpg" },
+    "photo-finds": { "title": "Twelve photographs of Eureka from the museum and the county library", "repo": "research/sources/dakota/eureka-photographs-museum-and-county-library.md" }
   }
 }

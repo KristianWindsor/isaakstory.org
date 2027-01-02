@@ -43,7 +43,8 @@
   {"type": "hydrant", "at": [-25, 907]},
   {"type": "hydrant", "at": [-703, 40]},
   {"type": "hydrant", "at": [-348, -820]},
-  {"type": "watertower", "at": [-640, -33.5], "tower": 72, "tank": [25, 18], "note": "67,000 gallons on a 72 ft wooden trestle. The circle drawn is 25 ft across, which makes the tank about 18 ft high."},
+  {"type": "fence", "height": 3.5, "pickets": true, "line": [[-680, 50], [-699.4, 50], [-699.4, 80]], "note": "Not on the map. A photograph postcard of 1908–10 shows a picket fence along Main from the church steps to Fourth Street and south to the west wing."},
+  {"type": "watertower", "at": [-640, -33.5], "tower": 72, "tank": [25, 18], "walkway": 2.5, "valve_house": [-644, -30.8, -636, -22.8, 7.7], "note": "67,000 gallons on a 72 ft wooden trestle. The circle drawn is 25 ft across, which makes the tank about 18 ft high. A photograph postcard of about 1910 gives the walkway round the foot of the tank, the small house under the trestle and a lighter tank."},
   {"type": "windmill", "at": [-640, -90], "height": 47, "note": "“Windmill” is marked at the pump house. Its height comes from a photograph of about 1912."}
  ],
  "buildings": [

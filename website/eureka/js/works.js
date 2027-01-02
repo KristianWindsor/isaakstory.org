@@ -77,10 +77,14 @@ const make = {
       const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 9)), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
       for (let k = 0; k < n; k++) {
         const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], y0 = ground(...p), y1 = ground(...q);
-        m.beam([p[0], y0 - 0.5, p[1]], [p[0], y0 + f.height + 0.2, p[1]], 0.42, L.weathered, shade(RAW, 0.6));
-        if (pens) for (const h of [1, 2.2, 3.4, 4.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.14, L.weathered, shade(RAW, 0.8), 0.5);
+        m.beam([p[0], y0 - 0.5, p[1]], [p[0], y0 + f.height + 0.2, p[1]], 0.42, f.pickets ? L.paint : L.weathered, f.pickets ? [0.93, 0.92, 0.88] : shade(RAW, 0.6));
+        if (f.pickets) { // white pickets on two rails, as in a photograph
+          const white = [0.93, 0.92, 0.88], count = Math.round(l / n / 0.42);
+          for (const h of [0.6, f.height - 0.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.12, L.paint, white, 0.5);
+          for (let j = 0; j < count; j++) { const u = (j + .5) / count, x = lerp(p[0], q[0], u), z = lerp(p[1], q[1], u), y = lerp(y0, y1, u); m.beam([x, y + 0.1, z], [x, y + f.height, z], 0.22, L.paint, white, 0.2); }
+        } else if (pens) for (const h of [1, 2.2, 3.4, 4.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.14, L.weathered, shade(RAW, 0.8), 0.5);
         else { const s = l / n, P = (h, r, e) => { const c = r ? q : p, y = r ? y1 : y0, nx = -(b[1] - a[1]) / l * e, nz = (b[0] - a[0]) / l * e; return [c[0] + nx, y + h, c[1] + nz]; }; m.face([P(0, 0, 0.12), P(0, 1, 0.12), P(f.height, 1, 0.12), P(f.height, 0, 0.12)].reverse(), [[0, 0], [s, 0], [s, f.height], [0, f.height]].reverse(), L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.face([P(0, 0, -0.12), P(0, 1, -0.12), P(f.height, 1, -0.12), P(f.height, 0, -0.12)], [[0, 0], [s, 0], [s, f.height], [0, f.height]], L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.beam([p[0], y0 + f.height, p[1]], [q[0], y1 + f.height, q[1]], 0.36, L.weathered, shade(RAW, 0.72), 0.16); }
-        if (k === n - 1) { const y = ground(...b); m.beam([b[0], y - 0.5, b[1]], [b[0], y + f.height + 0.2, b[1]], 0.42, L.weathered, shade(RAW, 0.6)); }
+        if (k === n - 1) { const y = ground(...b); m.beam([b[0], y - 0.5, b[1]], [b[0], y + f.height + 0.2, b[1]], 0.42, f.pickets ? L.paint : L.weathered, f.pickets ? [0.93, 0.92, 0.88] : shade(RAW, 0.6)); }
         cuts.take({ x: (p[0] + q[0]) / 2, z: (p[1] + q[1]) / 2, dx, dz, half: l / n / 2, width: .2, tall: f.height, mass: .12, boxes: [[0, f.height / 2, 0, l / n, f.height, .4]] });
       }
     }
@@ -130,7 +134,14 @@ function tower(m, f, ground) {
   const base = y + h - 0.8, top = y + h - 0.4 + tall, shingle = rgb(0x5a4438), ring = (q) => Array.from({ length: 36 }, (_, i) => [x + Math.cos((i / 36) * Math.PI * 2) * q, z + Math.sin((i / 36) * Math.PI * 2) * q]);
   m.prism(ring(r - 0.3), y + cap + 1, base, L.batten, dark, { top: false, bottom: true, ao0: 0.7 });
   m.prism(ring(r + 0.45), base, base + 0.5, L.plank, dark, { bottom: true });
-  m.cylinder(x, z, base + 0.4, top, r + 0.1, r - 0.5, 36, L.shingle, shingle, { ao0: 0.85, cap: false });
+  m.cylinder(x, z, base + 0.4, top, r + 0.1, r - 0.5, 36, L.shingle, f.walkway ? rgb(0xb3a892) : shingle, { ao0: 0.85, cap: false });
+  if (f.walkway) { // a square walk round the foot of the tank, with short posts, and a small house under the trestle
+    const w = r + f.walkway, i = r - 0.3, deck = [[x - w, z - w], [x + w, z - w], [x + w, z + w], [x - w, z + w]], d = base - 1.2;
+    for (const [a, b, c, e] of [[-w, -w, w, -i], [-w, i, w, w], [i, -i, w, i], [-w, -i, -i, i]]) m.prism([[x + a, z + b], [x + c, z + b], [x + c, z + e], [x + a, z + e]], d - 0.6, d, L.plank, shade(RAW, 0.62), { bottom: true });
+    for (const [c, s] of [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]) m.beam([x + c * (w - .2), d, z + s * (w - .2)], [x + c * (w - .2), d + 2.6, z + s * (w - .2)], 0.28, L.weathered, wood);
+    for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 0]]) m.beam([deck[a][0], d + 2.4, deck[a][1]], [deck[b][0], d + 2.4, deck[b][1]], 0.18, L.weathered, wood);
+    if (f.valve_house) { const [x0, z0, x1, z1, tall2] = f.valve_house, g = ground((x0 + x1) / 2, (z0 + z1) / 2); m.prism([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], g - 0.5, g + tall2, L.batten, shade(RAW, 0.58), { ao0: 0.7 }); }
+  }
   m.prism(ring(r + 1.1), top - 0.25, top + 0.15, L.plank, dark, { bottom: true });
   m.cylinder(x, z, top + 0.15, top + 9, r + 1.15, 0.25, 36, L.shingle, rgb(0x8d8070));
   m.cylinder(x, z, top + 8.8, top + 25, 0.17, 0.08, 6, L.paint, shade(RAW, 0.8));

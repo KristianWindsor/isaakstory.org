@@ -1,18 +1,18 @@
 // Buildings that need their own treatment: the Mewing & Isaak store (from the early store photograph), grain
 // elevators, the depot, City Hall, the brick school and college, lumber sheds and a house being framed.
 import { LAYER as L, rgb, shade, clamp, lerp, area, centroid, bounds, gridAngle, rectangles, clockwise, Frame, Wall, walls, inside } from './kit.js';
-import { bank, eurekaBank, hotel, rollerMill, straub } from './businesses.js';
+import { agency, bank, eurekaBank, hotel, rollerMill, straub } from './businesses.js';
 import { church } from './churches.js';
 import { brickSchool, frameSchool } from './schools.js';
 import { college } from './college.js';
 import { hardwareInterior } from './interior.js';
 import { marketBuilding } from './market.js';
-import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
+import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice, bell } from './carpentry.js';
 
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
 const jubileeForms = {
-  hotel, bank, eurekaBank, straub, mill: rollerMill, brickSchool, frameSchool,
+  hotel, bank, eurekaBank, straub, agency, mill: rollerMill, brickSchool, frameSchool,
   zion: church, catholic: church, congregational: church, baptist: church, reformed: church,
 };
 
@@ -296,6 +296,10 @@ function cityHall(t, b, rnd) {
       post(m, x + a, mz + c, top + 11, top + 16, look.trim, .28);
     }
     hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 16, 1.3, style, { over: .7 });
+    // Market Street looking south, about 1913: a bell in the open stage, pinnacles at the corners and a tall spike.
+    bell(m, x, mz, top + 12, 1.25, top + 15.6);
+    for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 16, top + 17.6, look.trim, .2);
+    m.cylinder(x, mz, top + 20.4, top + 30.5, .12, .04, 6, L.paint, look.trim);
     chimney(m, u[0] + 10, u[1] + 10, top + 2, top + 12, 1.8);
     chimney(m, u[0] + 10, u[3] - 10, top + 2, top + 12, 1.8);
   }

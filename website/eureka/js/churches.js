@@ -74,7 +74,9 @@ function zion(t, b, look, floor, foot) {
   }
   for (const w of [...toward(list, 1, 0), ...toward(list, -1, 0)]) {
     const middle = (w.p[1] + w.q[1]) / 2;
-    for (const z of wings ? (w.len < 20 ? [74.4] : [middle - 7, middle, middle + 7]) : [74.4, 85.4, 96.3]) light(w, along(w, w.p[0], z));
+    // A photograph postcard of about 1910 shows a pair of tall pointed windows in the end of the west wing.
+    if (wings && w.len >= 20) { for (const d of [-1.5, 1.5]) if (t.open(w, along(w, w.p[0], middle + d))) lancet(m, w, along(w, w.p[0], middle + d), up(3.3), 2.3, 8.3, { trim: look.casing, bars: look.edge }); continue; }
+    for (const z of wings ? [74.4] : [74.4, 85.4, 96.3]) light(w, along(w, w.p[0], z));
   }
   chimney(m, -672, back - 1.6, up(22), up(28.6), 1.5);
 
