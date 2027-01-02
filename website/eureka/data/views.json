@@ -81,8 +81,8 @@
       "id": "frame-german-bank", "building": "market-201", "years": [1898, 1904],
       "title": "The German Bank of 1891", "date": "Between 1891 and 1907", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-german-bank.jpg", "size": [3700, 2431], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-german-bank",
-      "alt": "Five men and a dog at the corner door of a frame bank under young trees, with 1891 on the pediment above the door.",
-      "text": "The German Bank put up this frame building on the southeast corner of Main and Market in 1891, the year on its pediment, and moved across Market into brick in 1907. Match the pediment over the corner door, the windows on both streets and the young trees along the walk. The map prints 14 feet for the building, but the photograph makes the cornice about 21 feet high. The crowd photograph has no tree at the left end of the row, so the 1898 town leaves it out. Ink on the mount names the president, F. W. Boettcher, and two of the men, John Nipolt and Bill Frankhauser. Faces and colors are imagined.",
+      "alt": "Six men and two dogs at the corner door of a frame bank under young trees, with 1891 on the pediment above the door.",
+      "text": "The German Bank put up this frame building on the southeast corner of Main and Market in 1891, the year on its pediment, and moved across Market into brick in 1907. Match the pediment over the corner door, the windows on both streets and the young trees along the walk. The map prints 14 feet for the building, but the photograph makes the cornice about 21 feet high. The crowd photograph has no tree at the left end of the row, so the 1898 town leaves it out, and the shop south of the bank has the meat market’s sign and awning from that photograph. Ink on the mount names F. W. Boettcher as president, with an arrow ending above the print, and two of the men, John Nipolt and Bill Frankhauser. The model takes the man in a bowler left of the door for Boettcher. Faces and colors are imagined.",
       "position": [362.31, 12.65, 3.59], "bearing": 131.88, "pitch": 10.59, "roll": -1.44, "fov": 41.87, "center": 0.507, "shift": 0.597,
       "print": [0.0965, 0.2374, 0.8205, 0.7203]
     },
@@ -105,10 +105,10 @@
     },
     {
       "id": "lumber-yard", "building": "main-528", "years": [1898],
-      "title": "City Hall from Bowman’s lumber yard", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
+      "title": "City Hall from Bowman’s lumber yard", "date": "Between 1893 and 1904", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-bowman-lumber-yard.jpg", "size": [3551, 2534], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-lumber",
       "alt": "Men, dogs and a team with a wagon in a lumber yard, with the yard office, a grain elevator and the two-storey City Hall behind.",
-      "text": "S. H. Bowman’s lumber yard on Main, east of the tracks, looking west past the yard office. City Hall, finished in June 1893, stands beyond the boxcar of the Wisconsin Central, with Vorlander’s elevator at the left. Match the office’s steep south gable, City Hall’s hipped roof and the elevator’s cupola. The map of 1898 draws a fence just east of the office that the photograph doesn’t show. We don’t know who the men were.",
+      "text": "S. H. Bowman’s lumber yard on Main, east of the tracks, looking west past the yard office. City Hall, finished in June 1893, stands beyond the boxcar of the Wisconsin Central, with Vorlander’s elevator at the left. Match the office’s steep south gable, City Hall’s hipped roof and belfry and the elevator’s cupola. The picket fence with its gate stands on the line of the fence on the map, and the photograph gives its height. At the right the photograph has a low open shed close to the camera that isn’t on the map, and City Hall has three chimneys where the model has one. We don’t know who the men were.",
       "position": [977.34, 173.24, 12.01], "bearing": 306.41, "pitch": -2.87, "roll": -1.38, "fov": 47.54, "center": 0.5, "shift": 0.5,
       "print": [0.028, 0.045, 0.955, 0.82]
     },
@@ -123,10 +123,10 @@
     },
     {
       "id": "market-south", "building": "market-112", "years": [1913],
-      "title": "Market Street, looking south", "date": "About 1913", "match": "Camera matched to the map",
+      "title": "Market Street, looking south", "date": "Between 1907 and 1922", "match": "Camera matched to the map",
       "src": "/img/photos/1910s-eureka-market-street-south.jpg", "size": [503, 326], "credit": "McPherson County photo library", "source": "county-market-south",
       "alt": "A wide dirt street with a belfry over a two-storey frame building at the left and brick store fronts with round arches at the right.",
-      "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the Bazaar’s concrete front. Match the belfry, the arches and the long row of poles. There are no trees yet in front of the Bazaar, where a photograph of 1922 has a row.",
+      "text": "Looking down Market from north of the fire hall. City Hall’s belfry rises over the fire hall at the left. At the right are the round arches of the Farmers & Merchants Bank of 1907 and, beyond it, the Bazaar’s concrete front. Match the belfry, the arches and the long row of poles. The bank’s arches are of 1907, and there are no trees yet in front of the Bazaar, where a photograph of 1922 has a row.",
       "position": [373.4, -389.23, 4.28], "bearing": 182.78, "pitch": 4.23, "roll": -1.5, "fov": 18.75, "center": 0.5, "shift": 0.5
     },
     {
@@ -175,7 +175,7 @@
       "title": "Zion with its wings", "date": "Between 1908 and 1910", "match": "Camera matched to the map",
       "src": "/img/photos/1910s-zion-lutheran-church-and-parsonage.jpg", "size": [515, 320], "credit": "McPherson County photo library", "source": "county-zion",
       "alt": "A wooden church with a tall spire and a west wing, a picket fence along the street and a low house with a hipped roof at the left.",
-      "text": "The wings of 1907–08 are on. The low house with a hipped roof at the left is the old parsonage, which the congregation sold to the college in 1910 and moved away, so the town here has the two-storey parsonage of the 1913 map in its place. Match the spire, the pair of pointed windows in the end of the west wing and the picket fence along Main. The photographer signed the card PH.",
+      "text": "The wings of 1907–08 are on. The low house with a hipped roof at the left is the old parsonage, which the congregation sold to the college in 1910 and moved away, so the town here has the two-storey parsonage of the 1913 map in its place. Match the spire, the pair of pointed windows in the end of the west wing and the picket fence along Main. The card is marked PH.",
       "position": [-740.26, -9.01, 3], "bearing": 136.27, "pitch": 12.13, "roll": 0.98, "fov": 36.64, "center": 0.5, "shift": 0.5
     },
     {
@@ -188,10 +188,10 @@
     },
     {
       "id": "water-tank", "place": "water", "years": [1913],
-      "title": "The wooden water tank", "date": "About 1910", "match": "Camera matched to the map",
+      "title": "The wooden water tank", "date": "Between 1896 and 1914", "match": "Camera matched to the map",
       "src": "/img/photos/1900s-eureka-water-tank.jpg", "size": [1992, 3171], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-tank",
       "alt": "A wooden water tank on a tall braced trestle with a walkway round its foot, and a windmill and a small house at the right.",
-      "text": "Looking west along Main at the tank that burned in January 1914. The windmill that pumped the well and its pump house stand at the right. Match the walkway round the foot of the tank, which the firemen’s picture of 1896 doesn’t show, and the small house under the trestle. The photographer signed the card PH, as on the card of Zion with its wings.",
+      "text": "Looking west along Main at the tank that burned in January 1914. The windmill that pumped the well and its pump house stand at the right. Match the walkway round the foot of the tank, which the firemen’s picture of 1896 doesn’t show, and the small house under the trestle. The card is marked PH, as is the card of Zion with its wings.",
       "position": [-465.99, -38.53, 3], "bearing": 274.5, "pitch": 13.88, "roll": -2.06, "fov": 50.54, "center": 0.5, "shift": 0.5
     },
     {
@@ -212,10 +212,10 @@
     },
     {
       "id": "separator-creamery", "building": "market-16", "years": [1898],
-      "title": "The Eureka Separator Creamery", "date": "Before October 1898", "match": "Building identified",
+      "title": "The Eureka Separator Creamery", "date": "Before 1904", "match": "Building identified",
       "src": "/img/photos/eureka-separator-creamery.jpg", "size": [968, 675], "credit": "Lillian Mehlhaff album, p. 11 · Eureka Pioneer Museum · JSTOR", "source": "mehlhaff-11",
       "alt": "Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front.",
-      "text": "The creamery at the south end of Market, busy with farmers’ wagons and milk cans. By October 1898 the map calls it not in operation, so the photograph is older. The building and its stack are certain. The camera’s place is estimated, because no position fits both the creamery and the houses beside it on the map of 1898. Match the tall front with its name and the lower wing beside it.",
+      "text": "The creamery at the south end of Market, busy with farmers’ wagons and milk cans. In October 1898 the map calls it not in operation, and by February 1904 it was the creamery of the Redwing Butter & Egg Company. The building is identified by its name. The camera’s place is estimated, because no position fits both the creamery and the houses beside it on the map of 1898, so the stack stands by the stone rooms at the back. Match the name board along the front and the lower wing beside it.",
       "position": [81.5, 1234, 16], "bearing": 120, "pitch": -4, "roll": 0, "fov": 30, "center": 0.5, "shift": 0.5,
       "print": [0.068, 0.0, 0.85, 0.84]
     },

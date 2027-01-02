@@ -29,7 +29,7 @@ The bank built its home in the spring of 1907, during the same building boom tha
 
 ![A wide dirt street with a belfry over a two-storey frame building at the left and brick fronts with round arches at the right](../img/photos/1910s-eureka-market-street-south.jpg)
 
-*Market Street looking south about 1913. The bank’s arches are at the right, with the Bazaar beyond them and the bell of City Hall over the fire hall at the left. [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg). [In the 3D model](/eureka/#1913/photo/market-south).*
+*Market Street looking south, between 1907 and 1922. The bank’s arches are at the right, with the Bazaar beyond them and the bell of City Hall over the fire hall at the left. [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg). [In the 3D model](/eureka/#1913/photo/market-south).*
 
 ## Schamber years
 

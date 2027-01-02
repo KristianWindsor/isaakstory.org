@@ -36,9 +36,9 @@ It was a plain wooden building at Main and Fourth, about 28 by 40 feet, with a s
 
 ![A wooden church with a tall spire and a side wing behind a picket fence, and a low house with a hipped roof at the left](../img/photos/1910s-zion-lutheran-church-and-parsonage.jpg)
 
-*Zion with its wings and the old parsonage at the left, between 1908 and 1910. Photograph postcard signed PH, [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/zionlutheraneurekaOld.jpg). [In the 3D model](/eureka/#1913/photo/zion-wings).*
+*Zion with its wings and the old parsonage at the left, between 1908 and 1910. Photograph postcard marked PH, [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/images/zionlutheraneurekaOld.jpg). [In the 3D model](/eureka/#1913/photo/zion-wings).*
 
-The parsonage had stood east of the church since 1902. In 1910 the congregation sold it to the Lutheran college as a home for one of the instructors and built a new one in its place for about $5,000.[^1937]
+The parsonage had stood east of the church since 1902. In 1910 the congregation sold it to the Lutheran college as a home for one of the instructors and built a new one in its place.[^1937][^1964]
 
 ## Music
 

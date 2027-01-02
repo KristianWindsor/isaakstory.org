@@ -19,7 +19,7 @@ The First National Bank of [Eureka, South Dakota](eureka-south-dakota.md), was k
 
 Fred W. Boettcher opened the German Bank in 1888, a year after the railroad reached Eureka.[^directory] In January 1892 he was elected the town’s first mayor.[^boettcher] The bank stood on the southeast corner of Main and Market, in a one-storey frame building dated 1891. Its door was set across the corner beneath a pediment bearing the year, and its name stood on a board above the cornice on the Main Street side.[^first-site][^photo-1891] The rival [Bank of Eureka](bank-of-eureka.md) faced it across Market Street. After that bank and the Exchange Bank closed, the German Bank had the town to itself until 1907.[^directory][^map-1904]
 
-![Five men and a dog at the corner door of a one-storey frame bank with the year 1891 in its pediment, under young trees](../img/photos/1890s-eureka-german-bank.jpg)
+![Six men and two dogs at the corner door of a one-storey frame bank with the year 1891 in its pediment, under young trees](../img/photos/1890s-eureka-german-bank.jpg)
 
 *The German Bank before 1907. Ink on the mount names Boettcher as president and two of the men as John Nipolt and Bill Frankhauser, and notes that the Dierenfeldt building replaced the bank. Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43198974). The [3D model of Eureka](/eureka/#1898/photo/frame-german-bank) shows the same view.*
 

@@ -68,7 +68,7 @@ In a town built of wood, the great fear was fire. From 1893 every business had t
 
 ![A wooden tank on a tall braced trestle with a walkway round its foot, a windmill and a small house beside it](../img/photos/1900s-eureka-water-tank.jpg)
 
-*The tank about 1910, looking west along Main, with the windmill and its pump house. Photograph postcard signed PH, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199077). [In the 3D model](/eureka/#1913/photo/water-tank).*
+*The tank before the fire, looking west along Main, with the windmill and its pump house. Photograph postcard marked PH, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199077). [In the 3D model](/eureka/#1913/photo/water-tank).*
 
 Eureka’s first telephone exchange was in [Parkhurst’s restaurant](siberian-restaurant.md) on Market Street. A line along the railroad connected Eureka with Roscoe. In 1900 the telephone office moved to City Hall.[^telephone]
 

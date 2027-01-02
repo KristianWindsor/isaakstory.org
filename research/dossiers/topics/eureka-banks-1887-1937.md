@@ -118,7 +118,7 @@ The key to the pioneer plat puts the German Bank, with Fred Boettcher’s name, 
 
 The frame bank was gone two years after the move. Emil Dierenfeldt built a brick meat market on “the corner of Main and Market Streets” in 1909, and the 1913 map shows one at 201. The other three corners held the new bank, the hotel and the town hall. Do not confuse it with Mehlhaff’s Market, which F. G. Mehlhaff bought from the German Bank in 1910. That was the old Hatz store, D3 on the plat, on Main between Second and Third.[^dierenfeldt][^sb-1913][^mehlhaff]
 
-**The museum’s print says so too.** Ink on the mount of “German State Bank” reads “Was replaced by the Emil Dierenfeldt Bldg.” The picture shows a one-storey frame bank with its door across the corner and **1891** in the pediment over it. The mount marks a man in a bowler “Boettcher, Pres.” and names John Nipolt and Bill Frankhauser. A camera matched to the 1898 map puts the cornice about 21 feet up, where the map prints 14. A crowd photographed from the hotel roof in the mid-1890s has the same building labelled “Boettcher Bank”, and east of it on Main “Mittrich-Marks” and “Herreid-Williams-Williamson Attorney at Law”, which agrees with Dr. Snow’s “east of the German Bank.” Nipolt and Frankhauser are not yet traced. See [Twelve museum and county photographs](../places/eureka-south-dakota.md#twelve-museum-and-county-photographs).[^finds-2027]
+**The museum’s print says so too.** Ink on the mount of “German State Bank” reads “Was replaced by the Emil Dierenfeldt Bldg.” The picture shows a one-storey frame bank with its door across the corner and **1891** in the pediment over it. The mount names “Boettcher, Pres.”, with an arrow that ends at the top edge of the print over the pediment, and marks two of the men as John Nipo[l]t and Bill Fran[k]hauser. Taking the man in a bowler left of the door for Boettcher is our reading. A camera matched to the 1898 map puts the cornice about 21 feet up, where the map prints 14. A crowd photographed from the hotel roof in the mid-1890s has the same building labelled “Boettcher Bank”, and east of it on Main “Mittrich-Marks” and “Herreid-Williams-Williamson Attorney at Law”, which agrees with Dr. Snow’s “east of the German Bank.” The plat key in the same book has a “F. Frankhauser Meat Market” in block A, and Dierenfeldt and August Schmidt bought the “F. D. Frankhauser Meat Market” in 1899. Bill may be of that family, but no record names him yet. Nipolt is not yet traced. The key also lists “Chas. Mitirisch, Attorney” and “Joseph Worthy, Meat Market” in block I, beside the German Bank, which fits the crowd print.[^plat][^dierenfeldt] See [Twelve museum and county photographs](../places/eureka-south-dakota.md#twelve-museum-and-county-photographs).[^finds-2027]
 
 ### Why 112–113 Market is Farmers & Merchants
 
@@ -228,9 +228,9 @@ Clerical women in town worked elsewhere: a lawyer’s stenographer, Martha Thurn
 | [Jubilee history, p. 113](../../sources/dakota/img/eureka-1887-1937/p113-bank-of-eureka.jpg) | Bank of Eureka, name legible on the wall. Seven or eight men, unnamed. | In the collection. **Not Eva’s bank.** |
 | [Jubilee history, p. 107](../../sources/dakota/img/eureka-1887-1937/p107-exchange-bank.jpg) | Exchange Bank | In the collection |
 | Gombocz, p. 263 | German Bank with a clipped corner and a dated cornice. The doorway fits 201 Market. | Read in the article[^gombocz] |
-| [“German State Bank”](https://www.jstor.org/stable/community.43198974), museum | The frame bank of 1891 at 201 Market, five men and a dog. Notes on the mount name three of them. | In the collection as [an article picture](../../../website/img/photos/1890s-eureka-german-bank.jpg), 3,700 pixels wide. Compare it with Gombocz’s reproduction.[^finds-2027] |
+| [“German State Bank”](https://www.jstor.org/stable/community.43198974), museum | The frame bank of 1891 at 201 Market, six men and two dogs. Notes on the mount name three men. | In the collection as [an article picture](../../../website/img/photos/1890s-eureka-german-bank.jpg), 3,700 pixels wide. Compare it with Gombocz’s reproduction.[^finds-2027] |
 | [Crowd at Main and Market](https://www.jstor.org/stable/community.43199196), museum | The same bank from the hotel roof, with its neighbors named on the mount | [In the collection](../../../website/img/photos/1890s-eureka-crowd-at-the-german-bank.jpg)[^finds-2027] |
-| [Market Street looking south](https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg), county library | Farmers & Merchants’ round arches about 1913 | [In the collection](../../../website/img/photos/1910s-eureka-market-street-south.jpg), 503 pixels wide[^finds-2027] |
+| [Market Street looking south](https://sdgenweb.atwebpages.com/mcpherson/images/Market_St_Eureka.jpg), county library | Farmers & Merchants’ round arches, between 1907 and 1922 | [In the collection](../../../website/img/photos/1910s-eureka-market-street-south.jpg), 503 pixels wide[^finds-2027] |
 | Aberdeen *Sunday American*, 11 July 1920 | Drawings of both 1907 buildings | A poor copy. Get a clear scan from microfilm.[^aberdeen-1920] |
 | Museum items titled “German Bank”, “Eureka German Bank”, “German Bank, Eureka, SD” and “German Bank, Eureka, S. Dak.” | Not seen | On JSTOR since the museum’s collection moved there. The saved results page has titles but no pictures. The old items 177 and 777 should be among them.[^museum] |
 | German Bank advertisement, 1911, and a blank check | Advertisement signed by Wenzlaff and Edw. Magg, both as cashiers | Same collection. Only the machine text of the advertisement was seen.[^museum] |
@@ -296,13 +296,13 @@ Checked 26 December 2026.
 
 [^aberdeen-1920]: Aberdeen *Sunday American*, 11 July 1920, “Eureka” feature. Read in a reduced reproduction. See the [Eureka dossier](../places/eureka-south-dakota.md) on its four Market Street fronts.
 
-[^plat]: *Eureka 1887–1937*, pp. 14–15, “Plat of Pioneer Business Firms of Eureka” and [key](../../sources/dakota/eureka-1887-1937.md), A10, A12, A13, B1 and I4.
+[^plat]: *Eureka 1887–1937*, pp. 14–15, “Plat of Pioneer Business Firms of Eureka” and [key](../../sources/dakota/eureka-1887-1937.md), A10, A12, A13, A16, B1, I3, I4 and I6.
 
 [^mehlhaff]: *Eureka 1887–1937*, [Mehlhaff’s Market](../../sources/dakota/eureka-1887-1937.md#mehlhaffs-market), “In 1910, it was purchased by F. G. Mehlhaff from the German Bank.” Compare [Fred G. Mehlhaff](../../sources/dakota/eureka-1887-1937.md#fred-g-mehlhaff), “known as the Hatz Store.”
 
 [^snow]: *Die Eureka Post*, [10 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-10.md), Dr. E. E. Snow, “Office im Herreid Gebäude, Ost von der Deutschen Bank,” and [28 October 1909](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md), “in seinen neuen Officen über der Deutschen Bank.”
 
-[^dierenfeldt]: *Eureka 1887–1937*, [business sketches](../../sources/dakota/eureka-1887-1937.md), “In 1909, after having moved about.”
+[^dierenfeldt]: *Eureka 1887–1937*, p. 273, [“Eureka Meat Market”](../../sources/dakota/eureka-1887-1937.md#eureka-meat-market), “In 1899, Emil Dierenfeldt and August Schmidt bought” and “In 1909, after having moved about.”
 
 [^fi-tenants]: *Eureka 1887–1937*, [business sketches](../../sources/dakota/eureka-1887-1937.md), “Fred’s Tin Shop” and Emil Schulkoski, “better known as ‘Slim.’”
 

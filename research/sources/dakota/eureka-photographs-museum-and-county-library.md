@@ -6,9 +6,9 @@ source_url: "https://www.jstor.org/site/northern-state-university/germans-from-r
 source_url_county: "https://sdgenweb.atwebpages.com/mcpherson/Photo_Library/Photo_Library.html"
 language: en
 place: "Eureka, McPherson County, South Dakota"
-period: "About 1889 to the 1920s"
+period: "The 1890s to the 1920s"
 scope: "Street views, banks, shops, a lumber yard, a creamery, the water tank and Zion Lutheran Church, with the ink and pencil notes on their mounts and the words printed on the cards."
-transcription: "The files are the scans as downloaded, unaltered. Words on mounts, cards and signs are transcribed below each picture, one block per picture, in their places on the mount. Readings in square brackets are uncertain."
+transcription: "The files are the scans as downloaded, unaltered. Words on mounts, cards and signs are transcribed below each picture, one block per picture, in their places on the mount. In each block the words before a colon, saying where the writing stands, are ours. Readings in square brackets are uncertain, and [arrow] or [line] marks a drawn mark. The captions of the county photo library are quoted from its pages."
 copyright: "The museum marks its scans © Eureka Pioneer Museum and asks that requests for reproduction go to the museum."
 note: "The museum’s catalog titles are given as on JSTOR. The album pages are one JSTOR item, 43199236, read page by page."
 relevance: "They show the frame German Bank of 1891, its neighbors on Main, City Hall, the water tank and Zion after its wings, all of which the 3D town compares with the fire maps."
@@ -23,17 +23,17 @@ related:
 
 ## German State Bank
 
-![Five men and a dog at the corner door of a frame bank with 1891 in its pediment, under young trees.](../../../website/img/photos/1890s-eureka-german-bank.jpg)  
+![Six men and two dogs at the corner door of a frame bank with 1891 in its pediment, under young trees.](../../../website/img/photos/1890s-eureka-german-bank.jpg)  
 *German State Bank* · Eureka Pioneer Museum, [JSTOR 43198974](https://www.jstor.org/stable/community.43198974)
 
 ```text
 On the mount, above the print:
-   Germ[e]n State Bank.          Boettcher, Pres. [arrow to the print]      Was replaced by the
-                                                                          Emil Dierenfeldt Bldg.
+   Germen [sic] State Bank.      Boettcher, Pres. [arrow ending at the top edge of the print]      Was replaced by the
+                                                                                                  Emil Dierenfeldt Bldg.
 In the pediment:   1 8 9 1
 On the sign along the roof:   [G]ERMAN BA[NK]
 Below the print:
-   [arrow]  John Nip[o]lt          [line]  Bill Frankhauser
+   [arrow]  John Nipo[l]t          [line]  Bill Fran[k]hauser
 ```
 
 ## Herreid-Williams Williamson Attorney at Law, Mittrich-Marks, Buettcher Bank, Worthy Meat Market
@@ -78,7 +78,7 @@ On the boxcar:   WISCONSIN CENTRAL   10724
 ```text
 Below the print:   Immigrants arriving in Eureka by train
                    Eureka depot in background
-Signs in the picture:   Billige Preise   BARGAINS        EXCHANGE SA[...]
+Signs in the picture:   [EXCH]ANGE BANK      Billige Preise   BARGAINS        EXCHANGE SA[L...]
 ```
 
 ## Water-Tank Eureka, So. Dak.
@@ -106,7 +106,7 @@ In pencil below the print:   Hill
 
 ```text
 On the front of the building:   EUREKA SEPARATOR CREAMERY CO.
-In pencil below the print:      Lassoing Horses.     2     Hill     Immigrants Cat[...]
+In pencil below the print:      Lassoing Horses.     2     Hill     Immigrants Cat[age]
 ```
 
 ## Lillian Mehlhaff Photo Views, p. 13
@@ -123,6 +123,12 @@ In pencil below the print:      Lassoing Horses.     2     Hill     Immigrants C
 Printed along the foot of the card:   GER. LUTH. CH. AND PARSONAGE.      EUREKA, SO. DAK.      PH
 ```
 
+From the [library’s page](https://sdgenweb.atwebpages.com/mcpherson/Photo_Library/zion_lutheran_church_old.html):
+
+> Zion Lutheran Church - Eureka
+>
+> This is the original Zion Lutheran [...] It is believed this church location is the same as today's Zion Lutheran Church in Eureka SD.
+
 ## Market St., Eureka
 
 ![A wide dirt street with a belfry over a frame building at the left and brick fronts with round arches at the right.](../../../website/img/photos/1910s-eureka-market-street-south.jpg)  
@@ -131,6 +137,12 @@ Printed along the foot of the card:   GER. LUTH. CH. AND PARSONAGE.      EUREKA,
 ```text
 Faintly, at the lower left:   Market St.
 ```
+
+From the [library’s page](https://sdgenweb.atwebpages.com/mcpherson/Photo_Library/eureka_Market_Street_2.html):
+
+> Market Street Looking South
+>
+> Market Street as looking from North to South. The building on the left was the city hall, later cut to one level and moved to a new site and used as a city maintenance building.
 
 ## Market St., Eureka, S.D.
 

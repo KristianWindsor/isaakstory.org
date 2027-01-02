@@ -540,10 +540,10 @@
     },
     {
       "view": "frame-german-bank",
-      "why": "Six men at the corner door of the German Bank, placed by their feet. Ink on the mount points to three of them by name. The dog at the seated man’s feet is left out.",
+      "why": "Six men at the corner door of the German Bank, placed by their feet. Ink on the mount names three men, two of them with marks that reach them. The two dogs are left out.",
       "clear": [[[362, 12], [398, 36], [410, 44], [404, 60], [386, 62], [352, 24]]],
       "people": [
-        { "who": "Man in a bowler and a dark suit", "why": "The mount marks him “Boettcher, Pres.”", "at": [404.5, 47.8], "on": 0.6, "tall": 5.8, "hat": "black bowler", "coat": "black jacket", "vest": "black", "legs": "charcoal trousers", "hands": ["down", "hip"], "stay": true },
+        { "who": "Man in a bowler and a dark suit", "why": "The mount names Boettcher as president, with an arrow ending above the print. Taking him for this man is our reading.", "at": [404.5, 47.8], "on": 0.6, "tall": 5.8, "hat": "black bowler", "coat": "black jacket", "vest": "black", "legs": "charcoal trousers", "hands": ["down", "hip"], "stay": true },
         { "who": "Young man seated on the steps", "why": "The mount names him John Nipolt.", "at": [400.9, 48.6], "on": 1.2, "seated": true, "face": 315, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "tie": "bow", "legs": "charcoal trousers", "hands": ["lap", "lap"] },
         { "who": "Man in a vest and a soft hat", "why": "The mount names him Bill Frankhauser.", "at": [400.9, 53.0], "on": 1.74, "tall": 5.8, "hat": "black brim", "vest": "black", "shirt": "white", "legs": "charcoal trousers", "hands": ["down", "down"], "stay": true },
         { "who": "Man with a hand inside his coat", "at": [396.4, 54.4], "on": 0.6, "tall": 5.7, "hat": "black bowler", "coat": "black overcoat", "legs": "black trousers", "tie": "bow", "hands": ["down", "folded"], "stay": true },

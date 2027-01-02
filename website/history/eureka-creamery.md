@@ -9,11 +9,11 @@ The Eureka Creamery made butter in a former schoolhouse on Market Street in [Eur
 
 ## The Separator Creamery
 
-An earlier creamery stood at the south end of Market Street. Farmers brought their milk there in cans to the Eureka Separator Creamery, whose name ran along its front. By October 1898 it was no longer in operation. In February 1904 the building was the creamery of the Redwing Butter & Egg Company.[^separator]
+An earlier creamery stood at the south end of Market Street. Farmers brought their milk there in cans to the Eureka Separator Creamery, whose name ran along its front. In October 1898 it was not in operation. In February 1904 the building was the creamery of the Redwing Butter & Egg Company.[^separator]
 
 ![Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front](../img/photos/eureka-separator-creamery.jpg)
 
-*The [Eureka Separator Creamery](/eureka/#1898/photo/separator-creamery) at 16 Market, before 1898. Lillian Mehlhaff’s album, p. 11, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199236?seq=11).*
+*The [Eureka Separator Creamery](/eureka/#1898/photo/separator-creamery) at 16 Market, before 1904. Lillian Mehlhaff’s album, p. 11, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199236?seq=11).*
 
 ## The wooden school
 
