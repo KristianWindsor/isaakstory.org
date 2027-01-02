@@ -35,6 +35,23 @@
         "why": "The photograph on p. 204 of Eureka 1887–1937 was matched to the map, so the round window, cross, open belfry and spire are measured from it. The book dates the picture 1893 and the steeple 1897. The paint colors are guesses."
       }
     },
+    "main-527": {
+      "paint": "#b0a38b", "trim": "#5e4f40",
+      "measured": { "years": [1898, 1904, 1913, 1921], "eaves": 10.8, "pitch": 0.76, "top": 17.6 },
+      "stands": {
+        "years": [1898, 1904, 1913, 1921],
+        "ends": { "n": 1, "s": 0.3 },
+        "chimney": [1087, -83, 1.8],
+        "windows": {
+          "w": [["sash", -90.7, 3, 2.6, 4.4], ["sash", -81.7, 3, 2.6, 4.4], ["sash", -70.9, 3, 2.6, 4.4], ["sash", -81.7, 8.5, 2.2, 2.1]],
+          "s": [["sash", 1081.2, 3, 2.6, 4.4], ["door", 1086.3, 1.5, 2.8, 6.7], ["sash", 1090.7, 3, 2.6, 4.4], ["sash", 1083.6, 10.9, 2.4, 4.2], ["sash", 1088.3, 10.9, 2.4, 4.2]],
+          "e": [["sash", -89, 3, 2.6, 4.4], ["door", -79, 1.5, 2.8, 6.7], ["sash", -71, 3, 2.6, 4.4]],
+          "n": [["sash", 1082, 3, 2.6, 4.4], ["sash", 1089, 3, 2.6, 4.4]]
+        }
+      },
+      "sources": ["museum-catholic"],
+      "why": "The museum’s print of the Catholic church also shows the parsonage, 527 Main, from the southwest: a storey and a half with the roof hipped at the north end and clipped at the gable over Main, a chimney on the ridge, three windows along the west side with one above, and a door between two windows on the south end with two above. The eaves stand about 11 feet above the ground. Its walls are darker than the church’s in the print, with dark frames. The colors are guesses, and the walls out of sight are imagined. The maps of 1898 to 1921 draw a porch on the south, which the photograph doesn’t show."
+    },
     "harrison-108": {
       "jubilee": {
         "form": "congregational", "viewFrom": 110, "years": [1913, 1921],
@@ -56,10 +73,21 @@
     },
     "market-110": {
       "paint": "#e1d9c9", "trim": "#705243", "siding": "clapboard", "until": 1913,
-      "restaurant": [1898, 1904],
-      "awning": { "years": [1898], "top": 11.3, "edge": 9.7, "out": 6 },
-      "sources": ["market-photos", "market-plan", "parkhurst-ad"],
-      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a recessed entrance, an awning and a second sign at right angles to the wall. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
+      "restaurant": [1898, 1904], "plainCornice": [1893, 1898, 1904, 1913],
+      "cornice": { "1893": 29, "1898": 29, "1904": 29, "1913": 29 },
+      "awning": { "years": [1898], "top": 11.3, "edge": 9.7, "out": 6, "text": "SIBERIAN RESTAURANT." },
+      "sources": ["museum-siberian", "market-photos", "market-plan", "parkhurst-ad"],
+      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a plain cornice, a recessed entrance, an awning lettered SIBERIAN RESTAURANT. and a second sign at right angles to the wall. Its front rises about 29 feet above the walk. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
+    },
+    "market-109": {
+      "cornice": { "1898": 18.4, "1904": 18.4, "1913": 18.4 },
+      "sources": ["museum-siberian"],
+      "why": "The Siberian Restaurant print shows the jeweler’s front next door about 18½ feet high, well above the 10 and 12 feet the maps of 1904 and 1913 print for its walls. We keep one front from 1898 to 1913. The narrower cigar factory on the 1893 plan may be another building."
+    },
+    "market-111": {
+      "cornice": { "1893": 20.8, "1898": 20.8, "1904": 20.8 },
+      "sources": ["museum-siberian"],
+      "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
     },
     "main-426": {
       "sources": ["museum-agency", "museum-crowd"],

@@ -232,7 +232,7 @@ export class Riding {
     this.unlockAt = performance.now() + 1100;
     this.model.dispose();
     this.trail?.dispose();
-    this.sound.stop();
+    this.sound.stop(true);
     this.invalidateShadow();
     for (const q of this.life.movers) q.waiting = false;
     this.model = this.life = this.trail = this.land = this.motion = this.chosen = this.quietPerson = null;

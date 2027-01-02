@@ -15,6 +15,7 @@ relevance: "They show the frame German Bank of 1891, its neighbors on Main, City
 related:
   - "eureka-1887-1937.md: the town history, with the plat key that places the German Bank and the Herreid office."
   - "eureka-market-street.md: the Siberian Restaurant and the two creameries."
+  - "eureka-pioneer-museum-prints.md: seventeen better copies from the same museum collection, with pp. 3, 7, 12 and 16 of the same album."
   - "eureka-sanborn-fire-insurance-maps-1893-1921.md: the maps the pictures are compared with."
   - "eureka-views.md: earlier photographs and postcards of the same streets."
 ---

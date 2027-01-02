@@ -13,7 +13,7 @@
 // A piece is drawn from a `range` of a batch, an instance (`mesh`, `index`), or
 // by its own `model(life, body)`. `floor` is the outline of an open underside.
 import * as THREE from 'three';
-import { figure, RIGS } from './figures.js';
+import { figure, RIGS, detail } from './figures.js';
 import { clamp, rgb } from './kit.js';
 
 /** What is as heavy as a house also hits like one. */
@@ -58,9 +58,10 @@ class Piece {
 }
 
 const cast = new Map();
-/** Where one kind of rig comes apart, with a box round each part. */
+/** Where one kind of rig comes apart, with a box round each part. A Model T of 1913 isn't one of 1921, and a phone draws fewer sides. */
 function partsOf(name) {
-  if (!cast.has(name)) {
+  const key = [name, detail.year, detail.coarse].join();
+  if (!cast.has(key)) {
     const parts = [{ what: 'rig', u: 0, v: 0, start: 0, firstIndex: 0 }], m = figure(name, true, undefined, parts);
     parts.forEach((p, i) => {
       p.count = (parts[i + 1]?.start ?? m.n) - p.start;
@@ -75,9 +76,9 @@ function partsOf(name) {
       const c = box.getCenter(new THREE.Vector3()), s = box.getSize(v);
       p.boxes = [[c.x - p.u, c.y, c.z - p.v, s.x, s.y, s.z]];
     });
-    cast.set(name, parts.filter(p => p.count));
+    cast.set(key, parts.filter(p => p.count));
   }
-  return cast.get(name);
+  return cast.get(key);
 }
 
 const isRig = thing => !thing.person && !!RIGS[thing.name]?.build;

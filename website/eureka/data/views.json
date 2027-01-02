@@ -13,11 +13,11 @@
     {
       "id": "interior", "place": "store", "years": [1893, 1898, 1904],
       "title": "Inside the hardware store", "date": "Undated photograph", "match": "Room inferred",
-      "src": "/eureka/archive/p26-hardware-interior.jpg", "size": [999, 793], "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
+      "src": "/img/photos/eureka-hardware-store-interior.jpg", "size": [3368, 2671], "credit": "Eureka Pioneer Museum · 328", "source": "museum-interior",
       "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
-      "text": "[David Isaak](/family-tree/#person/c207) stands behind the counter at the far left. A blue arrow marks [Mewing](/history/charles-mewing), the man in the pale suit. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
+      "text": "The mount reads “David Isaak – Mewing”. [David Isaak](/family-tree/#person/c207) stands behind the counter at the far left. A blue arrow marks [Mewing](/history/charles-mewing), the man in the pale suit. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
       "position": [-45.45, -57.6, 6.62], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
-      "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 1.27, "stand_on": "main-310"
+      "print": [0.102, 0.174, 0.802, 0.601], "inside": true, "stand": 1.27, "stand_on": "main-310"
     },
     {
       "id": "wheat", "place": "wheat", "building": "market-207-half", "years": [1893],
@@ -48,10 +48,11 @@
     {
       "id": "siberian", "building": "market-110", "years": [1904, 1898],
       "title": "Parkhurst’s restaurant", "date": "Undated photograph", "match": "West side of Market",
-      "src": "/img/photos/eureka-siberian-restaurant.jpg", "size": [1536, 1056], "credit": "Siberian Restaurant · print donated by Ted Straub", "source": "market-photos",
-      "alt": "A man in a dark vest and a man in white stand in the doorway beneath two RESTAURANT signs. An awning shades the jeweler’s shop on the right.",
-      "text": "The mount identifies Clarence Parkhurst in the dark vest and Ole Thorsrud’s jewelry shop on the right. Both maps show the restaurant. In 1898 the shop next door was a vacant saloon. On the [1904 plan](/history/siberian-restaurant#meals-and-rooms) it’s a jeweler’s. The photograph itself is undated.",
-      "position": [386.2, -285, 5.8], "bearing": 269.87, "pitch": 1.47, "roll": -0.23, "fov": 33.63, "center": 0.453, "shift": 0.753
+      "src": "/img/photos/eureka-siberian-restaurant-mount.jpg", "size": [3371, 2669], "credit": "Eureka Pioneer Museum", "source": "museum-siberian",
+      "alt": "A man in a dark vest and a man in white stand in the doorway beneath two RESTAURANT signs and an awning lettered SIBERIAN RESTAURANT. A wagon stands at the walk, and a striped awning shades the jeweler’s shop on the right.",
+      "text": "The mount identifies Clarence Parkhurst in the dark vest and Ole Thorsrud’s jewelry shop on the right. Below, someone wrote that Henry Straub had his first meal in Eureka in this restaurant, for 50 cents. Both maps show the restaurant. In 1898 the shop next door was a vacant saloon. On the [1904 plan](/history/siberian-restaurant#meals-and-rooms) it’s a jeweler’s. The photograph itself is undated.",
+      "position": [386.2, -285, 5.8], "bearing": 269.87, "pitch": 1.47, "roll": 0.93, "fov": 55.24, "center": 0.4632, "shift": 0.6284,
+      "print": [0.157, 0.2, 0.668, 0.58]
     },
     {
       "id": "grain-house", "place": "elevator", "building": "f4-elevator-1", "years": [1913],
@@ -64,18 +65,20 @@
     {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
       "title": "At the Knickerbocker Hotel", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
-      "src": "/eureka/archive/p071-knickerbocker-hotel.jpg", "size": [837, 624], "credit": "Eureka 1887–1937 · p. 71", "source": "jubilee-book",
-      "alt": "People sit and stand under leafy trees in front of a two-storey hotel.",
-      "text": "Follow the roof from the chimney past the sign, which still ends in BOCKER. The low wing at left comes right up to Main Street. On the 1893 map it stands back, and by 1898 it has a second storey, so the photograph falls between the two.",
-      "position": [375.5, -40.7, 5.15], "bearing": 296.99, "pitch": 2.76, "roll": -0.52, "fov": 33.09, "center": 0.5, "shift": 0.65
+      "src": "/img/photos/eureka-knickerbocker-hotel.jpg", "size": [3476, 2587], "credit": "Eureka Pioneer Museum", "source": "museum-hotel",
+      "alt": "People sit and stand under leafy trees in front of a two-storey hotel with HOTEL KNICKERBOCKER along the roof. A boy stands in the street at left.",
+      "text": "The mount reads “Geo. Knickerbocker Hotel”, and someone wrote “Harry Knickerbocker” under the man with the newspaper. Follow the roof from the chimney past the sign. The low wing at left comes right up to Main Street. On the 1893 map it stands back, and by 1898 it has a second storey, so the photograph falls between the two.",
+      "position": [375.5, -40.7, 5.15], "bearing": 296.99, "pitch": 2.76, "roll": -1.11, "fov": 41.82, "center": 0.5151, "shift": 0.5687,
+      "print": [0.042, 0.052, 0.913, 0.778]
     },
     {
       "id": "bank", "building": "market-229", "years": [1898],
       "title": "The Bank of Eureka", "date": "About 1900", "match": "Camera matched to the map",
-      "src": "/eureka/archive/p113-bank-of-eureka.jpg", "size": [1239, 1133], "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
-      "alt": "Men stand outside a corner bank with an angled entrance and a pole braced on its roof.",
-      "text": "The door faces the crossing of Main and Market. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. We don’t know who the men were. Faces and colors are imagined.",
-      "position": [371.1, 26.0, 5.08], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
+      "src": "/img/photos/1900-bank-of-eureka-corner.jpg", "size": [3339, 2695], "credit": "Eureka Pioneer Museum", "source": "museum-bank",
+      "alt": "Men stand outside a corner bank with an angled entrance, insurance notices by the door and a pole braced on its roof.",
+      "text": "The door faces the crossing of Main and Market. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. The mount names Mort Richards in the long coat at left and [Charles Pfeffer](/history/bank-of-eureka) in the bowler to the right of the door. The others are unnamed. Faces and colors are imagined.",
+      "position": [371.1, 26.0, 5.08], "bearing": 237.89, "pitch": 6.18, "roll": 1.0, "fov": 43.68, "center": 0.4913, "shift": 0.4544,
+      "print": [0.013, 0.012, 0.972, 0.874]
     },
     {
       "id": "frame-german-bank", "building": "market-201", "years": [1898, 1904],
@@ -148,11 +151,12 @@
     {
       "id": "straub", "building": "pfeffer-533", "years": [1893, 1898],
       "title": "Frey and Straub’s store", "date": "Undated photograph", "match": "Camera matched to the map",
-      "src": "/eureka/archive/p034-straub-store.jpg", "size": [830, 491], "credit": "Eureka 1887–1937 · p. 34", "source": "jubilee-book",
+      "src": "/img/photos/eureka-frey-und-straub.jpg", "size": [3687, 2439], "credit": "Eureka Pioneer Museum", "source": "museum-straub",
       "alt": "A two-storey store with German lettering along its porch and people outside.",
-      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice. The model keeps the painted lettering while the porch stands. We don’t know when the sign came down.",
-      "cameras": { "1898": { "position": [-108.3, 331.4, 5.31], "fov": 18.7 } },
-      "position": [-108.3, 323.1, 5.31], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
+      "text": "The mount calls it Henry Straub’s first business venture, in 1894, making furniture and doing carpentry. The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice. The model keeps the painted lettering while the porch stands. We don’t know when the sign came down.",
+      "cameras": { "1898": { "position": [-108.3, 331.4, 5.31], "fov": 28.41 } },
+      "position": [-108.3, 323.1, 5.31], "bearing": 179.83, "pitch": 4.25, "roll": -0.27, "fov": 26.43, "center": 0.4877, "shift": 0.4355,
+      "print": [0.098, 0.06, 0.777, 0.7]
     },
     {
       "id": "zion", "place": "zion", "building": "main-201", "years": [1898, 1904],
@@ -230,10 +234,11 @@
     {
       "id": "catholic", "building": "main-526", "years": [1898, 1904],
       "title": "The Catholic church", "date": "1897 or later", "match": "Camera matched to the map",
-      "src": "/eureka/archive/p204-catholic-church.jpg", "size": [426, 510], "credit": "Eureka 1887–1937 · p. 204", "source": "jubilee-book",
-      "alt": "Four men on the steps of a white wooden church with a round window, an open belfry and a cross.",
-      "text": "Match the round window, the open belfry and the cross. The book labels the photograph 1893, but its history of the church dates the steeple to 1897.",
-      "position": [911.6, 19.2, 6.13], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
+      "src": "/img/photos/eureka-catholic-church-and-parsonage.jpg", "size": [3399, 2647], "credit": "Eureka Pioneer Museum", "source": "museum-catholic",
+      "alt": "Four men on the steps of a white wooden church with a round window, an open belfry and a cross. The parsonage stands to the right.",
+      "text": "Match the round window, the open belfry and the cross. The mount names the house on the right as the parsonage. Its roof is hipped at the back and clipped over the gable. The book labels the photograph 1893, but its history of the church dates the steeple to 1897.",
+      "position": [911.6, 19.2, 6.13], "bearing": 43.64, "pitch": 10.98, "roll": 0.51, "fov": 29.34, "center": 0.3362, "shift": 0.4592,
+      "print": [0.006, 0.006, 0.994, 0.898]
     },
     {
       "id": "lake", "place": "school", "building": "pfeffer-403-b", "years": [1921],
@@ -287,10 +292,10 @@
     {
       "id": "main", "place": "store", "years": [1921],
       "title": "East along Main Street", "date": "Undated postcard", "match": "Street identified",
-      "src": "/eureka/archive/p31-main-street.jpg", "size": [600, 380], "credit": "CardCow · 434083", "source": "main-card",
-      "alt": "The side of the Isaak awning at left and a view down the broad business street lined by shops.",
-      "text": "The edge of the awning gives away the location. Put the store on the left and follow the street east toward the railroad. The angle and distance are estimates. Other shops may have changed between the survey and the picture.",
-      "position": [-186.1, 3.7, 4.39], "bearing": 80.99, "pitch": -2.12, "roll": 1.16, "fov": 25.46, "center": 0.499, "shift": 0.633
+      "src": "/img/photos/eureka-main-street-east.jpg", "size": [825, 530], "credit": "McPherson County photo library · card 90446", "source": "main-card-library",
+      "alt": "The end of the Isaak awning, lettered ISAAK’S 5¢ 10¢ STORE, at left and a view down the broad business street lined by shops.",
+      "text": "The card is printed “90446 Main St. Eureka, So. Dak.” The edge of the awning gives away the location. Put the store on the left and follow the street east toward the railroad. The angle and distance are estimates. Other shops may have changed between the survey and the picture.",
+      "position": [-186.1, 3.7, 4.39], "bearing": 80.99, "pitch": -2.12, "roll": 1.14, "fov": 25.64, "center": 0.4759, "shift": 0.6149
     },
     {
       "id": "hunters", "place": "store", "years": [1921],

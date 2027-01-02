@@ -2,7 +2,7 @@
 // None of it is on the fire maps. Where each kind belongs is taken from the photographs and noted below.
 import * as THREE from 'three';
 import { LAYER as L, Cuts, Mesher, rgb, lerp, clamp, bounds, area, seeded, shade, distanceToEdge, inside } from './kit.js';
-import { figure, wheelFigure, RIGS } from './figures.js';
+import { figure, wheelFigure, RIGS, detail } from './figures.js';
 import { TownMaterial, darkness, stateTexture, air, HAZE } from './materials.js';
 import { Bustle } from './bustle.js';
 import { LiveShadow } from './light.js';
@@ -33,6 +33,7 @@ function east(path, d) {
 export class Life extends THREE.Group {
   constructor(survey, town, terrain, builtTown, skins, { density = 1, photos = [] } = {}) {
     super(); const day = DAYS[survey.year]; Object.assign(this, { survey, terrain, site: builtTown.site, day, density });
+    Object.assign(detail, { coarse: density < 1 ? .7 : 0, year: survey.year }); // fewer sides on phones, and the cars of the year
     this.town = builtTown;
     this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
     this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, 'gait'); this.plain = new TownMaterial(skins, this.state, this.signs.texture);

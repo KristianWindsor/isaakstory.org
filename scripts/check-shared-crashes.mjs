@@ -387,7 +387,7 @@ await withScripts(async (load) => {
   // Pushing somebody else's building gently is enough to take it over, and to be offered to put it back.
   eve.leave();
   pass(.5);
-  ann.ram(index);
+  ann.ram(index, 60, 15); // a Model T's blow, which leaves the house in the open
   settle();
   eve.mount(1400, 1400);
   pass(.5);
