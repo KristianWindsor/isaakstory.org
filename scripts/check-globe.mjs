@@ -1,7 +1,7 @@
 // Checks the globe's data against itself, the pages it links to and the distances that people of the time gave.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
-import { SLOTS, select, sheet } from '../website/globe/js/relief.js';
+import { SLOTS, select, sheet, Tiles, mercator, levelOf, BIAS, DEEPEST } from '../website/globe/js/relief.js';
 import { prepareChart } from '../website/globe/js/chart.js';
 import { Tracks } from '../website/globe/js/tracks.js';
 import { shared } from '../website/globe/js/lines.js';
@@ -267,17 +267,72 @@ for (let i = 0; i < column.points.length; i += 8) {
 }
 
 // ---- Close-up map layers
-const relief = data('relief.json').map(sheet), water = data('water.json').map(sheet);
+const relief = data('relief.json').map(sheet), water = data('water.json').map(sheet), tiles = new Tiles(relief);
 const inside = ([w, s, e, n], [x, y]) => x >= w && x <= e && y >= s && y <= n;
-for (const collection of [relief, water]) {
-    unique(collection.map(layer => layer.name), 'local maps');
-    check(!select(collection, { lon: 29, lat: 46, span: 12600 }).length, 'the world view should not request local maps');
-    for (const p of journey.places) {
-        const [lon, lat] = p.at;
-        const near = select(collection, { lon, lat, span: 25 });
-        check(near.length <= SLOTS && near.some(({ item, alpha }) => alpha > .9 && inside(item.bounds, p.at)), p.id + ': missing close-up map');
-        check(near.every(({ item }, i) => !i || item.resolution <= near[i - 1].item.resolution), p.id + ': detail drawn behind coarse map');
+unique(relief.map(layer => layer.name), 'relief sheets');
+unique(water.map(layer => layer.name), 'local maps');
+check(!select(water, { lon: 29, lat: 46, span: 12600 }).length, 'the world view should not request local maps');
+for (const p of journey.places) {
+    const near = select(water, { lon: p.at[0], lat: p.at[1], span: 25 });
+    check(near.length <= SLOTS && near.some(({ item, alpha }) => alpha > .9 && inside(item.bounds, p.at)), p.id + ': missing close-up map');
+    check(near.every(({ item }, i) => !i || item.resolution <= near[i - 1].item.resolution), p.id + ': detail drawn behind coarse map');
+}
+// The relief is baked into tiles. Plan a view looking straight down, as the page samples it: by default a
+// screen of 1200 × 800 pixels at twice the density, so that `span` kilometers fill 1040 of its 1200 pixels.
+function plan({ lon, lat, span }, { width = 1200, height = 800, room = Infinity } = {}) {
+    const points = [], km = span / Math.min(width, height * 1.3) / 2, nx = Math.ceil(width / 36), ny = Math.ceil(height / 36);
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+        const dx = (i / nx - .5) * width * 2 * km, dy = (j / ny - .5) * height * 2 * km;
+        const y = lat + dy / 111.195, x = lon + dx / (111.195 * Math.cos(lat * Math.PI / 180));
+        if (Math.abs(y) > 80 || Math.abs(x - lon) > 90) continue;
+        points.push({ x, y: mercator(y), size: km / (111.195 * Math.cos(y * Math.PI / 180)), weight: 1 });
     }
+    return tiles.plan(points, room).tiles.map(t => ({ ...t, sources: tiles.sources(t.z, t.x, t.y) }));
+}
+/** The tile that a view bakes for a pixel at a point, with its sheets, or undefined */
+function tileAt({ span }, [lon, lat]) {
+    const x = lon, y = mercator(lat), size = span / 1040 / 2 / (111.195 * Math.cos(lat * Math.PI / 180));
+    const z = Math.min(Math.min(DEEPEST, Math.floor(levelOf(size) + BIAS + .5)), tiles.deepest(x, y)), n = 2 ** z;
+    if (z < 0) return undefined;
+    const tx = Math.floor((x + 180) / 360 * n), ty = Math.floor((y + 180) / 360 * n), sources = tiles.sources(z, tx, ty);
+    return sources ? { z, x: tx, y: ty, sources } : undefined;
+}
+// A sheet shows at least at half strength
+const covers = (item, [lon, lat]) => {
+    const [w, s, e, n] = item.box, y = mercator(lat), fx = (e - w) * item.feather / 2, fy = (n - s) * item.feather / 2;
+    return inside([w + fx, s + fy, e - fx, n - fy], [lon, y]);
+};
+check(plan({ lon: 29, lat: 46, span: 12600 }).every(t => t.sources.every(s => s.name.startsWith('world-4'))), 'the world view should use only the world sheets');
+// A view may fill 70% of the atlas: of 16 × 16 tiles, or 8 × 8 where the GPU can't make one 4,096 texels wide.
+// A large screen, such as a 5K display, gets coarser tiles.
+for (const view of [{ lon: -105.5, lat: 39, span: 600 }, { lon: 21, lat: 50.6, span: 1900 }, { lon: -25, lat: 38, span: 12600 }, { lon: -99, lat: 45, span: 75 }]) {
+    for (const screen of [{}, { width: 2560, height: 1440 }]) for (const room of [179, 44]) {
+        const planned = plan(view, { ...screen, room });
+        check(planned.length && planned.length <= room, `${JSON.stringify(view)}: ${planned.length} tiles for an atlas with room for ${room}`);
+    }
+    check(plan(view).every(t => t.sources.length <= 12), `${JSON.stringify(view)}: a tile needs more sheets than the GPU holds`);
+}
+// Each part of a tile gets the coarsest sheet as fine as the tile, or else the finest there is
+for (const [lon, lat, span] of [[29, 46.5, 820], [-105.5, 39, 600], [-122, 47, 900], [-99.5, 45.8, 150]]) {
+    for (const t of plan({ lon, lat, span })) {
+        const size = 360 / (254 * 2 ** t.z);
+        for (let i = 1; i < 4; i++) for (let j = 1; j < 4; j++) {
+            const at = [(t.x + i / 4) * 360 / 2 ** t.z - 180, (t.y + j / 4) * 360 / 2 ** t.z - 180];
+            const shows = list => list.filter(item => inside(item.inner, at));
+            const best = shows(tiles.near(...at).filter(item => item.resolution >= size / 6)).reduce((a, b) => Math.min(a, b.resolution <= size * 1.05 ? Math.max(b.resolution, size / 1.05) : b.resolution), Infinity);
+            const got = Math.min(...shows(t.sources).map(item => item.resolution));
+            check(!(got > best * 1.3), `tile ${t.z}/${t.x}/${t.y} shows ${got.toFixed(5)}° at ${at.map(v => v.toFixed(2))} where ${best.toFixed(5)}° would do`);
+        }
+    }
+}
+for (const p of journey.places) {
+    const tile = tileAt({ lon: p.at[0], lat: p.at[1], span: 75 }, p.at);
+    check(tile?.sources.some(s => covers(s, p.at) && s.resolution * 111195 * Math.cos(p.at[1] * Math.PI / 180) < 200), p.id + ': missing close-up relief');
+    check(tile?.sources.every((s, i, list) => !i || s.resolution <= list[i - 1].resolution), p.id + ': detail drawn behind coarse relief');
+}
+for (const item of relief) {
+    const [w, s, e, n] = item.inner;
+    check(w < e && s < n && item.feather > 0 && item.feather < .5, item.name + ': check the feather');
 }
 for (const { name, width, height } of relief) {
     const file = readFileSync(at('website/globe/data/relief-' + name + '.webp'));
@@ -293,11 +348,8 @@ const coasts = {
         [39.73, 41], [41.73, 41.7], [39.72, 43.59], [38.31, 46.73], [34.17, 44.55], [30.73, 46.47]],
 };
 function fineReliefAt(view, [lon, lat]) {
-    return select(relief, view).some(({ item, alpha }) => {
-        const [w, s, e, n] = item.bounds, dx = (e - w) * .1, dy = (n - s) * .1;
-        const meters = item.resolution * 111195 * Math.cos(lat * Math.PI / 180);
-        return alpha > .9 && meters < 100 && inside([w + dx, s + dy, e - dx, n - dy], [lon, lat]);
-    });
+    const meters = item => item.resolution * 111195 * Math.cos(lat * Math.PI / 180);
+    return Boolean(tileAt(view, [lon, lat])?.sources.some(item => meters(item) < 100 && covers(item, [lon, lat])));
 }
 for (const [region, points] of Object.entries(coasts)) for (const [lon, lat] of points) {
     const view = { lon, lat, span: 75 };
@@ -342,7 +394,12 @@ for (const { a, b, shape, along, tint } of [chart.banks, ...chart.rivers]) {
         && tint.length === shape.length * 2 && a.every(Number.isFinite) && b.every(Number.isFinite), 'invalid water lines');
 }
 for (const [lon, lat] of [[-122, 47], [-112, 33], [-91, 34], [-81, 28], [-3, 40], [14, 42], [38, 41], [47, 43]]) {
-    check(select(relief, { lon, lat, span: 1400 }).some(({ item, alpha }) => alpha > .8 && inside(item.bounds, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
+    check(tileAt({ lon, lat, span: 1400 }, [lon, lat])?.sources.some(item => item.regional !== false && !item.name.startsWith('world') && covers(item, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
+}
+// Mountains everywhere get the world sheets: the Himalaya, Andes, Alps, East African highlands, Rockies of
+// Canada, New Zealand, Kamchatka, Patagonia and the Urals
+for (const [lon, lat] of [[86.9, 28], [-70, -15], [10, 46.5], [37.3, -3], [-117, 52], [170, -43.5], [159, 54], [-72, -50], [59.5, 60]]) {
+    check(tileAt({ lon, lat, span: 2000 }, [lon, lat])?.sources.some(item => covers(item, [lon, lat])), 'no world relief at ' + [lon, lat]);
 }
 // Check polygon coverage where omitting a river area, lake or estuary
 // from the source query would leave just a centerline at close range.
@@ -405,9 +462,9 @@ for (const f of labels.features) if (f.properties.region) {
     check(area && inside(area.bounds, f.geometry.coordinates), f.properties.name + ': missing water region');
 }
 for (const { id, view: [lon, lat, span] } of stops) {
-    const layers = select(relief, { lon, lat, span });
-    check(layers.some(({ item, alpha }) => inside(item.bounds, [lon, lat]) && alpha > .5), id + ': no relief');
-    if (id === 'kulm') check(layers.some(({ item }) => item.name === 'kulm'), 'regional maps crowd out the Kulm sheet');
+    const tile = tileAt({ lon, lat, span }, [lon, lat]);
+    check(tile?.sources.some(item => covers(item, [lon, lat])), id + ': no relief');
+    if (id === 'kulm') check(tile?.sources.some(item => item.name === 'kulm'), 'regional maps crowd out the Kulm sheet');
 }
 
 // ---- The background
