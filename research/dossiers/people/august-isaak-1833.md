@@ -22,7 +22,7 @@ related_ids:
 
 # August Isaak Sr. and Christine Ziegler
 
-Last researched 31 December 2026. See [Johann](johann-isaak-1798.md), [Luise](luise-mueller-isaak-1804.md) and [William](william-isaak-1876.md) for the family’s sponsors and William’s two House terms. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
+Last researched 1 January 2027. See [Johann](johann-isaak-1798.md), [Luise](luise-mueller-isaak-1804.md) and [William](william-isaak-1876.md) for the family’s sponsors and William’s two House terms. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
 
 **Two different fathers.** August Sr. of Tarutino was Johann’s son. [Gottlieb](gottlieb-isaak-1834.md) and his brother August of Kulm were Karl’s sons. Richard’s chart would make August Sr. and Gottlieb paternal first cousins. The missing proof is one generation above them.[^parents][^marry][^kulm][^chart]
 
@@ -52,7 +52,7 @@ A later introduction calls Gottlieb the elder August’s “first cousin” and 
 
 **Update, 31 December 2026.** The encyclopedia now states plainly that Johann and Karl were brothers, in the [Johann article](../../../website/history/johann-isaak-1798.md) and the August Sr. article. No record names their parents, and the chart and Fred S. Isaak’s tradition may depend on each other. What tipped it: Johann at Kulm in 1823 and as a godfather there in 1834, the founding-family tradition of 1815, and Ernst Isaak, the chart’s fifth son, as godfather to Johann’s son Christian at Tarutino in 1830. Nothing contradicts the brotherhood. See the [Johann dossier](johann-isaak-1798.md#godparents-and-neighbors). The proof one generation up is still missing.
 
-The [Andreas investigation](andreas-isaak-c1751.md#flegels-reconstruction) reports that Flegel puts Karl under Andreas and leaves Johann separate, without a father. That leaves the brotherhood **unproved**, even if the name of Karl’s father were settled. An unlinked entry does not exclude kinship either. August Jr. remembered an unnamed grandfather from Brandenburg born in 1790. Richard gives Johann 14 August 1798 at Blacka in Poland, Louisa 3 November 1804 at Schadeck. The later family account has 1790–1865. Wahl indexes Johann as 1798 in one Dennewitz book and about 1800 in another. Confirm their identities before choosing between years or identifying Blacka with a modern village.[^flegel][^jr][^chart][^family][^books]
+The [Andreas investigation](andreas-isaak-c1751.md#flegels-reconstruction) reports that Flegel puts Karl under Andreas and leaves Johann separate, without a father. That leaves the brotherhood **unproved**, even if the name of Karl’s father were settled. An unlinked entry does not exclude kinship either. August Jr. remembered an unnamed grandfather from Brandenburg born in 1790. Richard gives Johann 14 August 1798 at Blacka in Poland, Louisa 3 November 1804 at Schadeck. The later family account has 1790–1865. Wahl indexes Johann as 1798 in one Dennewitz book and about 1800 in another. The [Dennewitz profiles](johann-isaak-1798.md#the-black-sea-german-profiles) connect the couple with those pages and supply a marriage in 1821 and Johann’s death on 30 May 1865. Keep Blacka unidentified.[^denfamily][^flegel][^jr][^chart][^family][^books]
 
 ## From Tarutino to the Kuban
 
@@ -65,13 +65,13 @@ The church lists give Johann Isaak and Luise Mueller ten children. Ralph Ruff’
 | Rosina | Kulm, about August 1823 | Died at Dennewitz 5 February 1838, aged 14 years 6 months. The entry names both parents |
 | Karl Ludwig | Tarutino, 11 September 1825 | Married Katharina Schmied 22 May 1847. Died 4 September 1852 |
 | Johann | Tarutino, 25 January 1828 | Married Dorothea Hehr 7 October 1848. Eight children at Dennewitz, 1851–64 |
-| Christian | Tarutino, 3 September 1830 | Married Justina Fischer 1 November 1851. Children at Dennewitz, 1853–78 |
+| Christian | Tarutino, 3 September 1830 | Married Justina Fischer 1 November 1851. Children at Dennewitz, 1853–78. Died 13 June 1889[^denfamily] |
 | **August** | Tarutino, 14 February 1833 | Married Christina Ziegler 13 October 1855 |
 | Justina | Dennewitz, 30 December 1835 | Married Christian Hensel of Kulm 23 November 1856. Two sons Friedrich in [the Grossliebental lists](../places/sofiental-bessarabia.md) of 1860 and 1861, then children at Neu-Posttal into the 1870s |
 | Wilhelmina | Dennewitz, 30 August 1839 | Died 21 April 1840 |
 | Daniel | Dennewitz, 21 June 1841 | Died 10 October 1852, aged 11 years 3 months |
 | Friedrich | Dennewitz, 23 January 1844 | Died 5 October 1852, aged 8 years 8 months |
-| Karolina | About 1845 | Married Michael Brost 15 February 1863, aged 17, daughter of Johann |
+| Karolina | 11 March 1846 | Married Michael Brost 15 February 1863, listed as 17, daughter of Johann[^denfamily][^siblings] |
 
 **The family was at Kulm in 1823, at Tarutino by 1825 and at Dennewitz by the end of 1835.** Rosina’s birthplace comes from her death entry. The Kulm birth lists start in 1824, so no birth is on record. It is the only church record found so far that puts Johann in Karl’s village, where Richard also has him settle in 1815.[^siblings][^chart]
 
@@ -79,9 +79,9 @@ The church lists give Johann Isaak and Luise Mueller ten children. Ralph Ruff’
 
 **Where the chart needs correcting.** Richard has Justina die in childhood. The bride of 1856 was Justina, 20, daughter of Johann, born at Dennewitz, which fits the birth of 1835. He lists Daniel and Fred without descendants, and they died as boys. Rosina and Wilhelmina are missing. For Christian’s son Johann he gives 26 January 1869, where the birth lists have 26 February. A Johann, 17, son of Christian, married Christine Jeske on 29 January 1888.[^chart][^sixties][^siblings]
 
-**Christian was dead by February 1890.** His daughter Helene, 17, married Johann Fischer on the 11th of that month, and the index marks her father as deceased. Another daughter, Theresia, born on 22 October 1875, married Heinrich Mueller on 10 November 1891. Either could be one of the chart’s three unnamed daughters. The older girls Christina, Justina, Dorothea, Karolina and Louisa could be too.[^siblings][^seventies]
+**Christian died 13 June 1889.** The Dennewitz and Flegel profiles agree on the day. Both may rely on the same page.[^denfamily] His daughter Helene, 17, married Johann Fischer on 11 February 1890, and the index marks her father as deceased. Another daughter, Theresia, born on 22 October 1875, married Heinrich Mueller on 10 November 1891. Either could be one of the chart’s three unnamed daughters. The older girls Christina, Justina, Dorothea, Karolina and Louisa could be too.[^siblings][^seventies]
 
-**Karolina is the least certain.** The index names her father, which the births of her Brost children didn’t. It gives Katzbach as her birthplace, the same as the groom’s, and no birth entry has turned up in either village.[^siblings]
+**Karolina.** The [family-book comparison](johann-isaak-1798.md#children) places her with Johann and Luise, giving the date and Dennewitz. The marriage index gives Katzbach and age 17. She was a few weeks short of seventeen on the family-book date. No birth entry has turned up in either village.[^siblings][^denfamily]
 
 August, 22, and Christina Ziegler, 21, married in Alt Elft parish on **13 October 1855**. Both fathers are described as from Dennewitz. Adam’s daughter Christine was born on 12 March 1834 at Beresina, baptized 15 March. The mother’s name appears as Catharina Tramnitzkye and Katharina Tramnitsky. The fathers’ names, birth villages and ages fit independently of the later tree.[^marry][^parents][^ziegler]
 
@@ -178,6 +178,7 @@ Checked 27–28 December 2026. Footnotes give the precise editions and entry poi
 
 ## Citations
 
+[^denfamily]: Black Sea German Research, [Dennewitz F215](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131), Johann, Louisa and their children, S4, 1766617-1 p. 127 and 1768318-1 p. 56. Compare [Flegel F09726](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24004&tree=327), Christian.
 [^atlas10]: Hutchinson County atlas, 1910, [Patrons’ Reference Directory](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), explanation and Wm. Isaak Jr. [Extract](../../sources/dakota/hutchinson-county-isaak-patrons-1910.md). [Susquehanna, p. 53](https://sdgenweb.atwebpages.com/Hutchinson/maps_1910_platmaps.pdf#page=25), section 28.
 
 [^parents]: R. Reuben Drefs and collaborators, Odessa Digital Library, [1833–39 births](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino August 1883193/2 p. 94 no. 14, Beresina Christine 1882643/1 p. 154 no. 100, Kulm Gottlieb on the same film p. 167 no. 323. Compare *Isak* August in 1839, 1882649/3 p. 125 no. 35, mother indexed Steinke.

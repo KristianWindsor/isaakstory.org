@@ -22,11 +22,11 @@ places:
 
 # Alice Estelle Isaak Lamson (1921–1989)
 
-Last researched 31 December 2026.
+Last researched 1 January 2027.
 
-Alice was the elder daughter of [Albert Isaak](albert-isaak-1887.md) and [Eva Roesch](eva-roesch-isaak-1900.md) and the only sister of [Allegra McBirney](allegra-isaak-mcbirney-1927.md). She ran a gift shop in Santa Barbara. The [obituary index](#the-two-surnames) connects **Alice Isaak Lamson** with the **Alice Estelle Lamson** buried at Goleta. Her full birth date matches the South Dakota filing. She died in Santa Barbara on **3 November 1989**.[^obit][^goleta][^birth][^albert]
+Alice was the elder daughter of [Albert Isaak](albert-isaak-1887.md) and [Eva Roesch](eva-roesch-isaak-1900.md) and the only sister of [Allegra McBirney](allegra-isaak-mcbirney-1927.md). She ran a gift shop in Santa Barbara and married [Robert Ward Lamson](#robert-ward-lamson).[^pair] The [obituary index](#the-two-surnames) connects **Alice Isaak Lamson** with the **Alice Estelle Lamson** buried at Goleta. Her full birth date matches the South Dakota filing. She died in Santa Barbara on **3 November 1989**.[^obit][^goleta][^birth][^albert]
 
-**Resume here.** Ask for [obituary 18B-52](https://sbgen.org/start-your-search/search-database/#/search/80593) from the Gledhill Library scrapbooks. Check for the shop, the date she came to California and a husband’s name. A second Lamson in the next numbered space is a lead.[^robert]
+**Resume here.** Look for Robert W. Lamson and Alice E. Isaak in the [California marriage index](https://www.ancestry.com/search/collections/1144), Santa Barbara County, 18 May 1968. Compare their ages with the birth entries. Request obituaries [18B-52](https://sbgen.org/start-your-search/search-database/#/search/80593) and [18D-88](https://sbgen.org/start-your-search/search-database/#/search/14060) for the shop name and the couple’s movements.[^pair][^robert]
 
 ## What we know
 
@@ -38,6 +38,7 @@ Alice was the elder daughter of [Albert Isaak](albert-isaak-1887.md) and [Eva Ro
 | 1935 | Moved to Cedar Falls with the family | Albert’s recollection and the 1940 schedule[^albert][^c40] |
 | 1940 | Eighteen, attending school, H-4 completed. Parents in women’s apparel, sister in grade school | 1940 census[^c40] |
 | about May 1962 | Living with her parents in Santa Barbara and running a gift shop at a downtown attraction printed as “El Paso,” identifiable as El Paseo | Albert’s reminiscences and the telephone directory[^albert][^paseo] |
+| 18 May 1968, reported | Married Robert Ward Lamson in Santa Barbara, California | Member trees, exact date pending a record[^pair] |
 | 3 November 1989 | Died aged 68 in Santa Barbara. Goleta Cemetery, section 6 East, lot 124, space 5 | Cemetery index[^goleta] |
 | — | Grouped as **Alice Lamson** with Albert, Eva and Allegra McBirney in folder 50 of the Anne Roesch Larson Collection | Finding aid[^larson] |
 
@@ -49,7 +50,17 @@ The Santa Barbara County Genealogical Society has two complementary entries. The
 
 **April or May?** LocateAncestors gives Alice E. Lamson the same death date but **8 April 1921** and a Redwood City ZIP code. That row alone would be unsafe. Prefer the record filed four days after 8 May, independently matched by the cemetery. A ZIP code in that listing does not settle place of death. The other California Alice Lamson entries do not supply this combination of dates and names.[^locate][^birth][^goleta]
 
-**The same cemetery lot.** Robert Ward Lamson (24 October 1917 – 9 July 2004) is in space 6 of the same lot. That makes him a good candidate for the husband. Neither entry states the relationship. Avoid inferring a wedding year from her living arrangements in 1962. Compare his obituary with hers before adding a spouse.[^robert]
+## Robert Ward Lamson
+
+**Identification.** Robert Ward Lamson occupies space 6 of the same lot as Alice in space 5. The mortuary and place of death agree too. That initially made him a candidate. The family identifies Robert W. Lamson, born about 1928. The marriage leads pair Robert Ward Lamson and Alice Estelle Isaak. The archive folder and obituary index establish her later surname. Together these are enough to link the couple.[^robert][^goleta][^pair][^larson][^obit]
+
+**Birth.** Use **24 October 1927, Los Angeles County**. The birth index gives his full name and mother’s maiden name Gehman. A Robert W. Lamson listing for Santa Barbara County gives the identical birth date and **9 July 2004**, the day in the cemetery index. The cemetery’s **24 October 1917** and age 86 agree with each other but are ten years off. He was 76. An estimated 1928 is consistent with an age of forty at the reported wedding. The birth index does not establish the city of Los Angeles.[^rbirth][^rdeath][^robert]
+
+**Namesakes.** A separate Robert W. Lamson born in Los Angeles County **28 December 1917** has mother Mahooney, a different birthday and a different maternal surname. The Robert Warren, Robert Donald and Wesley Abbott results have different given names, families and dates. The older Robert named as father in some trees belongs to another generation. Goleta gives Santa Barbara **in California**. Discard the Honduras location in two trees.[^rbirth][^robert][^pair]
+
+**Wedding.** Four of the eight Robert Ward results give 18 May 1968 in Santa Barbara, California. A fifth names the couple without a date. These could share an index entry. Ancestry blocked the search and FamilySearch returned no readable entry. Both publish the same state index. The [county clerk](https://www.countyofsb.org/acr-clerk-recorder-available-records) does not expose vital indexes to the public. Keep the exact day here pending a record. Alice’s 1962 household does not by itself date a wedding.[^pair]
+
+**Texas.** No document located ties Alice or Robert to the orchard in a family recollection. The stronger match is [Edward and Hulda Isaak on McColl Road](edward-isaak-1889.md#outside-mcallen), where the 1950 schedule places them on a farm. This does not exclude a different Texas stay by the Lamsons.[^texas]
 
 ## The two photographs
 
@@ -67,6 +78,7 @@ Albert wrote of his daughter meeting travelers at a downtown historic attraction
 | South Dakota file 206780 and Goleta Cemetery 284433[^birth][^goleta] | Exact birth match, parents, death and burial | Indexes |
 | Obituary 18B-52 and Larson folder 50[^obit][^larson] | Isaak and Lamson together, both sisters | Index and finding aid |
 | 1930 and 1940 schedules[^c30][^c40] | Household, initial, schooling | Neither names her school |
+| Birth and death listings for Robert, Goleta, family identifications[^rbirth][^rdeath][^robert][^pair] | Marriage partner and correction to 1927 | Marriage record still to be seen |
 | Albert and Allegra’s recollections[^albert][^store] | Errands, apartment, store, move and gift shop | Later family accounts |
 | Jubilee history, p. 211[^scouts] | Portrait key and troop activities | Online text lacks pictures |
 | City history and July 1962 telephone directory[^paseo] | Identify the shopping district | No operator named |
@@ -84,6 +96,10 @@ Searched the Library of Congress telephone book OCR, [Santa Barbara volumes 0358
 Online indexes and catalogs checked 31 December 2026.
 
 
+[^pair]: Family identification and Ancestry member-tree results supplied for comparison, December 2026, Robert Ward Lamson, eight cards on one page. Search the [California marriage index](https://www.ancestry.com/search/collections/1144) or [FamilySearch collection 1949339](https://www.familysearch.org/en/search/collection/1949339), Lamson with spouse Isaak, 1968. No marriage entry examined.
+[^rbirth]: [California Birth Index, Robert Ward Lamson](https://californiabirthindex.org/birth/robert_ward_lamson_born_1927_1127044), 24 October 1927, mother Gehman. Compare the 1917 entry in [Robert Lamson results](https://californiabirthindex.org/fullname/lamson/robert). Public index copy checked 31 December 2026, no certificate.
+[^rdeath]: [LocateAncestors, Robert Lamson](https://www.locateancestors.com/robert-lamson/), Robert W., 24 October 1927 to 9 July 2004, Santa Barbara County. Secondary listing checked 31 December 2026.
+[^texas]: [1950 census, Hidalgo County, Texas](https://nara-1950-census.s3.amazonaws.com/1950census/43290879-Texas/43290879-Texas-124779/43290879-Texas-124779-0017.jpg), 108-44, sheet 16, lines 17–18. [Extract](../../sources/dakota/1950-census-hidalgo-edward-isaak.md).
 [^birth]: South Dakota Department of Health, [birth index over 100 years](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), surname Isaak, file 206780. [Index transcription](../../sources/dakota/roesch-family-birth-index-1900-1924.md).
 [^c30]: [1930 census, Eureka](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), ED 45-2, sheet 2B, lines 66–69. [Extract](../../sources/dakota/1930-census-eureka-albert-isaak.md).
 [^scouts]: *Eureka 1887–1937*, p. 211, [Girl Scouts](../../sources/dakota/eureka-1887-1937.md#girl-scouts), opening paragraphs and center row. [Ehrich’s text](https://www.odessa3.org/collections/towns/link/eureka37.txt), “GIRL SCOUTS.”

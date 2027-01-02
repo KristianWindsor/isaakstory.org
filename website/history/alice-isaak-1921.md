@@ -2,6 +2,7 @@
 tree: alice1921
 facts:
   Parents: "[Albert Isaak](albert-isaak-1887.md) and [Eva Roesch](eva-roesch-isaak-1900.md)"
+  Spouse: "[Robert Ward Lamson](/family-tree/#person/robertlamson1927)"
   Sister: "[Allegra McBirney](allegra-mcbirney-1927.md)"
   Burial: Goleta Cemetery, California
 ---
@@ -29,7 +30,7 @@ During the drought of 1935 the family moved to Cedar Falls, Iowa, where Albert a
 
 By 1962 Alice lived with her parents in Santa Barbara, within walking distance of Allegra and her family. Alice ran a gift shop at El Paseo, a cluster of shops and restaurants around the historic Casa de la Guerra. “She meets and greets people from all over the country and loves her work,” Albert wrote to his old neighbors in Eureka.[^albert][^paseo]
 
-Alice died in Santa Barbara on November 3, 1989, at 68. She was buried in Goleta Cemetery under the name Alice Estelle Lamson.[^grave]
+Alice married [Robert Ward Lamson](/family-tree/#person/robertlamson1927), who was born in Los Angeles County in 1927.[^robert] She died in Santa Barbara on November 3, 1989, at 68. She and Robert, who died in 2004, are buried in the same lot in Goleta Cemetery.[^grave]
 
 ## References
 
@@ -40,4 +41,5 @@ Alice died in Santa Barbara on November 3, 1989, at 68. She was buried in Goleta
 [^birth]: [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), Alice Isaak, state file 206780, filed May 12, 1921. · [Transcription](../../research/sources/dakota/roesch-family-birth-index-1900-1924.md)
 [^home]: [1930 census, Eureka](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), sheet 2B, lines 66–69, and Allegra McBirney, [“Grandfather Isaak’s General Store”](../../research/sources/dakota/grandfather-isaaks-general-store.md). · [Census transcription](../../research/sources/dakota/1930-census-eureka-albert-isaak.md)
 [^iowa]: [1940 census, Cedar Falls](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, lines 45–48. · [Transcription](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)
-[^grave]: Santa Barbara County Genealogical Society, [Goleta Cemetery, Alice Estelle Lamson](https://sbgen.org/start-your-search/search-database/#/search/284433), section 6 East, lot 124, space 5.
+[^robert]: [California Birth Index, Robert Ward Lamson](https://californiabirthindex.org/birth/robert_ward_lamson_born_1927_1127044), October 24, 1927, and [Robert W. Lamson](https://www.locateancestors.com/robert-lamson/), died July 9, 2004. · [Research notes](../../research/dossiers/people/alice-isaak-1921.md#robert-ward-lamson)
+[^grave]: Santa Barbara County Genealogical Society, Goleta Cemetery, [Alice Estelle Lamson](https://sbgen.org/start-your-search/search-database/#/search/284433) and [Robert Ward Lamson](https://sbgen.org/start-your-search/search-database/#/search/284437), section 6 East, lot 124, spaces 5 and 6.

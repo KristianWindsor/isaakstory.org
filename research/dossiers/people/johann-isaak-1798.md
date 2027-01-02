@@ -1,7 +1,7 @@
 ---
 id: johann-isaak-1798
 type: person
-title: "Johann Isaak (1798–c. 1865) and Luise Mueller"
+title: "Johann Isaak (1798–1865) and Luise Mueller"
 aliases:
   - "Johann Isak"
   - "Johann Isaac"
@@ -15,7 +15,7 @@ related_ids:
   - "karl-isaak-1796"
   - "christian-isaak-c1800"
   - "isaak-family-tree"
-dates: "14 August 1798 – c. 1865"
+dates: "14 August 1798 – 30 May 1865"
 places:
   - "Blaka or Blacka, Poland (unidentified)"
   - "Kulm, Bessarabia"
@@ -23,15 +23,15 @@ places:
   - "Dennewitz, Bessarabia"
 ---
 
-# Johann Isaak (1798–c. 1865) and Luise Mueller
+# Johann Isaak (1798–1865) and Luise Mueller
 
-Last researched 31 December 2026.
+Last researched 1 January 2027.
 
-Johann Isaak was the third of the five sons on [Richard A. Isaak’s chart](../../sources/dakota/isaak-family-tree-1952.md#third-son-johann) and the father of [August Sr.](august-isaak-1833.md) of Parkston. His branch holds about a quarter of the public family tree. **The household is well recorded**: ten children with Luise Mueller in the Kulm, Tarutino and Dennewitz books, six of them tied to their father by the Alt-Elft marriage index. **His birth, parents and death rest on family accounts.** Richard gives 14 August 1798 at Blacka in western Poland. Wahl indexes a Johann of 1798 in a Dennewitz family book. A family page gives 1790–1865.[^chart][^wahl][^family]
+Johann Isaak was the third of the five sons on [Richard A. Isaak’s chart](../../sources/dakota/isaak-family-tree-1952.md#third-son-johann) and the father of [August Sr.](august-isaak-1833.md) of Parkston. His branch holds about a quarter of the public family tree. The records of Kulm, Tarutino and Dennewitz identify ten children with Luise Mueller. The Alt Elft marriage index ties six of them to their father. The [Dennewitz family index](#the-black-sea-german-profiles) dates the marriage to **1821** and Johann’s death to **30 May 1865**. Richard’s **14 August 1798** at Blacka remains the best birth reading. The identity of the parents and modern birthplace are open.[^chart][^wahl][^f215][^kob]
 
-**New in this session.** The Tarutino baptisms name the godparents of three of his sons. **Ernst Isaak** of Neu-Elft, the chart’s fifth son, stood for Christian in 1830. Johann himself was a godfather at Kulm in May 1834. These are the first record ties between Johann and another Isaak household. See [godparents](#godparents-and-neighbors).[^tarutino][^kulm-sponsor]
+**Family connections.** The Tarutino baptisms name the godparents of three of his sons. **Ernst Isaak** of Neu-Elft, the chart’s fifth son, stood for Christian in 1830. Johann himself was a godfather at Kulm in May 1834. These are the first record ties between Johann and another Isaak household. See [godparents](#godparents-and-neighbors).[^tarutino][^kulm-sponsor]
 
-**Resume here.** Open the two Dennewitz family books Wahl indexes, film **1766617 item 1 p. 127** and **1768318 item 1 p. 56**. They should give both spouses’ birth dates and places and may mark a death or a move. Check the original 1865 death register against the partial coverage in the [supplement](#death).[^wahl][^gap]
+**Resume here.** Open the two Dennewitz family books Wahl indexes, film **1766617 item 1 p. 127** and **1768318 item 1 p. 56**. Compare both against F215. Look particularly for the last digit in Johann’s day of birth, the confirmation dates, the marriage year and any mark in Luise’s death column. Check the original 1865 death register against the partial coverage in the [supplement](#death).[^wahl][^gap]
 
 ## Birth and origins
 
@@ -41,16 +41,35 @@ Johann Isaak was the third of the five sons on [Richard A. Isaak’s chart](../.
 | Dale Wahl, Bessarabian index | 1798 in one Dennewitz book, “ca1800” in the other | — | Index of the family books, so an independent witness to the year. Not seen in the original[^wahl] |
 | August Sr. family page, NDGenWeb | 1790 (with death 1865) | — | Fred S. Isaak’s material. The same page gives the wrong birthday for August himself[^family] |
 | August Jr., memoir, 1926 | “My Grandfather was born in Brandenburg, Germany, in 1790” | Brandenburg | Names no grandfather. Could be the maternal one[^memoir] |
+| Dennewitz F215[^f215] | 1 August 1798 | Blacka, Gross Poland | Cites both book pages. Its list also misdates several children |
+| Koblenz forms, Dennewitz[^kob] | 14 August 1798 | Blascha, Poland or just Poland | Two descendant households, possibly drawing on the same family record |
 | Short list of first settlers | — | *Blaka* in the place-of-origin column for Johann Isak | Reported in the [Andreas dossier](andreas-isaak-c1751.md#flegels-reconstruction). May repeat Stumpp |
 
-I take **1798**. The chart and a family-book index agree, and the 1790 of the family page is a round number shared with an unnamed grandfather in the memoir. *Blaka* or *Blacka* is unidentified. The [Andreas dossier](andreas-isaak-c1751.md#flegels-reconstruction) treats Błaszki as a spelling lead only.
+I take **14 August 1798**. The two Koblenz entries and the chart agree on the day. A calendar conversion does not explain F215’s 1 August. In 1798, 1 August Julian fell on 12 August Gregorian, checked with `jdtogregorian(juliantojd(8, 1, 1798))`. The chart and Wahl agree on the year. The family page’s 1790 is a round number shared with an unnamed grandfather in the memoir. *Blaka* or *Blacka* is unidentified. The [Andreas dossier](andreas-isaak-c1751.md#flegels-reconstruction) treats Błaszki as a spelling lead only.
 
-**Luise Mueller.** Richard gives 3 November 1804 at Schadeck, Poland, and calls her an aunt of Fred Mueller Sr., who homesteaded fourteen miles north of Hazen, North Dakota, about 1887. The family page has 1804–18??. No record of her birth or death has been found.[^chart][^family] Szadek near Sieradz is a candidate. The children’s records use several spellings of Luise. See [her dossier](luise-mueller-isaak-1804.md#from-poland-to-bessarabia) for the place and the Mueller households.[^tarutino][^births30][^settlers]
+**Luise Mueller.** The chart and the Dennewitz index agree on **3 November 1804 at Schadeck**. In F215 Johann’s note gives confirmation in 1812 and Luise’s in 1817. Both profiles cite 1821 for the marriage, before Rosina’s birth in Kulm. Neither gives a ceremony site. See [Luise’s dossier](luise-mueller-isaak-1804.md#from-poland-to-bessarabia) for Szadek, the possible Mueller relatives and the competing death years.[^chart][^f215][^kob]
+
+## The Black Sea German profiles
+
+Eight Isaak results checked on 31 December 2026 alongside the [seven Mueller results](luise-mueller-isaak-1804.md#the-black-sea-german-profiles). The profiles are compiled entries. Only F215 identifies both Dennewitz pages for the dates. The profiles within a family are copies of the same relationship.
+
+| Tree and record | Comparison |
+|---|---|
+| 131, [I1257](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131), Dennewitz F215 | Cites both household pages under S4. See below for the seven children and the differences from their event entries[^f215] |
+| 327, [I24004](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24004&tree=327), Art Flegel F09726 | 14 August 1798 at **Baluka**, died 30 May 1865 at Dennewitz. Notes cite the Tarutino births and Dennewitz p. 56. This version differs from the Lublin date and place reported from Flegel’s printed genealogy. Both leave Johann without parents[^flegel] |
+| 141, [I14749](https://www.blackseagr.org/blksea-db/getperson.php?personID=I14749&tree=141), Maas F04958 and 148, [I104412](https://www.blackseagr.org/blksea-db/getperson.php?personID=I104412&tree=148), Ott F12309 | Blacka and Blascha respectively, both 14 August 1798 and 30 May 1865. Each names Johann Michael and Anna Elisabeth Wittenborg as parents. Neither supplies the needed parent record. Ott has Christian born 1831, the same error as Helene’s household |
+| 308, [I00523](https://www.blackseagr.org/blksea-db/getperson.php?personID=I00523&tree=308) and [I02450](https://www.blackseagr.org/blksea-db/getperson.php?personID=I02450&tree=308), Dale Wahl Collection | F00572 and F02722 point to the same film but different families in the extraction. See [the Fischer and Vetter entries](luise-mueller-isaak-1804.md#the-black-sea-german-profiles). The family of Albert Mueller and Anna Fechner, another branch through Theresie, gives Bloska[^kob] |
+| 452, [I4354](https://www.blackseagr.org/blksea-db/getperson.php?personID=I4354&tree=452), Origins/Passports | About 1798, Pabianitz or Fabianitz, Kulm. Source S2 cites the 1990 Heimatkalender and Schott’s origins sheet 2. With no wife, treat this as a place lead |
+| 148, [I40835](https://www.blackseagr.org/blksea-db/getperson.php?personID=I40835&tree=148), Ott F16374 | **Johann Michael**, born 1794 in Pabianitz, husband of Anna Elisabetha Thum. Separate household. Compare the [two sons named Johann born in 1828](luise-mueller-isaak-1804.md#the-black-sea-german-profiles) |
+
+**Test of F215.** Johann, Christian, August, Justina, Daniel, Friedrich and Carolina make a distinctive group. The dates and places for Christian and Friedrich match, as do the deaths of Daniel and Friedrich. The index gives Johann **25 June** instead of **25 January** 1828, August’s birthplace as Dennewitz instead of Tarutino, Justina **29 November** instead of **30 December** 1835, and Daniel **22 June** instead of **21 June** 1841. Retain the birth lists for those events. The family group omits Rosina, Karl Ludwig and Wilhelmina. Flegel includes Karl Ludwig but places Justina about 1835 and Karolina about **1837** in Kulm. His Karolina would have been about 26 at the Brost wedding, well outside the stated age of seventeen. Use the book index for gaps with these limits in mind.[^f215][^flegel][^tarutino][^births30][^births40][^suppl][^rosina]
 
 ## Where they lived
 
 | Date | Place | Evidence |
 |---|---|---|
+| 1812, 1817 | — | Confirmations of Johann and Luise respectively, undetailed notes in F215[^f215] |
+| 1821 | — | Marriage year from the same family group[^f215] |
 | about August 1823 | Kulm | Rosina’s death entry of 1838 gives Kulm as her birthplace. The Kulm birth lists start in 1824[^rosina] |
 | 1825–1833 | Tarutino | Births of Karl Ludwig, Johann, Christian and August[^tarutino][^births30] |
 | May 1834 | Kulm | A Johann Isaak is godfather at Kulm. See below[^kulm-sponsor] |
@@ -70,19 +89,19 @@ The Alt-Elft index gives the father’s name, age and birthplace of six of the c
 | Rosina | Kulm, about August 1823 | Died at Dennewitz 5 February 1838, aged 14 years 6 months. Entry names both parents[^rosina] |
 | Karl Ludwig | Tarutino, 11 September 1825 | Married Katharina Schmidt of Katzbach, 22 May 1847. Died at Dennewitz 4 September 1852, aged 26 years 11 months 23 days[^altelft][^deaths52] |
 | Johann | Tarutino, 25 January 1828 | Married Dorothea Hehr, 7 October 1848. Eight children at Dennewitz, 1851–64[^altelft] |
-| Christian | Tarutino, 3 September 1830 | Married Justina Fischer, 1 November 1851. Children at Dennewitz to 1878. Dead by February 1890[^altelft] |
+| Christian | Tarutino, 3 September 1830 | Married Justina Fischer, 1 November 1851. Children at Dennewitz to 1878. Died 13 June 1889, consistent with the deceased father in Helene’s marriage of February 1890[^f215][^flegel][^altelft][^helene] |
 | [August](august-isaak-1833.md) | Tarutino, 14 February 1833 | Married Christina Ziegler, 13 October 1855. Settled near Parkston, South Dakota. Died 1927 |
 | Justina | Dennewitz, 30 December 1835 | Married Christian Hensel of Kulm, 23 November 1856[^altelft] |
 | Wilhelmina | Dennewitz, 30 August 1839 | Died 21 April 1840, aged seven months[^births30][^deaths40] |
 | Daniel | Dennewitz, 21 June 1841 | Died 10 October 1852, aged 11 years 3 months 18 days[^births40][^deaths52] |
 | Friedrich | Dennewitz, 23 January 1844 | Died 5 October 1852, aged 8 years 8 months 11 days[^suppl][^deaths52] |
-| Karolina | Katzbach, about 1845 | Married Michael Brost of Katzbach, 15 February 1863, aged 17, daughter of Johann. Settled at Kulm, North Dakota[^altelft][^chart] |
+| Karolina | 11 March 1846, Dennewitz or Katzbach | Married Michael Brost of Katzbach, 15 February 1863, listed as 17, daughter of Johann. Settled at Kulm, North Dakota[^altelft][^chart][^f215] |
 
 The full evidence for each line, and the chart’s errors (Justina “died in childhood”, Daniel and Fred “no record of descendents”, Rosina and Wilhelmina missing), are in the [August Sr. dossier](august-isaak-1833.md#johann-and-luises-children).
 
 **Three sons in 36 days.** Karl Ludwig died on 4 September 1852, Friedrich on 5 October and Daniel on 10 October, all at Dennewitz. The index gives no cause. The Drefs list has four deaths from 4 September through 10 October. The one outside this household was Gottlieb Gohnert on 1 October, no. 13. On 12 October Wilhelmina Wacker, aged four, died too. The concentration in one family is real. These entries cannot establish an epidemic. Wise’s second reading of the register gives Karl’s married status and the same dates and ages for the three brothers.[^deaths52][^wise]
 
-**Karolina’s birthplace.** The marriage index gives Katzbach, the groom’s village, and no birth entry has turned up there or at Dennewitz. Treat it as the least certain child.[^altelft]
+**Karolina.** F215 places Carolina in the correct family, born **11 March 1846 in Dennewitz**. This replaces the year estimated from the marriage age. On 15 February 1863 she was 24 days short of seventeen. Ruff gives seventeen and Katzbach, the groom’s village. The match in parents, her marriage on the chart and the subsequent Brost births in Dennewitz favor one woman. Neither 1846 village list covers March adequately. Drefs has one Dennewitz entry for the year and two for Katzbach, all in December. The BSGR decade list for Dennewitz skips 1846. Retain the two place readings and check the original family page and marriage.[^f215][^altelft][^chart][^births40][^gap46]
 
 ## Godparents and neighbors
 
@@ -110,7 +129,9 @@ At Dennewitz Johann stood for Wilhelm and Anna Koth’s children Wilhelmine in 1
 
 ## Death
 
-Not found. The family page gives 1865, the only date offered.[^family] Searches of the Drefs death files for 1833–85 under Isaak, Isaac, Isack, Isak and Isaack found Johann’s children Rosina, Wilhelmina, Karl, Daniel and Friedrich and his grandchildren, but no Johann born about 1798 and no Luise or Louisa née Mueller. The Odessa files omit **1865 and 1866**.[^gap] BSGR’s Alt-Elft village deaths for 1842–1939 have no Isaak. That list covers the village of Alt-Elft only, not Dennewitz.[^altelftdeaths] The supplementary Dennewitz list does include 1865–66. The Isaak entries are Dorothea and Magdalene, both small children in 1866, and Karoline in 1872. Its limited 1865 entries do not rule out Johann’s death that year. Retain **c. 1865** pending the original.[^supp-death]
+**30 May 1865 at Dennewitz.** The year formerly rested on the August Sr. family page. BSGR’s Dennewitz index now gives the date and cites the family books. Flegel’s F09726 gives the same date and places the death in Dennewitz. The Maas and Ott profiles agree on the date. At least two compilers cite the same page, so this is chiefly a family-book reading. No death entry inspected.[^f215][^flegel][^family]
+
+Searches of Drefs under Isaak, Isaac, Isack, Isak and Isaack found five children but neither parent. The 1860s header excludes 1865 and 1866, though some late 1866 entries appear. The Alt Elft village list does not cover Dennewitz. The Dennewitz supplement’s six 1865 entries begin in November, too late to test a May death. See [Luise’s death search](luise-mueller-isaak-1804.md#the-two-death-years).[^gap][^altelftdeaths][^supp-death]
 
 Luise may have outlived him. August’s family left Dennewitz for Michaelsfeld in the Kuban about 1868. William, born there in 1876, named the place as **Anapa**, the town nearest the colony.[^legis] Whether Luise went with them is unknown.
 
@@ -122,6 +143,8 @@ Only August’s line is known to have reached America under the Isaak name. Karo
 
 | Source | What it adds | Limits | Access |
 |---|---|---|---|
+| BSGR Dennewitz family group and Flegel[^f215][^flegel] | Confirmation notes, wedding, deaths, Carolina | Compiled from overlapping sources | [Profile comparison](#the-black-sea-german-profiles) |
+| Wise, Koblenz extraction[^kob] | Both birthdays in two descendant households | Retrospective | Odessa Digital Library |
 | Tarutino births 1814–32, BSGR spreadsheet[^tarutino] | Three baptisms with godparents, the Ernst link | Index, wrapped sponsor lists | BSGR PDF |
 | Drefs births, deaths 1815–85[^births30][^births40][^deaths52][^rosina] | Ten children, five deaths | Index readings | Odessa Digital Library |
 | Ruff, Alt-Elft marriages 1820–99[^altelft] | Fathers and birthplaces of six children | Index | Odessa Digital Library |
@@ -140,6 +163,11 @@ Only August’s line is known to have reached America under the Isaak name. Karo
 
 ## Citations
 
+[^f215]: Black Sea German Research, Dennewitz, [Johann](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1257&tree=131) and [Louisa](https://www.blackseagr.org/blksea-db/getperson.php?personID=I1551&tree=131), tree 131 F215, updated 5 November 2018, S4, films 1766617-1 p. 127 and 1768318-1 p. 56. Confirmation years in Notes.
+[^flegel]: Art Flegel, BSGR [Johann](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24004&tree=327) and [Louise](https://www.blackseagr.org/blksea-db/getperson.php?personID=I24005&tree=327), tree 327 F09726, 7 July 2012. Compare the [printed work as reported on WikiTree](andreas-isaak-c1751.md#flegels-reconstruction).
+[^kob]: Elli Wise, [Dennewitz, Koblenz extraction](https://www.odessa3.org/collections/bess/koblenz/link/denne.txt), 28 January 2002, film 5 R57neu/1342. Search the Remarks under Fischer–Isaak, Vetter–Mueller and Mueller–Fechner for Blascha, Schadek and Bloska.
+[^helene]: Ralph Ruff, [Alt Elft marriages](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), Johann Fischer and Helene Isaak, 11 February 1890, 1768315, Christian marked D.
+[^gap46]: BSGR, [Dennewitz births, 1840s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-184x.pdf), years in title. Drefs, [1840s births](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), 1882639/1 p. 164 nos. 40–41 and p. 169 no. 32.
 [^settlers]: Emil Schill, [“Dennewitz (1834–1984)”](https://www.blackseagr.org/pdfs/konrad/Dennewitz%20-1834-1984.pdf#page=3), *Bessarabischer Heimatkalender*, 1984, Allen E. Konrad’s translation, pp. 2–3, Isak and Müller.
 [^confirm]: Drefs Collection, [Alt Elft confirmations](https://www.blackseagr.org/pdfs/st-petes/alt-elft-confirmation-1841-1851.pdf#page=3), Christian Isaak, 1846 no. 41, 1768096-2 p. 35.
 [^sponsors]: BSGR, [Dennewitz births](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-1835-1841.pdf#page=3), Koth, 1198663-1 pp. 140, 144 and 1768093-3 p. 47.
