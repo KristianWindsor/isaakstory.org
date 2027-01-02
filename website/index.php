@@ -303,17 +303,22 @@ if ($contentFile !== null) {
             <h1><em>The</em> Isaak Story</h1>
             <p>From eighteenth-century Prussia through Poland and Bessarabia to the Dakota prairie.</p>
         </div>
-        <picture>
-            <source media="(max-width: 760px)" srcset="<?= assetUrl('/home/crossing-small.webp') ?>">
-            <img src="<?= assetUrl('/home/crossing.webp') ?>" width="2100" height="700" fetchpriority="high"
-                 alt="The Mosel steaming across the Atlantic beneath a rust-red sun, between a village and the Dakota railway.">
-        </picture>
+        <div class="crossing" data-sea="<?= assetUrl('/home/previews/crossing-sea.webp') ?>" data-ship="<?= assetUrl('/home/previews/crossing-ship.webp') ?>">
+            <picture>
+                <source media="(max-width: 760px)" srcset="<?= assetUrl('/home/crossing-small.webp') ?>">
+                <img src="<?= assetUrl('/home/crossing.webp') ?>" width="2100" height="700" fetchpriority="high"
+                     alt="The Mosel steaming across the Atlantic beneath a rust-red sun, between a village and the Dakota railway.">
+            </picture>
+        </div>
     </header>
     <main aria-label="Explore the story">
         <section class="entry">
             <figure>
-                <img src="/home/eureka.webp" width="960" height="720"
-                     alt="The Mewing &amp; Isaak hardware store, half in an old photograph and half in the 3D model, seen from the same spot.">
+                <div class="still" data-split="51.875" data-flight="<?= assetUrl('/home/previews/eureka.mp4') ?>" data-left="<?= assetUrl('/home/previews/eureka-photo.webp') ?>"
+                     data-right="<?= assetUrl('/home/previews/eureka-model.webp') ?>" data-divider="<?= assetUrl('/home/previews/eureka-divider.webp') ?>">
+                    <img src="/home/eureka.webp" width="960" height="720"
+                         alt="The Mewing &amp; Isaak hardware store, half in an old photograph and half in the 3D model, seen from the same spot.">
+                </div>
                 <figcaption><span>Photograph, early 1890s</span> <span>3D model</span></figcaption>
             </figure>
             <div>
@@ -324,8 +329,10 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <img src="/home/globe.webp" width="960" height="720" loading="lazy"
-                 alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            <figure class="still" data-film="<?= assetUrl('/home/previews/globe.mp4') ?>">
+                <img src="/home/globe.webp" width="960" height="720" loading="lazy"
+                     alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            </figure>
             <div>
                 <h2><a href="/globe/">From Prussia to Dakota</a></h2>
                 <p>Follow the family’s journey on a 3D globe. Cross the Atlantic with them
@@ -333,8 +340,11 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <img src="/home/dakota.webp" width="960" height="720" loading="lazy"
-                 alt="Gottlieb and August Isaak’s neighborhood, half on a map of 1880 with a name on each farm and half in an aerial photograph of today.">
+            <figure class="still" data-split="50" data-left="<?= assetUrl('/home/previews/dakota-1880.webp') ?>"
+                 data-right="<?= assetUrl('/home/previews/dakota-today.webp') ?>" data-divider="<?= assetUrl('/home/previews/dakota-divider.webp') ?>">
+                <img src="/home/dakota.webp" width="960" height="720" loading="lazy"
+                     alt="Gottlieb and August Isaak’s neighborhood, half on a map of 1880 with a name on each farm and half in an aerial photograph of today.">
+            </figure>
             <div>
                 <h2><a href="/dakota/">Who Lived Here in 1880?</a></h2>
                 <p>Find the Isaaks’ farms on the Dakota prairie and the neighbors who had
@@ -342,8 +352,10 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
-                 alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
+            <figure class="still" data-film="<?= assetUrl('/home/previews/family-tree.mp4') ?>">
+                <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
+                     alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
+            </figure>
             <div>
                 <h2><a href="/family-tree/">The Family Tree</a></h2>
                 <p>Follow the gold line from Karl Isaak up to Allegra, or pick any two relatives
@@ -351,7 +363,7 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry" id="encyclopedia">
-            <figure aria-hidden="true">
+            <figure class="still" aria-hidden="true">
                 <img src="/home/encyclopedia.webp" width="480" height="320" loading="lazy" alt="">
             </figure>
             <div>
@@ -360,8 +372,10 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <img src="/home/borders.webp" width="960" height="720" loading="lazy"
-                 alt="A globe in 1805 turned to Europe and the Atlantic, with Russia, Prussia, Austria and the Ottoman Empire in their colors. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
+            <figure class="still" data-film="<?= assetUrl('/home/previews/borders.mp4') ?>" data-years="2026 1700 24">
+                <img src="/home/borders.webp" width="960" height="720" loading="lazy"
+                     alt="A map of Europe in 2026, showing Germany, Poland, Romania, Russia and Turkey in different colors.">
+            </figure>
             <div>
                 <h2><a href="/borders/">The World’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
@@ -402,7 +416,9 @@ if ($contentFile !== null) {
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
         const get = (address, signal) => fetch(address, { priority: 'low', signal });
-        let leaving = false, pictures;
+        // The moving pictures come last, and not for a visitor who has asked for less motion
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        let leaving = false, pictures, previews, pointer, fetchedAhead = false;
 
         /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
         async function contents(address, signal) {
@@ -437,6 +453,22 @@ if ($contentFile !== null) {
             addEventListener('load', () => {
                 for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link));
             });
+            async function preview() {
+                if (leaving || !fetchedAhead || calm.matches) return;
+                previews ??= import('<?= assetUrl('/home/previews.js') ?>');
+                try {
+                    const module = await previews;
+                    if (!leaving && !calm.matches) module.start(pointer);
+                } catch { previews = undefined; }
+            }
+            calm.addEventListener('change', () => {
+                if (calm.matches) previews?.then(module => module.pause(), () => {});
+                else preview();
+            });
+            // A mouse already resting on a picture starts it as soon as it arrives
+            addEventListener('pointermove', ({ pointerType, clientX: x, clientY: y }) => {
+                if (pointerType !== 'touch') pointer = { x, y };
+            }, { passive: true });
             // After loading, and again when the visitor comes back to this page
             addEventListener('pageshow', async () => {
                 leaving = false;
@@ -445,6 +477,9 @@ if ($contentFile !== null) {
                 await ahead(links[0]);
                 pictures = load([...document.images]);
                 for (const link of links) if (!leaving) await ahead(link);
+                await Promise.allSettled([...fetched.values()].map(page => page.done));
+                fetchedAhead = !leaving;
+                preview();
             });
             // Whoever clicks on a link needs the whole connection for that page.
             addEventListener('click', ({ target, metaKey, ctrlKey, shiftKey }) => {
@@ -452,6 +487,7 @@ if ($contentFile !== null) {
                 if (!link || link.hash === '#top' || metaKey || ctrlKey || shiftKey) return;
                 leaving = true;
                 for (const [address, { stop }] of fetched) if (address !== link.href) stop.abort();
+                previews?.then(module => module.pause(), () => {});
             });
         }
     </script>

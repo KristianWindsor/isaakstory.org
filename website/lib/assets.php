@@ -9,6 +9,7 @@ const FILE_TYPES = [
     'js' => 'text/javascript; charset=UTF-8',
     'json' => 'application/json',
     'mp3' => 'audio/mpeg',
+    'mp4' => 'video/mp4',
     'png' => 'image/png',
     'svg' => 'image/svg+xml',
     'txt' => 'text/plain; charset=UTF-8',
@@ -27,7 +28,7 @@ function assetUrl(string $path): string
 function serveFile(string $file, string $type, string $otherwise = 'no-cache'): void
 {
     $hash = hash_file('xxh3', $file);
-    $text = !preg_match('~^(?:audio|font|image/(?!svg))~', $type);
+    $text = !preg_match('~^(?:audio|font|video|image/(?!svg))~', $type);
     header("Content-Type: $type");
     header('ETag: ' . ($text ? 'W/' : '') . "\"$hash\"");
     header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));

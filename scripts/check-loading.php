@@ -168,6 +168,24 @@ foreach (['crossing-small.webp' => 960, 'crossing.webp' => 2100] as $file => $wi
     check($w === $width && $h * 3 === $w, "Unexpected header dimensions for $file");
 }
 
+// The moving pictures: each file in website/home/previews is named by the page, marked and sent as it is
+preg_match_all('~(?:data-[a-z]+="|import\(\')(/home/previews[^"\']*)~', $home, $previews);
+$named = array_unique(array_map(fn($address) => strtok($address, '?'), $previews[1]));
+sort($named);
+$files = array_map(fn($path) => substr($path, strlen('website')), glob('website/home/previews/*'));
+$files[] = '/home/previews.js';
+sort($files);
+check($named === $files, 'The homepage and website/home/previews should name the same previews: ' . implode(', ', array_diff($files, $named) ?: array_diff($named, $files)));
+foreach (array_unique($previews[1]) as $address) {
+    checkMarked($address);
+    $type = ['webp' => 'image/webp', 'mp4' => 'video/mp4', 'js' => 'text/javascript'][pathinfo(strtok($address, '?'), PATHINFO_EXTENSION)];
+    [, $headers] = get($address, 'Accept-Encoding: gzip');
+    check(str_contains($headers, "Content-Type: $type") && (str_contains($headers, 'Content-Encoding: gzip') === ($type === 'text/javascript')), "$address is sent as the wrong kind of file");
+}
+foreach (['eureka', 'globe', 'dakota', 'family-tree', 'borders'] as $still) {
+    check(getimagesize("website/home/$still.webp")[0] === 960 && getimagesize("website/home/$still.webp")[1] === 720, "$still.webp should be 960 × 720, the size of its preview");
+}
+
 // The homepage fetches ahead whatever the pages behind its entries list
 preg_match_all('~<h2><a href="(/[^"]+)">~', $home, $entries);
 check(count($entries[1]) === substr_count($home, 'class="entry"'), "an entry of the homepage has no link to fetch ahead");
