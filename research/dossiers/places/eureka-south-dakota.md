@@ -770,6 +770,50 @@ On 29 December 2026 the camera for p. 257 was fitted again to the corrected grou
 
 Two coaches show. A joint between them is hidden behind the telegraph pole. The men in front of the coaches stand behind the rails at the lower right, so the train stood on the track east of the main one, not beside the platform. The model puts seven coaches there, with the engine out of sight to the north. On the 1893 and 1898 maps that track lies a few feet apart, so the picture is compared with the 1898 town only. The coaches are darker than the depot’s clapboard in the print, so the model paints them dark.
 
+### Twelve museum and county photographs
+
+In January 2027 twelve photographs from the Eureka Pioneer Museum’s collection on JSTOR and the McPherson County photo library were added, with the writing on their mounts, to [a source file of their own](../../sources/dakota/eureka-photographs-museum-and-county-library.md). Three are pages of Lillian Mehlhaff’s album, one JSTOR item read page by page. Nine are matched to the model. Rounded settings from `views.json`, in feet east and south of Main and Second and above grade:[^finds-2027]
+
+| View | Survey | East, south, up | Bearing | What constrains it |
+|---|---|---|---|---|
+| German Bank of 1891, museum 43198974 | 1898, 1904 | 362, 13, 3.6 | 132° | The middle of the corner wall and the men at the door, whose heights give the distance. The corners alone let the fit wander. |
+| Crowd at Main and Market, 43199196 | 1898 | 312, −62, 36 | 133° | The bank, the two fronts of Mitschrich & Marcks and the meat market. A lens 34 to 36 feet up, and the width of the pole near the camera, put the photographer on the Knickerbocker’s roof near the ridge. |
+| Mitschrich & Marcks, 43199072 | 1898, 1904 | 463, −45, 5 | 180° | Straight across Main: the edges of both fronts, the cornice and the two doors |
+| City Hall from Bowman’s lumber yard, 43198934 | 1898 | 977, 173, 12 | 306° | City Hall, the yard office and the elevator’s cupola. The elevator’s corners were left out, because the fit mirrored them. |
+| Separator Creamery, album p. 11 | 1898 | 82, 1,234, 16 | 120° | **Estimated.** No position fits both the creamery and the houses beside it on the 1898 map. |
+| Market Street looking south, county library | 1913 | 373, −389, 4 | 183° | The belfry over the fire hall, the bank’s arches and the line of poles |
+| Water tank, 43199077 | 1913 | −466, −39, 3 | 275° | The trestle, the tank and the windmill |
+| Zion with its wings, county library | 1913 | −740, −9, 3 | 136° | The spire, the west wing and the tower |
+| Market Street looking north, card 90444 | 1921 | 369, 408, 4.5 | 0° | A compromise. The elevator at the north end and the lamps down the middle don’t agree, and the elevator stands a little farther right on the card than on the 1921 map. |
+
+**What the pictures changed in the model**, carried to every year the building stood:
+
+- **The frame German Bank, 201 Market.** A one-storey clapboard building with a bracketed cornice about 21 feet up, where the maps print 14. Three windows on Main and two on Market, with diagonal boards under them down to the walk. A pediment over the corner door carries **1891** and a roundel. The name stands on a board above the Main Street cornice. A row of young trees lines the walk on Main and Market. The mount also says “Boettcher, Pres.”, names John Nipolt and Bill Frankhauser, and notes that the bank “Was replaced by the Emil Dierenfeldt Bldg.” That confirms [the site at 201 Market](../topics/eureka-banks-1887-1937.md#why-201-market-is-the-first-german-bank).
+- **426–427 Main.** Two joined two-storey fronts under one cornice, about 18½ feet high, where the 1904 map prints 20. The west half carries the Mitschrich & Marcks sign board and “EUREKA / COLLECTION AGENCY.” painted on the wall. The lettering is shown from 1898 only. The 1898 map calls that half an office and the east half a dwelling, and the 1904 map the east half a jeweler’s. The model keeps the 1898 outlines in every year, although the 1893 map draws one building and the 1904 map sets the fronts a few feet farther forward. The meat market’s back part at 202 Market gets a low roof, because neither picture shows a roof over the Main fronts.
+- **Herreid’s law office.** The inked arrow on the crowd print points to the small office east of 427 Main, first drawn on the 1898 map. Compare the [Herreid dossier](../people/charles-n-herreid-1857.md).
+- **City Hall’s belfry**, 1913 and 1921: a bell in the open stage, short pinnacles at the corners and a tall spike.
+- **The Farmers & Merchants bank front**, 112 Market in 1913: tall round arches, as in the Aberdeen drawing of 1920.
+- **Market trees.** The south view has none yet in front of the Bazaar, so the row from the 1922 photograph now starts in 1921.
+- **The water tank**, 1913: a lighter tank, a square walk round its foot with posts and a rail, and a small house under the trestle. The firemen’s picture of 1896 has no walk.
+- **Zion**, 1913: a pair of tall pointed windows in the end of the west wing, and a white picket fence along Main from the church steps to Fourth and south to the wing. The fence isn’t on the map.
+- **Bowman’s yard office**, 1898: steep gables to north and south, about 9 feet to the eaves and 18 to the peak.
+- **The creamery**, 1898: a smokestack about 46 feet high behind the building, on guy wires, where the map has stone rooms at the back.
+- **Market looking north**, 1921: three lamp standards down the middle, 12.7 feet high at the 122-foot spacing of the row on Main, three large trees on the east curb, and fronts about 18 feet high at 240–241 Market, where the maps print 12.
+
+**Still different.**
+
+- **Zion’s parsonage.** The card shows the old parsonage at left, low with a hipped roof. The congregation sold it to the college in 1910 and built a new one in its place, so the 1913 town has the two-storey parsonage of the map. The card is therefore from 1908–10.[^h1964-parsonage]
+- **Bowman’s fence.** The 1898 map draws a fence just east of the yard office that the lumber-yard picture doesn’t show. The model keeps the map.
+- **The creamery’s camera** is an estimate. Its people and wagons fill the yard in front, and their places are approximate.
+
+**People placed.** Six men at the bank’s door, among them the man in a bowler whom the mount marks as Boettcher, Nipolt seated on the steps and Frankhauser in a vest. One man in the doorway at 426 Main. Five men and a farm wagon in the lumber yard. Ten people and eight farm wagons with milk cans at the creamery. Forty-five people drawn from the crowd print and 154 plainer figures for the rest of it. Faces and colors are imagined.
+
+**Not placed:**
+
+- **Immigrants arriving by train**, museum 43199202. The street runs to a two-storey depot, with shop signs “Billige Preise”, “BARGAINS” and “EXCHANGE SA[...]”. Fits from the hotel and from other roofs gave depot sizes that disagree. Finding the business whose sign reads “EXCHANGE SA[...]” would fix the street.
+- **Wagons at the market**, album p. 6: teams in front of false-front stores, with two windmills. “Hill” is pencilled below this print and below p. 11. Too few mapped corners.
+- **Rooftops over the market**, album p. 13: a high view over roofs and a yard of wagons. A camera on John Ell’s elevator didn’t match. Try the other elevators of 1893 and the roller mill.
+
 ### People and things in the pictures
 
 The model gives each photographer a figure and stands people where the pictures show them. Follow the line of sight through someone’s feet, or a wagon’s wheels, down to level ground. The results depend on the estimated camera and can be a few feet off.
@@ -1026,6 +1070,8 @@ The notes below give the individual pages and entries. Web sources checked 24–
 [^jubilee-churches]: *Eureka 1887–1937*, pp. 193–196, Zion photographs, dedication and building committee accounts, p. 199, Reformed purchase and photograph, p. 24, January 1914 tank fire, pp. 202–203, Congregational history and photograph, p. 204, Mount Carmel dimensions, dedication, bell and photograph.
 [^jubilee-plans]: Sanborn, 108 Harrison, [1913, sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-1.jpg) and [1921, sheet 3](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-3.jpg). Catholic church on Main, [1893, sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-1.jpg), [1898, sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-1.jpg), [1904, sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-1.jpg), [1913, sheet 5](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-5.jpg) and [1921, sheet 5](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-5.jpg).
 [^jubilee-rail]: *Eureka 1887–1937*, p. 241, “The Eureka Lutheran College”, paragraph on Bunge’s presidency, and p. 257, “Arrival of Seven Coaches of Russian Emigrants”.
+[^finds-2027]: [Twelve photographs of Eureka](../../sources/dakota/eureka-photographs-museum-and-county-library.md), museum items on [JSTOR](https://www.jstor.org/site/northern-state-university/germans-from-russia/eurekapioneermuseumcollectiongermansfromrussia-43196837) and the [McPherson County photo library](https://sdgenweb.atwebpages.com/mcpherson/Photo_Library/Photo_Library.html). Camera settings in [views.json](../../../website/eureka/data/views.json).
+[^h1964-parsonage]: *Eureka 1887–1937*, [“Evangelical Lutheran Zion Church”](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), p. 195, and the 1964 [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), which gives $4,500 and a professor’s residence near the later campus.
 [^book-copy]: *Eureka 1887–1937*, Eureka’s Golden Jubilee Organization, edited by the Federal Writer’s Project, South Dakota. [Second printing, 1985](../../sources/dakota/eureka-1887-1937.md), p. 5 and [Homeyer’s foreword](../../sources/dakota/eureka-1887-1937.md#foreword), p. 7. The selected advertisements include a statement on p. 280 crediting Verstegen Printing Company, Sioux City, with printing and binding the history. Search the raw file for “Advertisement omitted” and “Image omitted” to locate the remaining material. For the p. 5 notice I searched the U.S. renewal transcriptions for [books](https://www.gutenberg.org/ebooks/11800) and artwork ([1951–59](https://www.gutenberg.org/ebooks/54152), [1960–64](https://www.gutenberg.org/ebooks/54299), [1965–77](https://www.gutenberg.org/ebooks/70611)), plus [Part 6, Maps and Atlases](https://onlinebooks.library.upenn.edu/cce/), both halves of 1962–66, using OCR. Searches included Eureka, Straub and the jubilee title. No matching renewal located on 26 December 2026. The indexes cannot trace every uncredited photograph.
 [^name-ad]: *Eureka 1887–1937*, [p. 198, lower panel](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), five names beside the photograph and “1937 . . . Isaak’s Variety Store” below. Compare [Advertisers and Donors](../../sources/dakota/eureka-1887-1937.md#advertisers-and-donors), pp. 282–83.
 [^heilman]: *Eureka 1887–1937*, [Heilman’s Studio](../../sources/dakota/eureka-1887-1937.md#heilmans-studio), p. 275, first two paragraphs, and p. 114, “1911 - Heilman’s Studio - 1937”. Compare 306 on [1913 sheet 2](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-2.jpg) and [1921 sheet 4](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg).
