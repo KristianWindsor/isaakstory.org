@@ -289,17 +289,16 @@ function cityHall(t, b, rnd) {
   hip(m, f, u, top, 0.5, style, { over: 2, deck: 0 });
   const later = t.looks[b.id].belfry.includes(t.year);
   const mz = (u[1] + u[3]) / 2, dz = later ? 11 : 5.5, g = [u[0] + (later ? 1 : 5), mz - dz, u[0] + 19, mz + dz]; gable(m, f, g, top + 1.8, 'u', 0.7, { ...style, barge: true }, { over: 0.8, ends: [true, false] });
+  // The belfry: on the roof in the lumber-yard photograph of the 1890s, and in Market Street looking south, between 1907 and 1922,
+  // with pinnacles at the corners and a tall spike. Only the later picture shows the bell in the open stage.
+  const x = u[0] + 13;
+  m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 11, L.clapboard, look.wallColor);
+  for (const a of [-3, 3]) for (const c of [-3, 3]) post(m, x + a, mz + c, top + 11, top + 16, look.trim, .28);
+  hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 16, 1.3, style, { over: .7 });
+  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 16, top + 17.6, look.trim, .2);
+  m.cylinder(x, mz, top + 20.4, top + 30.5, .12, .04, 6, L.paint, look.trim);
   if (later) {
-    const x = u[0] + 13;
-    m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 11, L.clapboard, look.wallColor);
-    for (const a of [-3, 3]) for (const c of [-3, 3]) {
-      post(m, x + a, mz + c, top + 11, top + 16, look.trim, .28);
-    }
-    hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 16, 1.3, style, { over: .7 });
-    // Market Street looking south, about 1913: a bell in the open stage, pinnacles at the corners and a tall spike.
     bell(m, x, mz, top + 12, 1.25, top + 15.6);
-    for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 16, top + 17.6, look.trim, .2);
-    m.cylinder(x, mz, top + 20.4, top + 30.5, .12, .04, 6, L.paint, look.trim);
     chimney(m, u[0] + 10, u[1] + 10, top + 2, top + 12, 1.8);
     chimney(m, u[0] + 10, u[3] - 10, top + 2, top + 12, 1.8);
   }

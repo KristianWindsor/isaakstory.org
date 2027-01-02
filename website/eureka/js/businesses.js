@@ -120,12 +120,12 @@ export function eurekaBank(t, b, rnd) {
 
 /** The frame German Bank of 1891 at 201 Market, measured from the museum's photograph of its corner and checked
  *  against the crowd at Main and Market. Heights are feet above the ground at the corner door. */
-function germanBank(t, b, rnd) {
+export function bank(t, b, rnd) {
   const m = t.m, [main] = b.parts, lv = t.level(main.poly, 1.9), corner = w => Math.abs(w.n[0]) > .5 && w.n[1] < -.5;
   const entry = walls(main.poly).find(corner), g = t.ground(...entry.plan(entry.len / 2, 1)), up = h => g + h;
   const white = rgb(0xf1ede2), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xebe6d9), trim: white };
   const list = t.shell(main.poly, lv.foot, lv.floor, up(20.3), look, { base: L.clapboard });
-  const [x0, z0, , z1] = bounds(main.poly);
+  const [x0, z0] = bounds(main.poly);
   const north = list.find(w => w.n[1] < -.9), market = list.find(w => w.p[0] === x0 && w.n[0] < -.9), chamfer = list.find(corner);
   m.prism(main.poly, up(20.05), up(20.3), L.tin, [.8, .8, .78]);
   // A bracketed cornice and a plain frieze run round both fronts and the corner.
@@ -163,17 +163,16 @@ function germanBank(t, b, rnd) {
   const [from, to] = [431.6, 411.2].map(x => along(north, x, z0));
   north.block(m, Math.min(from, to), Math.max(from, to), up(21.3), up(24.5), .2, L.paint, rgb(0x2f2a25));
   t.signs?.board(m, north, Math.min(from, to) + .2, Math.max(from, to) - .2, up(22.4), up(24.3), .22, 'GERMAN BANK', null, 'letters');
-  if (z1 > 74) t.wing({ b, main, look, lv, top: up(20.3), face: t.facing(b), rnd }, b.parts[1]);
 }
 
 /** Mitschrich & Marcks and the Eureka Collection Agency, two joined two-storey fronts at 426 and 427 Main, measured
  *  from the museum's photograph taken across Main. Heights are feet above the walk, which is 0.6 above the ground.
- *  Both halves keep the outlines of the 1898 map in every year. The 1893 map draws them as one building. */
-const HALVES = { 'main-426': [[449.6, 53.4], [462.1, 53.4], [462.1, 73.4], [449.6, 73.4]], 'main-427': [[462.1, 53.4], [473.8, 53.4], [473.8, 73.4], [462.1, 73.4]] };
+ *  Each front keeps its own map's outline. The 1893 map draws the two as one building, divided here where the later maps divide it. */
 export function agency(t, b, rnd) {
-  const both = b.id === 'main-426' && bounds(b.parts[0].poly)[2] > 470;
-  for (const id of both ? ['main-426', 'main-427'] : [b.id]) agencyFront(t, b, rnd, id === 'main-426', HALVES[id]);
-  const main = b.parts[0], lv = t.level(main.poly, .9), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim: rgb(0xa89a82) };
+  const main = b.parts[0], [x0, z0, x1, z1] = bounds(main.poly), rect = (a, c) => [[a, z0], [c, z0], [c, z1], [a, z1]];
+  const halves = b.id === 'main-426' && x1 > 470 ? [[x0, 462.1], [462.1, x1]] : [[x0, x1]];
+  for (const [a, c] of halves) agencyFront(t, b, rnd, a < 462, rect(a, c));
+  const lv = t.level(main.poly, .9), look = { ...t.look(b, main, rnd), wall: L.clapboard, wallColor: rgb(0xede7d8), trim: rgb(0xa89a82) };
   for (const p of b.parts.slice(1)) t.wing({ b, main, look, lv, top: lv.floor + 17, face: t.facing(b), rnd }, p);
 }
 function agencyFront(t, b, rnd, west, plan) {
@@ -191,8 +190,8 @@ function agencyFront(t, b, rnd, west, plan) {
   const window = (x, wide) => sash(m, front, at(x), up(10.9), wide, 5.55, { trim, bars: 1, glass: 'shade' });
   if (west) {
     for (const x of [457.65, 453.5]) window(x, 2.6);
-    front.block(m, at(461.4), at(449.6), up(18.5), up(19.9), .3, L.paint, rgb(0xe8e1cf));
-    if (t.year >= 1898) { // the lettering in both photographs, which are later than the map of 1893
+    if (t.year >= 1898) { // the sign in both photographs, which are later than the map of 1893
+      front.block(m, at(461.4), at(449.6), up(18.5), up(19.9), .3, L.paint, rgb(0xe8e1cf));
       t.signs?.board(m, front, at(461.2), at(449.8), up(18.55), up(19.85), .31, 'MITSCHRICH & MARCKS', null, 'white');
       t.signs?.board(m, front, at(458.6), at(452.7), up(9.4), up(10.6), .02, 'EUREKA', null, 'stencil');
       t.signs?.board(m, front, at(460.6), at(450.4), up(8.05), up(9.2), .02, 'COLLECTION AGENCY.', null, 'stencil');
@@ -205,44 +204,6 @@ function agencyFront(t, b, rnd, west, plan) {
     door(m, front, at(471.4), up(0), 2.2, 7.4, { trim, color: rgb(0x5a4a3b), transom: 1.3 });
   }
   t.steps(front, at(west ? 452.15 : 471.4), { floor: up(0) }, 1.5);
-}
-
-/** The two banks at Main and Market before 1907: the German Bank faces west, and the Bank of Eureka the other way. */
-export function bank(t, b, rnd) {
-  if (b.faces === 'w') return germanBank(t, b, rnd);
-  const m = t.m, [main, rear] = b.parts, lv = t.level(main.poly, .88), y = lv.floor;
-  const look = { ...t.look(b, main, rnd), wallColor: rgb(0xd9ceb0), trim: rgb(0x554338) };
-  const top = y + (main.height || main.height_from[1]);
-  const list = t.shell(main.poly, lv.foot, y, top, look);
-  const entry = list.find(w => Math.abs(w.n[0]) > .5 && w.n[1] < -.5), c = entry.len / 2;
-  const [x0, z0, x1, z1] = bounds(main.poly);
-  const north = list.find(w => w.n[1] < -.9);
-  const market = list.find(w => w.p[0] === x1 && Math.abs(w.n[0]) > .9);
-  // The small south projection lies outside the convex main roof.
-  const south = Math.max(market.p[1], market.q[1]);
-  const roof = main.poly.filter(([x, z]) => z < south || x === x0 || x === x1);
-  m.prism(roof, top - .25, top, L.tin, [.82, .82, .8]);
-  if (z1 > south) {
-    const xs = main.poly.filter(([, z]) => z === z1).map(([x]) => x);
-    m.prism(f.rect([Math.min(...xs), south, Math.max(...xs), z1]), top - .25, top, L.tin, [.82, .82, .8]);
-  }
-  for (const w of [market, entry, north]) {
-    cornice(m, w, 0, w.len, top + 1.6, 1.7, .94, look.trim, { brackets: 3 });
-    w.block(m, 0, w.len, top - .1, top + 1, .22, L.paint, look.trim);
-    if (w !== entry) {
-      // A single sash and a pair on the Bank of Eureka's Market wall.
-      const positions = w === market ? [3.6, w.len - 7.1, w.len - 3.7] : spaced(w.len, 8.2, 4.2);
-      for (const s of positions) sash(m, w, s, y + 2.4, 2.65, 5.9, { trim: look.trim, bars: 1, glass: 'shade' });
-    }
-  }
-  door(m, entry, c, y, 3.6, 7.3, { trim: look.trim, transom: 1.65 });
-  if (b.kind === 'bank') t.signs?.board(m, north, 1.5, 17.5, y + 9.6, y + 11.35, .17, 'BANK OF EUREKA', null, 'dark');
-  const [x, z] = entry.plan(c, -3);
-  m.cylinder(x, z, top, top + 13, .16, .09, 8, L.paint, dark);
-  for (const [u, v] of [[x1 - 1, z0 + 9], [x1 - 9, z0 + 1], [x1 - 8, z0 + 8]]) {
-    m.beam([u, top, v], [x, top + 6.5, z], .16, L.paint, dark);
-  }
-  t.wing({ b, main, look, lv, top, face: t.facing(b), rnd }, rear);
 }
 
 /** Frey and Straub's furniture store, p. 34: two mirrored shops under one cornice. Heights are feet above the street.

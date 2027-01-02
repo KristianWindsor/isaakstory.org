@@ -255,11 +255,10 @@ export class Life extends THREE.Group {
         m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
-      } else if (kind === 'stack') { // a sheet-iron smokestack on guy wires
+      } else if (kind === 'stack') { // a sheet-iron smokestack
         const iron = rgb(0x3b3835);
         m.cylinder(x, z, y - .5, y + size, .9, .8, 10, L.paint, iron);
         m.cylinder(x, z, y + size - .4, y + size + .3, 1.05, 1.05, 10, L.paint, shade(iron, .8));
-        for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) m.beam([x, y + size * .75, z], [x + dx * size * .45, y, z + dz * size * .45], .05, L.paint, iron, .2);
         cuts.take(post(x, z, .9, size, .3));
       } else if (kind === 'standard') { // one globe on a tapered iron post
         const iron = rgb(0x4d4a44), glass = rgb(0xf1ecda);
@@ -296,7 +295,7 @@ export class Life extends THREE.Group {
     };
     // The 1922 street photograph shows a longer row on Market's west curb.
     const market = seeded('market-trees');
-    // Market Street looking south, about 1913, has no trees yet in front of the Bazaar.
+    // Market Street looking south, compared with 1913, has no trees yet in front of the Bazaar.
     if (year >= 1921) for (const z of [-185, -151, -121]) plant(338, z, 'market' + z, market.range(23, 29), true);
     // A sample of the college's 1912 planting (p. 241). Leave the west
     // approach and both flights of steps clear in the postcard view.

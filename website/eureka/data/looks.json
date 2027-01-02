@@ -65,7 +65,7 @@
       "sources": ["museum-agency", "museum-crowd"],
       "jubilee": {
         "form": "agency", "viewFrom": 0, "years": [1893, 1898, 1904],
-        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. The map of 1893 draws both halves as one two-storey building, and the map of 1904 draws their fronts a few feet farther forward. The model keeps the outlines of 1898 in every year. The colors are guesses."
+        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. Each map keeps its own outline: the map of 1893 draws both halves as one two-storey building, divided here where the later maps divide it, and the map of 1904 draws their fronts a few feet farther forward. The sign is left off in 1893. The colors are guesses."
       },
       "walk": {
         "years": [1898, 1904],
@@ -123,7 +123,12 @@
     "market-240-241": {
       "cornice": { "1893": 18.3, "1898": 18.3, "1904": 18.3, "1913": 18.3, "1921": 18.3 },
       "sources": ["county-market-north"],
-      "why": "The card of Market Street looking north shows the two fronts of this store about 18 feet high, where the maps print 12 for its walls. The building stands on every map and still stands, so the front is the same in every year."
+      "why": "The card of Market Street looking north shows the two fronts of this store about 18 feet high, where the maps print 12 for its walls. The store at 241 is on every map and the one at 240 joins it in 1898, so the fronts keep this height in every year."
+    },
+    "market-16": {
+      "sign": { "years": [1898], "wall": "n", "high": 2, "text": "EUREKA SEPARATOR CREAMERY CO." },
+      "sources": ["mehlhaff-11"],
+      "why": "The photograph on p. 11 of Lillian Mehlhaff’s album shows the name on a board along the top of the front. By February 1904 the building was Redwing’s creamery, so the board is shown only in 1898."
     },
     "main-528": {
       "pitch": 0.93,
@@ -131,13 +136,16 @@
       "why": "The photograph of City Hall from S. H. Bowman’s lumber yard shows the yard office with steep gables to the north and south, about 9 feet to the eaves and 18 to the peak."
     },
     "market-112": {
-      "marketFront": { "1913": "arches" },
+      "marketFront": { "1913": "arches", "1921": "arches" },
+      "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
       "sources": ["county-market-south"],
-      "why": "The photograph of Market Street looking south, from about 1913, shows tall round arches along this brick front, as the Aberdeen drawing of the Farmers & Merchants Bank does in 1920. The 1913 map still draws the bank and the office as one building."
+      "why": "The photograph of Market Street looking south, from between 1907 and 1922, shows three tall round arches spread along this brick front, with the entrance under the middle one. The Aberdeen drawing of 1920 also has three arches. The 1913 map draws the bank and the office as one building and the 1921 map as two, so in 1921 the same front runs across both, with the entrance in the bank."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
-      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a narrow one-storey front. This bank is a possible match."
+      "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
+      "sources": ["county-market-south"],
+      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a one-storey front. The 1921 map divides the building of 1907 into this bank and an office to the north, so the arches of the 1913 photograph run across both fronts, with the entrance here."
     },
     "market-207-208": {
       "marketFront": { "1921": "print" },
@@ -326,7 +334,7 @@
       },
       "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
-    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings and front gable are inferred for the later surveys. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south from about 1913. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The upper openings and front gable are inferred for the later surveys. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }

@@ -57,7 +57,7 @@
   {"type": "fence", "height": 8, "line": [[-259, -592], [-259, -450], [-84, -450]], "note": "yard marked \"fenced\""},
   {"type": "fence", "height": 8, "line": [[-84, -592], [-259, -592]], "note": "yard marked \"fenced\""},
   {"type": "fence", "height": 8, "line": [[865, 193], [1023, 193], [1023, 75]], "note": "yard marked \"fenced\""},
-  {"type": "fence", "height": 8, "line": [[865, 193], [880, 50]], "note": "yard marked \"fenced\""},
+  {"type": "fence", "height": 5, "pickets": true, "line": [[865, 193], [880, 50]], "note": "yard marked \"fenced\". The photograph of City Hall from the lumber yard shows a picket fence about 5 feet high on this line, with a gate."},
   {"type": "fence", "height": 8, "line": [[198, -922], [270, -944], [296, -950], [345, -735], [345, -662]], "note": "yard marked \"fenced\""},
   {"type": "fence", "height": 8, "line": [[198, -922], [258, -700]], "note": "yard marked \"fenced\""},
   {"type": "fence", "height": 8, "line": [[399, 416], [399, 542], [610, 542]], "note": "yard marked \"fenced\""},

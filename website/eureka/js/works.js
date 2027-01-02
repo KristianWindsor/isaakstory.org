@@ -134,7 +134,7 @@ function tower(m, f, ground) {
   const base = y + h - 0.8, top = y + h - 0.4 + tall, shingle = rgb(0x5a4438), ring = (q) => Array.from({ length: 36 }, (_, i) => [x + Math.cos((i / 36) * Math.PI * 2) * q, z + Math.sin((i / 36) * Math.PI * 2) * q]);
   m.prism(ring(r - 0.3), y + cap + 1, base, L.batten, dark, { top: false, bottom: true, ao0: 0.7 });
   m.prism(ring(r + 0.45), base, base + 0.5, L.plank, dark, { bottom: true });
-  m.cylinder(x, z, base + 0.4, top, r + 0.1, r - 0.5, 36, L.shingle, f.walkway ? rgb(0xb3a892) : shingle, { ao0: 0.85, cap: false });
+  m.cylinder(x, z, base + 0.4, top, r + 0.1, r - 0.5, 36, L.shingle, shingle, { ao0: 0.85, cap: false });
   if (f.walkway) { // a square walk round the foot of the tank, with short posts, and a small house under the trestle
     const w = r + f.walkway, i = r - 0.3, deck = [[x - w, z - w], [x + w, z - w], [x + w, z + w], [x - w, z + w]], d = base - 1.2;
     for (const [a, b, c, e] of [[-w, -w, w, -i], [-w, i, w, w], [i, -i, w, i], [-w, -i, -i, i]]) m.prism([[x + a, z + b], [x + c, z + b], [x + c, z + e], [x + a, z + e]], d - 0.6, d, L.plank, shade(RAW, 0.62), { bottom: true });

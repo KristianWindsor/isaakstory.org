@@ -214,6 +214,12 @@ export class Builder {
     const ridge = cross ? this.crossGable(info, top, style, cross) : this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);
     this.openings(info, p, list, h, principal);
+    // A name board standing on the top of one wall, as a photograph shows it: `sign` in looks.json
+    const sign = principal ? this.looks[b.id]?.sign : null;
+    if (sign?.years.includes(this.year)) {
+      const [nx, nz] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[sign.wall], w = list.find((q) => q.n[0] * nx + q.n[1] * nz > 0.9);
+      if (w) { w.block(m, 0, w.len, top - 0.2, top + sign.high + 0.3, 0.2, L.paint, look.trim); this.signs?.board(m, w, 0.3, w.len - 0.3, top + 0.1, top + sign.high + 0.1, 0.22, sign.text, null, 'white'); }
+    }
   }
 
   /** At 501 Pfeffer the long west gable runs all the way to the street.
