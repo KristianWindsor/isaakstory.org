@@ -1,16 +1,18 @@
 // Rigid bodies live only for the current ride. Distances are feet, time is
 // seconds. The masses, launch assistance and springiness are arcade tuning.
-// Buildings, people and everything else in things.js share one set of rules:
-// the ride and what it hits share the momentum, and all of it bounces.
+// Buildings, people and everything else in things.js share one set of rules.
+// As in Rocket League, a blow sends something from the middle of the ride
+// through its own middle, the ride hardly slows, and all of it bounces.
 // What other visitors have knocked loose is a guest here. It moves as they report it,
 // and everything of the visitor's own bounces off it. Once the ride hits a guest, it's
 // the visitor's own.
 import { Body, Box, Heightfield, Plane, Quaternion, SAPBroadphase, Vec3, World } from '../vendor/cannon-es-0.20.0.min.js';
-import { LIGHT } from './motion.js';
+import { LIGHT, keeps } from './motion.js';
 import { HEAVY, piecesOf, thingPlan } from './things.js';
 
 const STEP = 1 / 120;
 export const GRAVITY = 64;
+const FAST = 178; // the top speed of anything loose, in feet a second
 const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8, WALL = 16, GUEST = 32; // a wall belongs to a standing building
 const ALL = STANDING | LOOSE | BUMPER | GROUND | WALL | GUEST;
 
@@ -57,6 +59,23 @@ function overlap(a, b) {
         && s.convexPolyhedronRepresentation.findSeparatingAxis(t.convexPolyhedronRepresentation, p, q, r, u, new Vec3());
     });
   });
+}
+
+/** The widest a blow can send something off the ride's way, as the cosine of the angle: 70°. */
+const WIDE = Math.cos(70 * Math.PI / 180);
+
+/** Which way a blow sends what it hits at (x, z), as in Rocket League: along the line from the middle of the ride to
+ *  its middle, less a third of that line's share of the ride's heading, so that a glancing blow sends it wider still.
+ *  Without the ride's place, it goes the way the ride went. */
+export function aim({ vx, vz, from, ahead }, x, z) {
+  const speed = Math.hypot(vx, vz) || 1, ux = vx / speed, uz = vz / speed;
+  if (!from) return [ux, uz];
+  const along = (x - from.x) * ahead.x + (z - from.z) * ahead.z;
+  const nx = x - from.x - .35 * along * ahead.x, nz = z - from.z - .35 * along * ahead.z, n = Math.hypot(nx, nz);
+  if (n < 1e-6) return [ux, uz];
+  if ((nx * ux + nz * uz) / n >= WIDE) return [nx / n, nz / n];
+  const side = Math.sign(ux * nz - uz * nx) || 1, sine = Math.sqrt(1 - WIDE * WIDE);
+  return [ux * WIDE - uz * sine * side, uz * WIDE + ux * sine * side];
 }
 
 /** Has the body moved by more than `feet`, or turned by more than 3°, since this was last true? */
@@ -252,10 +271,16 @@ export class TownPhysics {
     // Apply most of the lift near the centre to keep narrow buildings playable.
     const lever = new Vec3(hit.x - body.position.x, -body.plan.h * .28, hit.z - body.position.z);
     lever.scale(Math.min(.52, 18 / (lever.length() || 1)), lever);
-    const carry = hit.car ? .68 : .48;
-    const impulse = new Vec3(vx / speed * carry, .98, vz / speed * carry);
-    impulse.scale(power * body.mass, impulse);
-    body.applyImpulse(impulse, lever);
+    const carry = hit.car ? .68 : .48, [dx, dz] = aim(hit, body.position.x, body.position.z);
+    const blow = new Vec3(vx / speed * carry, .98, vz / speed * carry);
+    blow.scale(power * body.mass, blow);
+    body.applyImpulse(blow, lever);
+    // That spins it. As in Rocket League, it then flies the way `aim` sends it, and faster across the ground than the
+    // ride goes on, so that the ride doesn't overtake it. Only the fastest cars would send it past the top speed.
+    const up = .98 * power, across = Math.max(carry * power, Math.min(1.1 * speed * keeps(body.mass), Math.sqrt(Math.max(0, FAST ** 2 - up ** 2))));
+    const aimed = new Vec3(dx * across, up, dz * across);
+    aimed.scale(body.mass, aimed);
+    body.applyImpulse(aimed.vsub(blow), new Vec3());
     // A mapped foundation can start below the terrain or inside a shared
     // wall. Keep the launch clear of those contacts until it lifts free.
     this.lift(body, LOOSE);
@@ -266,17 +291,18 @@ export class TownPhysics {
     return body;
   }
 
-  // The ride keeps 1 / (1 + mass) of its speed, so what it hits must leave a little
+  // The ride keeps most of its speed (`keeps`), so what it hits must leave a little
   // faster than that. A tree or pole is struck at the foot and swings its top back.
   // Whatever is no taller than the hood, and anyone on foot, goes head over heels.
-  launchThing({ thing, vx, vz, car, x, z }) {
+  launchThing(hit) {
+    const { thing, vx, vz, car, x, z } = hit;
     const near = q => Math.hypot(q.position.x - (x ?? thing.x), q.position.z - (z ?? thing.z));
     const bodies = this.getThing(thing, true).sort((a, b) => near(a) - near(b));
     this.release(bodies[0]);
-    const speed = Math.hypot(vx, vz) || 1, dx = vx / speed, dz = vz / speed;
+    const speed = Math.hypot(vx, vz) || 1, [dx, dz] = aim(hit, bodies[0].position.x, bodies[0].position.z);
     bodies.forEach((body, i) => {
       const { mass, h, person } = body.plan, share = i ? .8 : 1, aside = i && (i % 2 ? 11 : -11);
-      const carry = (14 + 1.1 * speed / (1 + mass)) * share;
+      const carry = (14 + 1.1 * speed * keeps(mass)) * share;
       const up = (41 + Math.min(52, speed * (car ? .37 : .62))) / Math.sqrt(.85 + mass * .5) * (person && i ? 1.25 : share);
       body.velocity.set(dx * carry - dz * aside, up, dz * carry + dx * aside);
       // Hitting it off centre also turns it round.
@@ -330,7 +356,7 @@ export class TownPhysics {
   spin(body) { return body.plan.thing ? Math.min(10, Math.max(5.2, 60 / body.boundingRadius)) : 5.2; }
 
   limit(body) {
-    for (const [vector, max] of [[body.velocity, 178], [body.angularVelocity, this.spin(body)]]) {
+    for (const [vector, max] of [[body.velocity, FAST], [body.angularVelocity, this.spin(body)]]) {
       const speed = vector.length();
       if (speed > max) vector.scale(max / speed, vector);
     }

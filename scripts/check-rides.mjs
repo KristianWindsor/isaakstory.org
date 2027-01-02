@@ -2,7 +2,7 @@
 import { withScripts } from './town-scripts.mjs';
 
 await withScripts(async load => {
-const [{ TownPhysics }, { approached, Motion, mph, FORD }, { massOf, post, tree, Surroundings }, { obstacles }] = await Promise.all(
+const [{ TownPhysics, aim }, { approached, Motion, mph, FORD, keeps }, { massOf, post, tree, Surroundings }, { obstacles }] = await Promise.all(
   ['town-physics.js', 'motion.js', 'things.js', 'traffic.js'].map(load));
 
 function check(pass, message) {
@@ -64,13 +64,18 @@ for (const ride of [east, horse]) {
     check(!hit.crash, 'Do not repeat a crash while stopped against a wall');
     const fence = start();
     fence.speed = ride.car ? FORD.flat : 64;
-    fence.update(1 / fps, full, x => x < .4, 0);
-    check(!fence.crash && fence.impact > 0, 'Stop at the edge of the map');
+    fence.update(1 / fps, { ...full, steer: 0 }, x => x < .4, 0);
+    check(!fence.crash && fence.impact > 0 && (ride.car ? fence.speed < 0 : fence.speed >= 0), 'A car bounces back from the edge of the map, and a horse stops');
   }
   const bump = start();
   bump.speed = normal.speed;
   bump.update(.1, { drive: 1, steer: 0 }, building, 0);
   check(!bump.crash && bump.wall && bump.impact > 0, 'A normal-speed bump must sound without moving the building');
+  check(ride.car ? bump.speed < -5 : bump.speed >= 0, 'A car bounces back off a wall that it cannot knock over, and a horse stops');
+  const calm = start();
+  calm.speed = normal.speed;
+  calm.update(.1, { drive: 1, steer: 0, still: true }, building, 0);
+  check(calm.speed >= 0, 'With reduced motion a car stops at a wall');
 
   // The original sweep must identify the actual person, including when
   // backing up. Do not require boost or a previous building crash.
@@ -83,7 +88,8 @@ for (const ride of [east, horse]) {
       return false;
     }, 0);
     check(m.crash?.thing === person && Math.sign(m.crash.vx) === Math.sign(speed), 'Keep the pedestrian and impact direction');
-    check(m.speed / speed > 0 && m.speed / speed < 1 && !m.impact, 'Carry through a pedestrian hit without a second bump');
+    check(m.speed / speed > .95 && m.speed / speed < 1 && !m.impact, 'Carry through a pedestrian hit without a second bump');
+    check(m.crash.from.x === 0 && m.crash.ahead.x === 1, 'Say where the ride was and which way it faced');
   }
 
   // Everything else follows the same rule by its mass. A sign flies at any
@@ -98,7 +104,7 @@ for (const ride of [east, horse]) {
   check(meets(sign(), 6).crash && meets(sign(), 6).speed > 5, 'A sign gives way at a walk');
   check(!meets(elm(), 12).crash && meets(elm(), 12).impact > 0, 'A tree stops a slow ride');
   const felled = meets(elm(), top);
-  check(felled.crash?.mass > .2 && felled.speed > top / 2 && felled.speed < top, 'A fast ride goes on through a tree');
+  check(felled.crash?.mass > .2 && felled.speed > top * .9 && felled.speed < top, 'A fast ride goes on through a tree');
   const boxcar = { name: 'boxcar', x: 25, z: 0, dx: 0, dz: 1 };
   check(!meets(boxcar, top * .4).crash && meets(boxcar, top).crash, 'A boxcar takes more speed than a tree');
   check(!meets(elm(), top, true).crash && meets(elm(), top, true).impact > 0, 'With reduced motion a tree stays put');
@@ -130,6 +136,22 @@ check(high.position.distanceTo(low.position) < .001, 'Fixed physics timestep ind
 check(high.position.y > shoot({ ...shot, vx: 113 }, 60).position.y, 'Speed determines launch height');
 const left = shoot({ ...shot, z: -5 }, 60), right = shoot({ ...shot, z: 5 }, 60);
 check(left.angularVelocity.y * right.angularVelocity.y < 0, 'Opposite corner hits reverse the spin');
+const aimedAt = z => shoot({ ...shot, z, from: { x: -15.6, z }, ahead: { x: 1, z: 0 } }, 60).angularVelocity.y;
+check(aimedAt(-5) * aimedAt(5) < 0 && Math.abs(aimedAt(5)) > 1, 'A corner hit spins the building as it flies from the middle of the ride');
+// As in Rocket League, a blow sends a building from the middle of the ride through its own middle, and the ride hardly slows.
+check(keeps(1) > .85 && keeps(1) < 1 && keeps(massOf({ person: true })) > .99, 'A ride goes on through an average building at nearly its speed');
+const ahead = { x: 1, z: 0 }, [straightX, straightZ] = aim({ vx: 124, vz: 0, from: { x: -15, z: 0 }, ahead }, 0, 0);
+check(straightX === 1 && straightZ === 0, 'A blow through the middle sends it straight on');
+const [wideX, wideZ] = aim({ vx: 124, vz: 0, from: { x: -1, z: 30 }, ahead }, 0, 0);
+check(wideZ < 0 && Math.abs(Math.atan2(-wideZ, wideX) * 180 / Math.PI - 70) < 1e-6, 'A blow sends it no wider than 70°');
+const north = shoot({ ...shot, from: { x: -15, z: 8 }, ahead }, 60), south = shoot({ ...shot, from: { x: -15, z: -8 }, ahead }, 60);
+check(north.position.z < -10 && south.position.z > 10 && north.position.x > 10 && south.position.x > 10,
+  'A glancing blow sends a building wide, away from the middle of the ride');
+// A slow ride's blow sends the building faster than the ride goes on. A car of 2026 hits with no extra `punch`.
+for (const hit of [{ ...shot, vx: 112, car: { base: 9 } }, { ...shot, vx: 64, car: false }]) {
+  const physics = new TownPhysics([house(0, 0)], flat, hit.car, field), body = physics.launch({ ...hit, from: { x: -15, z: 0 }, ahead });
+  check(body.velocity.x > hit.vx * keeps(1), 'A building leaves faster than the ride that hit it');
+}
 
 for (const car of [true, false]) {
   const hit = { car, thing: { person: true, x: 0, z: 0 }, vx: car ? 45 : 31, vz: 0 };
@@ -137,6 +159,8 @@ for (const car of [true, false]) {
   check(person.position.distanceTo(shoot(hit, 10).position) < .001, 'Pedestrian flight independent of display rate');
   check(person.position.y > 12 && person.position.x > 10 && person.angularVelocity.length() > 1,
     'A person tumbles up and away from the ride');
+  const aside = shoot({ ...hit, from: { x: -6, z: 2 }, ahead: { x: 1, z: 0 } }, 60);
+  check(aside.position.z < -5 && aside.position.x > 5, 'A person struck off the middle of the ride flies to the side');
   const town = new TownPhysics([house(45, 0)], flat, car, field);
   const first = town.launch(hit);
   const second = town.launch({ ...hit, thing: { person: true, x: -15, z: 0 }, vx: -5 });
@@ -163,8 +187,8 @@ for (let i = 0; i < 80; i++) {
 }
 check(physics.events.some(e => e.type === 'hit') && body.position.y > 18, 'The bumper can launch the same house again');
 
-const street = new TownPhysics([0, 130, 165, 198].map(house), flat, true, field);
-street.launch(shot);
+const street = new TownPhysics([0, 130, 165, 198].map(house), flat, FORD, field);
+street.launch({ ...shot, car: FORD, vx: FORD.flat }); // the Model T's blow, which sends it into the next houses
 for (let i = 0; i < 300; i++) street.advance(1 / 60, parked);
 check(street.loose.size > 1, 'A flying house can knock another building loose');
 console.log('Checked building launches, spin, rebounds, repeat hits and chain reactions.');
@@ -193,7 +217,7 @@ const fly = (plans, hit, life) => {
   for (let i = 0; i < 300; i++) physics.advance(1 / 60, parked);
   return [...physics.loose.values()].filter(b => b.plan.thing);
 };
-check(fly([house(0, 0)], shot, { fixtures: orchard }).length > 0, 'A flying house can fell a tree');
+check(fly([house(0, 0)], { ...shot, car: FORD, vx: FORD.flat }, { fixtures: orchard }).length > 0, 'A flying house can fell a tree');
 const auto = { name: 'auto', x: 0, z: 0, dx: 1, dz: 0 };
 check(fly([], { thing: auto, car: true, vx: 90, vz: 0, x: -5, z: 0 }, { actors: [auto, ...row] }).length > 1, 'A flying car can knock another car loose');
 const driven = { ...auto, path: [] };

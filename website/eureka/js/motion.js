@@ -24,6 +24,11 @@ export const formOf = car => car ? (car.base ? car : FORD) : null;
 export const LIGHT = .1;
 /** The share of the speed for a building at which something of this mass comes loose. */
 const gives = mass => mass <= LIGHT ? 0 : Math.min(1, .25 + mass * .5);
+/** The share of its speed that a ride keeps when it knocks something of this mass loose. As in Rocket League, it hits
+ *  like something much heavier than what it hits, so it hardly slows: nine tenths through an average building. */
+export const keeps = mass => 1 / (1 + .12 * mass);
+/** A car bounces back off what it can't knock loose with this share of its speed, unless it came slower than `SOFT`. */
+const BOUNCE = .3, SOFT = 8;
 
 // Each hoof has its own instant of contact in a stride. Pairs cross at a trot,
 // then separate into an asymmetric gallop. Both sound and animation use this.
@@ -103,19 +108,17 @@ export class Motion {
       this.z = z;
       this.yaw = yaw;
     } else if (thing ? (thing.person || !still) && v > launchSpeed * gives(mass) : building != null && speed >= launchSpeed) {
-      // Keep the velocity at contact, including a sideways skid, before
-      // resetting the controller. A glancing hit can send the house wide.
-      this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean };
+      // Keep the velocity at contact, including a sideways skid, and where the ride was and which way it faced. What
+      // it hits flies from the middle of the ride through its own middle, so a glancing hit sends it wide.
+      this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean, from: { x: this.x, z: this.z }, ahead: { x: dx, z: dz } };
       if (thing) {
-        this.speed /= 1 + mass;
+        this.speed *= keeps(mass);
         return;
       }
+      // The crash decides how fast the ride goes on.
       this.impact = v;
       this.speed = this.side = this.turn = this.steer = 0;
       this.pitch = this.roll = this.wheelAngle = 0;
-      this.gear = 1;
-      this.revs = 390;
-      this.gait = gaits[0];
       return;
     } else {
       // Slide along a fence or storefront. Keep reverse usable at a dead end.
@@ -125,7 +128,8 @@ export class Motion {
       else {
         if (contact.building != null) this.wall = true;
         this.impact = Math.max(this.impact, v);
-        this.speed = 0;
+        // A car bounces back, as in Rocket League. A horse stops, and so does everything with reduced motion.
+        this.speed = car && !still && v > SOFT ? -Math.sign(speed) * v * BOUNCE : 0;
       }
       this.speed *= Math.exp(-4 * dt);
       this.turn = this.side = 0;
