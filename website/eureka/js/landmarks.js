@@ -1,18 +1,18 @@
 // Buildings that need their own treatment: the Mewing & Isaak store (from the early store photograph), grain
 // elevators, the depot, City Hall, the brick school and college, lumber sheds and a house being framed.
 import { LAYER as L, rgb, shade, clamp, lerp, area, centroid, bounds, gridAngle, rectangles, clockwise, Frame, Wall, walls, inside } from './kit.js';
-import { bank, eurekaBank, hotel, rollerMill, straub } from './businesses.js';
+import { agency, bank, eurekaBank, hotel, rollerMill, straub } from './businesses.js';
 import { church } from './churches.js';
 import { brickSchool, frameSchool } from './schools.js';
 import { college } from './college.js';
 import { hardwareInterior } from './interior.js';
 import { marketBuilding } from './market.js';
-import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
+import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice, bell } from './carpentry.js';
 
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
 const jubileeForms = {
-  hotel, bank, eurekaBank, straub, mill: rollerMill, brickSchool, frameSchool,
+  hotel, bank, eurekaBank, straub, agency, mill: rollerMill, brickSchool, frameSchool,
   zion: church, catholic: church, congregational: church, baptist: church, reformed: church,
 };
 
@@ -289,13 +289,17 @@ function cityHall(t, b, rnd) {
   hip(m, f, u, top, 0.5, style, { over: 2, deck: 0 });
   const later = t.looks[b.id].belfry.includes(t.year);
   const mz = (u[1] + u[3]) / 2, dz = later ? 11 : 5.5, g = [u[0] + (later ? 1 : 5), mz - dz, u[0] + 19, mz + dz]; gable(m, f, g, top + 1.8, 'u', 0.7, { ...style, barge: true }, { over: 0.8, ends: [true, false] });
+  // The belfry: on the roof in the lumber-yard photograph of the 1890s, and in Market Street looking south, between 1907 and 1922,
+  // with pinnacles at the corners and a tall spike. Only the later picture shows the bell in the open stage.
+  // Measured in Market Street looking south: the stage from about 10 feet above the eaves, the cap to 23 and the spike to 36.
+  const x = u[0] + 10;
+  m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 10.5, L.clapboard, look.wallColor);
+  for (const a of [-3, 3]) for (const c of [-3, 3]) post(m, x + a, mz + c, top + 10.5, top + 17.8, look.trim, .28);
+  hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 17.8, 1.3, style, { over: .7 });
+  for (const a of [-3.4, 3.4]) for (const c of [-3.4, 3.4]) post(m, x + a, mz + c, top + 17.8, top + 19.4, look.trim, .2);
+  m.cylinder(x, mz, top + 22.2, top + 36.5, .12, .04, 6, L.paint, look.trim);
   if (later) {
-    const x = u[0] + 13;
-    m.prism(f.rect([x - 3.4, mz - 3.4, x + 3.4, mz + 3.4]), top + 4, top + 11, L.clapboard, look.wallColor);
-    for (const a of [-3, 3]) for (const c of [-3, 3]) {
-      post(m, x + a, mz + c, top + 11, top + 16, look.trim, .28);
-    }
-    hip(m, f, [x - 3.7, mz - 3.7, x + 3.7, mz + 3.7], top + 16, 1.3, style, { over: .7 });
+    bell(m, x, mz, top + 15.2, 1.25, top + 17.6);
     chimney(m, u[0] + 10, u[1] + 10, top + 2, top + 12, 1.8);
     chimney(m, u[0] + 10, u[3] - 10, top + 2, top + 12, 1.8);
   }

@@ -193,10 +193,12 @@ export class Builder {
     if (seen?.years.includes(this.year)) { look.pitch = seen.pitch; lv.floor = lv.foot + 1.2; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
     if (reference?.align1921) lv.floor = Math.max(lv.floor - 1, this.ground(...centroid(main.poly)) + 1.5);
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
+    // `storefront` in looks.json gives a small office the false front a photograph shows, and `fronts` the other parts along the street that have one.
+    const set = this.looks[b.id], more = set?.fronts?.[this.year] || [];
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
-    else if (k === 'office' && Math.abs(area(main.poly)) > 330) this.shop(info, main);
+    else if (k === 'office' && (Math.abs(area(main.poly)) > 330 || set?.storefront?.includes(this.year))) this.shop(info, main);
     else this.mass(info, main, true);
-    for (const p of solid) if (p !== main) this.wing(info, p);
+    for (const p of solid) if (p !== main) { if (more.includes(b.parts.indexOf(p))) this.shop({ ...info, main: p }, p); else this.wing(info, p); }
     const bells = this.looks[b.id]?.bells;
     if (bells?.years.includes(this.year)) this.bells(info, bells);
     for (const p of porches) this.porch(info, p);
@@ -214,6 +216,12 @@ export class Builder {
     const ridge = cross ? this.crossGable(info, top, style, cross) : this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);
     this.openings(info, p, list, h, principal);
+    // A name board standing on the top of one wall, as a photograph shows it: `sign` in looks.json
+    const sign = principal ? this.looks[b.id]?.sign : null;
+    if (sign?.years.includes(this.year)) {
+      const [nx, nz] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[sign.wall], w = list.find((q) => q.n[0] * nx + q.n[1] * nz > 0.9);
+      if (w) { w.block(m, 0, w.len, top - 0.2, top + sign.high + 0.3, 0.2, L.paint, look.trim); this.signs?.board(m, w, 0.3, w.len - 0.3, top + 0.1, top + sign.high + 0.1, 0.22, sign.text, null, 'white'); }
+    }
   }
 
   /** At 501 Pfeffer the long west gable runs all the way to the street.

@@ -1,6 +1,6 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
-  "minutes": 14,
+  "minutes": 18,
   "crossings": [
     { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
     { "between": ["hotel", "hardware"], "bearing": 287, "pitch": -13, "midpoint": [194, 22] },
@@ -11,20 +11,18 @@
     { "between": ["reformed", "schoolhouse"], "bearing": 352, "pitch": -18, "midpoint": [-542, 410], "rise": 106, "seconds": 5 },
     { "between": ["schoolhouse", "straub"], "bearing": 247, "pitch": -16, "midpoint": [-196, 367], "rise": 65, "seconds": 6 },
     { "between": ["straub", "mill"], "bearing": 143, "pitch": -12 },
-    { "between": ["mill", "catholic"], "bearing": 73, "pitch": -12 },
     { "between": ["grain-house", "station"], "bearing": 350, "pitch": -4, "rise": 34, "seconds": 4.4 },
-    { "between": ["main-west", "college"], "bearing": 12, "pitch": -17, "midpoint": [510, -290], "rise": 110, "seconds": 6.7, "cruise": true },
     { "between": ["college", "lake"], "bearing": 71.57, "pitch": -17, "midpoint": [-1030, 260], "rise": 350, "seconds": 12.6, "cruise": true },
     { "between": ["lake", "congregational"], "bearing": 35, "pitch": -8, "midpoint": [-1890, 1120] },
     { "between": ["baptist", "congregational"], "bearing": 291, "pitch": -10 },
-    { "between": ["baptist", "creamery"], "bearing": 261, "pitch": -18, "midpoint": [193, 364], "rise": 92, "seconds": 5.8 },
-    { "between": ["creamery", "main"], "bearing": 157, "pitch": -22, "midpoint": [104, 60], "rise": 157, "seconds": 6.5, "cruise": true }
+    { "between": ["baptist", "creamery"], "bearing": 261, "pitch": -18, "midpoint": [193, 364], "rise": 92, "seconds": 5.8 }
   ],
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
     "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 58, "z": -6, "yaw": 1.06, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
     "church": { "x": -655, "z": 50, "dist": 260, "yaw": 2.3, "pitch": 0.3, "narrow": { "dist": 330 } },
     "depot": { "x": 516, "z": -354, "dist": 81, "yaw": 0.28, "pitch": 0.43, "narrow": { "dist": 98, "yaw": 0.18 } },
+    "hotel-roof": { "x": 350, "z": -20, "dist": 150, "yaw": -2.32, "pitch": 0.42, "narrow": { "dist": 200 } },
     "sidewalk": { "x": -164, "z": -25, "yaw": -1.45, "look": 0.02 }
   },
   "stops": [
@@ -167,8 +165,20 @@
       "try": "What connects the tall mill to the low warehouse on the left?",
       "found": "A long spout slopes down from just below the mill sign to the warehouse roof.",
       "ring": [0.34, 0.32, 0.22, 0.135],
-      "next": "Follow the tracks back to Main",
+      "next": "Cross the tracks to Bowman’s lumber yard",
       "sources": ["jubilee-book", "map-1898", "photo-notes"]
+    },
+    {
+      "id": "lumber-yard",
+      "title": "Lumber for a new town",
+      "year": 1898,
+      "photo": "lumber-yard",
+      "text": "East of the tracks, S. H. Bowman sold lumber and lime on Main. We’re looking west through his yard, past the office, to the two-storey City Hall.",
+      "try": "Whose boxcar is standing by the elevator?",
+      "found": "The Wisconsin Central’s. Its name is painted on the side.",
+      "ring": [0.255, 0.445, 0.085, 0.05],
+      "next": "Cross Main to the Catholic church",
+      "sources": ["museum-lumber", "map-1898", "photo-finds"]
     },
     {
       "id": "catholic",
@@ -219,15 +229,52 @@
       "found": "One sign faces you above the door. The other sticks out over the sidewalk so you could read it coming down Market.",
       "ring": [0.478, 0.471, 0.068, 0.059],
       "loupe": [0.192, 0.219, 0.162],
-      "next": "Walk south to the bank",
+      "next": "Climb onto the hotel roof",
       "sources": ["museum-siberian", "map-1898", "market-plan", "market-photos", "parkhurst-ad", "jubilee-book"]
+    },
+    {
+      "id": "crowd",
+      "title": "The whole town at the corner",
+      "place": "hotel-roof",
+      "year": 1898,
+      "photo": "crowd",
+      "text": "From the roof of the Knickerbocker Hotel, a photographer caught a crowd filling Main and Market, with a band in the middle. Someone later wrote the names of the businesses over the roofs. The women’s puffed sleeves put the picture in the mid-1890s.",
+      "try": "Find Mitschrich & Marcks.",
+      "found": "The pair of two-storey fronts left of the German Bank, with Eureka Collection Agency painted beside the door.",
+      "ring": [0.365, 0.2, 0.085, 0.145],
+      "next": "Go down to the German Bank’s door",
+      "sources": ["museum-crowd", "map-1893", "map-1898", "photo-finds"]
+    },
+    {
+      "id": "frame-german-bank",
+      "title": "The German Bank of 1891",
+      "year": 1898,
+      "photo": "frame-german-bank",
+      "text": "Down on the street, this is the corner door of the [German Bank](/history/first-national-bank-eureka). Fred Boettcher’s bank put up the building in 1891. Ink on the mount names Boettcher as president and two of the men, John Nipolt and Bill Frankhauser.",
+      "try": "When was the building put up?",
+      "found": "In 1891. The date is in the pediment over the door.",
+      "ring": [0.49, 0.315, 0.135, 0.1],
+      "next": "Walk a few steps east along Main",
+      "sources": ["museum-german-bank", "map-1898", "photo-finds"]
+    },
+    {
+      "id": "collection-agency",
+      "title": "Mitschrich & Marcks",
+      "year": 1898,
+      "photo": "collection-agency",
+      "text": "A few steps east of the bank, two joined fronts shared one cornice. The west half held the Eureka Collection Agency of Mitschrich & Marcks.",
+      "try": "Who’s minding the door?",
+      "found": "A young man in a cap and vest, with his hands in his pockets.",
+      "ring": [0.755, 0.62, 0.1, 0.285],
+      "next": "Cross Market to the Bank of Eureka",
+      "sources": ["museum-agency", "map-1898", "photo-finds"]
     },
     {
       "id": "bank",
       "title": "A door on the corner",
       "year": 1898,
       "photo": "bank",
-      "text": "We’ve followed Market south to Main. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. The mount names Pfeffer, in the bowler to the right of the door. Keep your eye on the door as we move ahead fifteen years.",
+      "text": "Across Market from the German Bank stands its rival, the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. The mount names Pfeffer, in the bowler to the right of the door. Keep your eye on the door as we move ahead fifteen years.",
       "try": "Does the bank door face Main or Market?",
       "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
       "ring": [0.401, 0.423, 0.145, 0.3],
@@ -244,8 +291,20 @@
       "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
       "ring": [0.726, 0.65, 0.042, 0.19],
       "loupe": [0.9, 0.015, 0.085],
-      "next": "Look west along Main",
+      "next": "Walk up Market and look back",
       "sources": ["german-bank", "jubilee-book", "map-1913"]
+    },
+    {
+      "id": "market-south",
+      "title": "A bell over Market Street",
+      "year": 1913,
+      "photo": "market-south",
+      "text": "Walk a block north on Market and look back toward Main. City Hall’s bell rises over the fire hall. On the right are the round arches of the [Farmers & Merchants State Bank](/history/farmers-merchants-state-bank-eureka), which opened in 1907.",
+      "try": "Find the bell.",
+      "found": "It hangs in the open tower above the fire hall, on the left.",
+      "ring": [0.165, 0.12, 0.07, 0.29],
+      "next": "Look west along Main",
+      "sources": ["county-market-south", "map-1913", "photo-finds"]
     },
     {
       "id": "west",
@@ -256,8 +315,32 @@
       "try": "Can you find the water tower at the far end?",
       "found": "It’s the dark tank on legs near the left edge. The map we’re using dates to December 1913, just a month before the wooden tank burned down.",
       "ring": [0.15, 0.39, 0.065, 0.35],
-      "next": "Cross the tracks to the college",
+      "next": "Walk out to the water tank",
       "sources": ["jubilee-book", "map-1913", "photo-notes"]
+    },
+    {
+      "id": "water-tank",
+      "title": "Up close to the water tank",
+      "year": 1913,
+      "photo": "water-tank",
+      "text": "We’ve walked west along Main for a closer look at the tank. A windmill pumped the town well into it, and a small house stood under the trestle.",
+      "try": "What did the firemen of 1896 not have up there?",
+      "found": "The walkway round the foot of the tank.",
+      "ring": [0.155, 0.355, 0.335, 0.035],
+      "next": "Turn toward Zion",
+      "sources": ["museum-tank", "map-1913", "jubilee-book", "photo-finds"]
+    },
+    {
+      "id": "zion-wings",
+      "title": "Zion grows",
+      "year": 1913,
+      "photo": "zion-wings",
+      "text": "Back at Zion, the congregation added wings on both sides in 1907–08. The low house at the left is the old parsonage. In 1910 the congregation sold it to the college and moved it away.",
+      "try": "What’s new at the end of the wing?",
+      "found": "A pair of tall pointed windows.",
+      "ring": [0.84, 0.585, 0.055, 0.165],
+      "next": "Cross the tracks to the college",
+      "sources": ["county-zion", "map-1913", "zion-1964", "photo-finds"]
     },
     {
       "id": "college",
@@ -317,8 +400,20 @@
       "try": "Where are the two windows we saw over the school door?",
       "found": "On the left, just below the gable. The doorway is still there. Around the corner the creamery put up its sign.",
       "ring": [0.156, 0.265, 0.078, 0.25],
-      "next": "Head back to Main",
+      "next": "Look up Market",
       "sources": ["market-photos", "jubilee-book", "map-1904", "map-1913", "map-1921", "photo-notes"]
+    },
+    {
+      "id": "market-north",
+      "title": "Lamps down the middle of Market",
+      "year": 1921,
+      "photo": "market-north",
+      "text": "From Pfeffer, look north up Market to the grain elevator at the far end. A row of lamps runs down the middle of the street.",
+      "try": "How many lamps can you count?",
+      "found": "Four, one behind the other. The farthest stands at the crossing with Main.",
+      "ring": [0.41, 0.22, 0.08, 0.5],
+      "next": "Head back to Main",
+      "sources": ["county-market-north", "map-1921", "photo-finds"]
     },
     {
       "id": "east",

@@ -89,7 +89,33 @@
       "sources": ["museum-siberian"],
       "why": "The Siberian Restaurant print shows this front about 21 feet high, above the 12 feet the 1904 map prints for its walls. We keep one front from 1893 to 1904. The maps of 1913 and 1921 draw a front 6 feet wider, which may be a new building."
     },
+    "main-426": {
+      "sources": ["museum-agency", "museum-crowd"],
+      "jubilee": {
+        "form": "agency", "viewFrom": 0, "years": [1893, 1898, 1904],
+        "why": "The west half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency. We matched its camera across Main, so the windows, door, painted lettering, sign board and cornice are measured from it. The same fronts stand left of the German Bank in the crowd at Main and Market. The front is about 18½ feet high to the top of the cornice, where the 1904 map prints 20 for the building. Each map keeps its own outline: the map of 1893 draws both halves as one two-storey building, divided here where the later maps divide it, and the map of 1904 draws their fronts a few feet farther forward. The sign is left off in 1893. The colors are guesses."
+      },
+      "walk": {
+        "years": [1898, 1904],
+        "why": "Both photographs of this block show a boardwalk along Main. It runs in front of both fronts, as wide as the walk at the German Bank.",
+        "decks": [
+          [[450.8, 42, 0.6], [473.8, 42, 0.6], [473.8, 53.4, 0.6], [450.8, 53.4, 0.6]]
+        ]
+      }
+    },
+    "main-427": {
+      "sources": ["museum-agency", "museum-crowd"],
+      "jubilee": {
+        "form": "agency", "viewFrom": 0, "years": [1898, 1904],
+        "why": "The east half of the two joined fronts in the museum’s photograph of Mitschrich & Marcks and the Eureka Collection Agency: a door with a transom, a wide shop window and two windows upstairs under a cornice that juts past the corner. The maps call it a dwelling in 1898 and a jeweler’s in 1904. The colors are guesses."
+      }
+    },
+    "market-202": {
+      "pitch": 0.15,
+      "why": "Neither the photograph of Mitschrich & Marcks nor the crowd at Main and Market shows a roof above the fronts along Main, so the meat market’s two-storey back part has a low roof. Its pitch is an estimate."
+    },
     "market-201": {
+      "sources": ["museum-german-bank", "museum-crowd"],
       "walk": {
         "years": [1893, 1898, 1904],
         "why": "The German Bank photograph shows the boards meeting at the entrance. The dimensions are estimates.",
@@ -100,7 +126,7 @@
       },
       "jubilee": {
         "form": "bank", "viewFrom": 311, "years": [1893, 1898, 1904],
-        "why": "The pioneer plat in Eureka 1887–1937 (pp. 14–15, I4) puts the German Bank here. The angled doorway fits the portrait in South Dakota History (2021, p. 263). The small pediment and corner boards follow the picture. The date, colors and window spacing are estimates."
+        "why": "The pioneer plat in Eureka 1887–1937 (pp. 14–15, I4) puts the German Bank here, and the museum’s print of the bank notes that the Dierenfeldt building replaced it. We matched that photograph’s camera, so the clapboard walls, the windows on both streets, the diagonal boards under them, the cornice about 21 feet up, the pediment dated 1891 over the corner door and the name board on the Main Street front are measured from it. The map prints 14 feet. The same building stands in the crowd at Main and Market. The colors are estimates."
       }
     },
     "market-229": {
@@ -122,9 +148,43 @@
       "sources": ["german-bank"],
       "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
     },
+    "market-237": {
+      "cornice": { "1898": 20.5, "1904": 20.5, "1913": 20.5, "1921": 20.5 },
+      "fronts": { "1921": [1] },
+      "sources": ["county-market-north"],
+      "why": "The card of Market Street looking north shows the front of this store, the second on the left, about 20½ feet high, where the maps print 10 to 14 for its walls. The store stands on every map from 1898, so the front keeps this height. In 1921 the map draws it in two parts, and the card shows one front across both."
+    },
+    "market-240-241": {
+      "cornice": { "1893": 20, "1898": 20, "1904": 20, "1913": 20, "1921": 20 },
+      "sources": ["county-market-north"],
+      "why": "The card of Market Street looking north shows the two fronts of this store about 20 feet high, where the maps print 12 for its walls. The store at 241 is on every map and the one at 240 joins it in 1898, so the fronts keep this height in every year."
+    },
+    "market-16": {
+      "sign": { "years": [1898], "wall": "n", "high": 3.1, "text": "EUREKA SEPARATOR CREAMERY CO." },
+      "sources": ["mehlhaff-11"],
+      "why": "The photograph on p. 11 of Lillian Mehlhaff’s album shows the name on a board along the top of the front. By February 1904 the building was Redwing’s creamery, so the board is shown only in 1898."
+    },
+    "f5-office-1": {
+      "storefront": [1898, 1904],
+      "sources": ["museum-crowd"],
+      "why": "The law office of Herreid, Williams and Williamson, marked on the crowd photograph: a small shop with a false front, a wide window and a door."
+    },
+    "main-528": {
+      "pitch": 0.93,
+      "sources": ["museum-lumber"],
+      "why": "The photograph of City Hall from S. H. Bowman’s lumber yard shows the yard office with steep gables to the north and south, about 9 feet to the eaves and 18 to the peak."
+    },
+    "market-112": {
+      "marketFront": { "1913": "arches", "1921": "arches" },
+      "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
+      "sources": ["county-market-south"],
+      "why": "The photograph of Market Street looking south, from between 1907 and 1922, shows three tall round arches spread along this brick front, with the entrance under the middle one. The Aberdeen drawing of 1920 also has three arches. The 1913 map draws the bank and the office as one building and the 1921 map as two, so in 1921 the same front runs across both, with the entrance in the bank."
+    },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
-      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a narrow one-storey front. This bank is a possible match."
+      "archSpan": { "1921": [[332.3, -247.9], [332.3, -208.1]] },
+      "sources": ["county-market-south"],
+      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a one-storey front. The 1921 map divides the building of 1907 into this bank and an office to the north, so the arches of the 1913 photograph run across both fronts, with the entrance here."
     },
     "market-207-208": {
       "marketFront": { "1921": "print" },
@@ -313,7 +373,7 @@
       },
       "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
-    "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "sources": ["county-market-south", "museum-lumber"], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The years under belfry have its later front. The upper openings and front gable are inferred for the later surveys. The belfry, with its bell, corner pinnacles and tall spike, rises over the fire hall in the photograph of Market Street looking south, from between 1907 and 1922. The photograph of City Hall from Bowman’s lumber yard, of the 1890s, has it in the same place, so it stands in every year. The bell shows only in the later picture. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }
