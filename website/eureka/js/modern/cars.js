@@ -9,7 +9,7 @@ const across = (pts) => [...pts, ...pts.slice().reverse().map(([a, b]) => [-a, b
 
 const K5 = {
   name: 'k5', cab: { cowl: [3.1, 3.17], head: [.72, 4.5], eye: [-.42, 3.93], side: 1.2 },
-  long: [-8.27, 7.83], tall: 4.74, across: 6.1, axles: [4.675, -4.675], track: 2.6, flare: .055, lean: .24, inset: .29, square: 3.4, bow: [.82, .52], pillar: .5,
+  long: [-8.27, 7.83], tall: 4.74, across: 6.1, axles: [4.675, -4.675], track: 2.6, exhaust: [[-1.15, .62], [1.15, .62]], flare: .055, lean: .24, inset: .29, square: 3.4, bow: [.82, .52], pillar: .5,
   wheel: { radius: 1.095, width: .77, rim: .775, spokes: 5, style: 'twin' },
   top: [[-7.95, 3.49], [-7.3, 3.5], [-6.6, 3.53], [-6.2, 3.62], [-4.6, 4.17], [-3, 4.57], [-1.6, 4.71], [-.5, 4.74], [.4, 4.65], [1.1, 4.43], [2.1, 3.88], [3.2, 3.27], [3.55, 3.15], [4.6, 3.03], [5.8, 2.84], [6.8, 2.6], [7.35, 2.4]],
   belt: [[-7.95, 3.3], [-6.5, 3.4], [-4.5, 3.42], [-2, 3.31], [1, 3.17], [2.8, 3.08], [4.7, 2.87], [6.2, 2.62], [7.35, 2.2]],
@@ -29,7 +29,7 @@ const K5 = {
     c.line([[3.1, 3.02], [4.7, 2.83], [5.95, 2.6]], .024, 'gap', { soft: 1 }).line([[6.2, 2.42], [5.98, 1.9], [5.92, 1.5]], .024, 'gap', { soft: 1 }).line([[-6.95, 2.93], [-6.25, 2.3], [-5.95, 1.6]], .024, 'gap', { soft: 1 });
     c.line([[3.2, 1.24], [1, 1.16], [-3.2, 1.3]], .07, 'gap', { soft: 1, alpha: .12 });
     for (const x of [-.18, -3.12]) c.fill([[x - .02, 2.7 - x * .02], [x + .06, 2.84 - x * .02], [x - .5, 2.86 - x * .02], [x - .54, 2.72 - x * .02]], 'gap', { soft: 1, alpha: .5 });
-    c.fill([[7.25, 1.96], [7.2, 2.24], [6.7, 2.47], [6.0, 2.64], [6.25, 2.42], [6.75, 2.12]], 'tint').line([[7.24, 2.27], [6.7, 2.51], [6.02, 2.69], [6.3, 2.36], [6.62, 1.9]], .06, 'amber').line([[7.2, 2.1], [6.8, 2.24]], .09, 'lamp');
+    c.fill([[7.3, 2.04], [7.25, 2.3], [6.78, 2.5], [6.38, 2.6], [6.58, 2.44], [6.98, 2.2]], 'tint', { soft: .5 }).line([[7.27, 2.32], [6.78, 2.52], [6.42, 2.61]], .045, 'drl', { soft: .8 }).line([[7.22, 2.15], [6.92, 2.27]], .07, 'lamp');
     c.fill([[7.3, 1.5], [6.75, 1.66], [6.7, 1.2], [7.2, 1]], 'black').oval([6.62, 1.86], [.12, .045], 'amber').fill([[-7.05, 1.62], [-7.5, 1.6], [-7.5, 1.7], [-7.05, 1.71]], 'red');
     c.fill([[-6.7, 3.1], [-7.4, 3.2], [-8.3, 3.2], [-8.35, 2.96], [-7.5, 2.94]], 'red', { soft: .3 }).fill([[-7.2, 2.98], [-7.75, 2.96], [-8.3, 2.5], [-8.1, 2.46]], 'red', { soft: .2 }).line([[-6.95, 3.09], [-7.6, 3.1], [-8.3, 3.1]], .055, 'redlit').line([[-7.35, 3.05], [-8.2, 2.5]], .05, 'redlit');
     c.fill([[-6.5, .4], [-6.7, 1.1], [-8.4, 1.42], [-8.4, .4]], 'trim');
@@ -42,7 +42,7 @@ const K5 = {
     c.fill(both([[-3.05, 0], [-3.2, 1.55], [-4.6, 1.82], [-5.9, 1.95], [-6.18, 1.4], [-6.28, 0]]), 'glass', { soft: .4 }); for (let i = 0; i < 9; i++) c.line([[-3.6 - i * .28, -1.5], [-3.6 - i * .28, 1.5]], .014, 'amber', { alpha: .3 });
     c.line([[-6.42, 0], [-6.35, 1.5], [-6.12, 2.15], [-6.6, 2.42], [-7.8, 2.36]], .028, 'gap', { soft: .6, both: true });
     c.line([[3.72, 2.35], [5, 2.42], [6.1, 2.38], [6.75, 1.95], [7.1, 1.4], [7.22, 0]], .026, 'gap', { soft: .8, both: true }).line([[3.8, 1.25], [5.4, 1.3], [6.95, .95]], .1, 'gap', { soft: 1, both: true, alpha: .07 });
-    c.fill([[5.98, 2.62], [6.5, 2.74], [7.0, 2.55], [7.1, 2.1], [6.85, 2.05]], 'tint', { both: true, soft: .4 }).line([[5.9, 2.5], [6.45, 2.44], [6.9, 1.96]], .06, 'amber', { both: true });
+    c.line([[6.75, 2.42], [7.02, 2.12]], .05, 'drl', { both: true });
     c.view('front');
     c.fill(across([[0, .3], [2.2, .3], [2.28, .72], [1.72, 1.2], [0, 1.24]]), 'black').line(across([[0, .84], [2.1, .84]]), .03, 'gray').line(across([[0, 1.02], [1.9, 1.02]]), .03, 'gray').line(across([[0, .6], [2.25, .6]]), .09, 'satin');
     const grille = across([[0, 1.5], [1.35, 1.54], [1.78, 1.74], [2.02, 2.02], [1.84, 2.16], [1.15, 2.15], [.62, 2.12], [.55, 2.05], [0, 2.04]]);
@@ -87,7 +87,7 @@ const plate = (c, y) => c.fill([[-.52, y - .25], [.52, y - .25], [.52, y + .25],
 /** A family sedan of about 2005. */
 const SEDAN = {
   name: 'sedan', cab: { cowl: [3.2, 3.3], head: [.85, 4.58], eye: [-.3, 4.0], side: 1.2 },
-  long: [-8.4, 8.0], tall: 4.85, across: 6.1, axles: [4.55, -4.75], track: 2.55, lean: .26, inset: .26, square: 3.3, bow: [.72, .5], pillar: .6, gap: .17, sheet: 1024,
+  long: [-8.4, 8.0], tall: 4.85, across: 6.1, axles: [4.55, -4.75], track: 2.55, exhaust: [[1.0, .66]], lean: .26, inset: .26, square: 3.3, bow: [.72, .5], pillar: .6, gap: .17, sheet: 1024,
   wheel: { radius: 1.06, width: .72, rim: .69, spokes: 7, style: 'single' },
   top: [[-8.05, 3.5], [-7.2, 3.62], [-6.2, 3.7], [-5.8, 3.78], [-4.5, 4.42], [-3.5, 4.72], [-1.8, 4.84], [-.2, 4.83], [.7, 4.62], [1.5, 4.2], [2.7, 3.52], [3.5, 3.3], [4, 3.24], [5.8, 3.06], [7, 2.78], [7.55, 2.5]],
   belt: [[-8.05, 3.32], [-6, 3.46], [-3, 3.36], [1, 3.22], [3, 3.12], [5, 2.94], [6.6, 2.66], [7.55, 2.28]], wide: [[-8.05, 2.66], [-7, 2.9], [-4, 3.0], [2, 3.0], [5, 2.96], [6.8, 2.82], [7.55, 2.56]], sill: [[-8.05, .9], [-6, .66], [-3, .56], [3, .56], [7.55, .56]],
@@ -114,7 +114,7 @@ const SEDAN = {
 /** A crossover of about 2018. */
 const SUV = {
   name: 'suv', cab: { cowl: [3.4, 3.8], head: [.9, 5.4], eye: [-.35, 4.78], side: 1.28 },
-  long: [-8.1, 8.0], tall: 5.75, across: 6.25, axles: [4.75, -4.75], track: 2.68, lean: .2, inset: .25, square: 4.0, bow: [.7, .42], pillar: .9, gap: .19, sheet: 1024, round: 3, soft: .35,
+  long: [-8.1, 8.0], tall: 5.75, across: 6.25, axles: [4.75, -4.75], track: 2.68, exhaust: [[1.1, .8]], lean: .2, inset: .25, square: 4.0, bow: [.7, .42], pillar: .9, gap: .19, sheet: 1024, round: 3, soft: .35,
   wheel: { radius: 1.19, width: .8, rim: .79, spokes: 5, style: 'twin' },
   top: [[-7.35, 5.26], [-6.6, 5.44], [-5, 5.62], [-3, 5.72], [-1, 5.73], [.4, 5.6], [1.2, 5.25], [2.3, 4.48], [3.2, 3.92], [3.6, 3.78], [5, 3.62], [6.4, 3.4], [7.1, 3.18], [7.5, 2.9]],
   belt: [[-7.35, 3.95], [-5, 3.86], [-1, 3.72], [2.5, 3.6], [4.5, 3.42], [6.4, 3.14], [7.5, 2.62]], wide: [[-7.35, 2.88], [-6, 3.02], [-2, 3.08], [2, 3.08], [5, 3.05], [6.8, 2.92], [7.5, 2.7]], sill: [[-7.35, 1.05], [-6, .85], [-3, .74], [3, .74], [7.5, .8]],
@@ -136,13 +136,14 @@ const SUV = {
     c.fill(across([[0, 4.12], [2.05, 4.1], [1.92, 5.0], [0, 5.1]]), 'glass', { soft: .2 }).line([[-1.2, 4.2], [.4, 4.32]], .05, 'dark').fill([[1.55, 3.12], [1.6, 3.7], [3.05, 3.78], [3.05, 3.12]], 'red', { both: true }).line([[1.7, 3.5], [3.0, 3.54]], .07, 'redlit', { both: true }).fill([[1.6, 3.16], [1.6, 3.32], [2.2, 3.32], [2.2, 3.16]], 'lamp', { both: true, alpha: .8 }).line(across([[0, 3.52], [1.55, 3.55]]), .08, 'chrome');
     c.fill(across([[0, .8], [3, .9], [2.9, 1.7], [0, 1.72]]), 'trim').line([[2.3, 5.1], [2.35, 3.0], [2.2, 1.85], [0, 1.82]], .028, 'gap', { both: true }); plate(c, 2.85); c.fill([[1.6, 1.62], [2.5, 1.64], [2.5, 1.74], [1.6, 1.72]], 'red', { both: true });
   },
-  parts(shell, c) { mirrors(shell, c, [2.35, 3.95, 3.32], [.26, .27, .32]); for (const x of [-.45, -3.45]) for (const s of [-1, 1]) shell.box([x, 3.25, s * 3.06], [.27, .035, .035], c.swatch('paint')); fin(shell, c, -5.4, 5.54); shell.box([-.1, 1.5, 0], [6.8, .7, 1.95], c.swatch('dark')); },
+  parts(shell, c, { top }) { for (const z of [-1.95, 1.95]) { for (let x = -5.9; x < .4; x += .5) shell.box([x + .25, top(x + .25) + .16, z], [.26, .035, .05], c.swatch('satin')); for (const x of [-5.9, -2.6, .4]) shell.box([x, top(x) + .07, z], [.1, .07, .06], c.swatch('black')); }
+    mirrors(shell, c, [2.35, 3.95, 3.32], [.26, .27, .32]); for (const x of [-.45, -3.45]) for (const s of [-1, 1]) shell.box([x, 3.25, s * 3.06], [.27, .035, .035], c.swatch('paint')); fin(shell, c, -5.4, 5.54); shell.box([-.1, 1.5, 0], [6.8, .7, 1.95], c.swatch('dark')); },
 };
 
 /** A full-size crew-cab pickup. */
 const PICKUP = {
   name: 'pickup', cab: { cowl: [4.05, 4.52], head: [1.6, 6.0], eye: [.5, 5.42], side: 1.42 },
-  long: [-10.35, 9.25], tall: 6.35, across: 6.65, axles: [6.0, -6.1], track: 2.85, lean: .19, inset: .24, square: 4.2, bow: [.62, .2], pillar: 1.6, gap: .24, sheet: 1024, round: 3.2, soft: .25, flare: .09,
+  long: [-10.35, 9.25], tall: 6.35, across: 6.65, axles: [6.0, -6.1], track: 2.85, exhaust: [[1.45, 1.05]], lean: .19, inset: .24, square: 4.2, bow: [.62, .2], pillar: 1.6, gap: .24, sheet: 1024, round: 3.2, soft: .25, flare: .09,
   wheel: { radius: 1.34, width: .92, rim: .84, spokes: 6, style: 'single' },
   top: [[-10.05, 4.52], [-9, 4.5], [-6, 4.48], [-3.75, 4.5], [-3.55, 4.62], [-3.35, 5.8], [-3.05, 6.14], [-1.5, 6.32], [.2, 6.3], [1.3, 6.12], [2.0, 5.7], [3.3, 4.82], [3.9, 4.6], [4.4, 4.5], [6.2, 4.44], [7.9, 4.28], [8.5, 4.1], [8.8, 3.82]],
   belt: [[-10.05, 4.44], [-6, 4.4], [-3.4, 4.4], [0, 4.26], [3.4, 4.2], [6, 4.16], [8, 3.95], [8.8, 3.55]], wide: [[-10.05, 3.1], [-8, 3.2], [-3, 3.22], [3, 3.24], [6, 3.26], [8, 3.16], [8.8, 2.98]], sill: [[-10.05, 1.36], [-8, 1.5], [-3.4, 1.4], [3.5, 1.36], [8.8, 1.2]],
@@ -166,7 +167,8 @@ const PICKUP = {
   },
   parts(shell, c) {
     mirrors(shell, c, [2.75, 4.62, 3.62], [.27, .42, .36], 'black'); for (const x of [-.28, -2.95]) for (const s of [-1, 1]) shell.box([x, 3.68, s * 3.24], [.28, .04, .035], c.swatch('paint'));
-    shell.box([-.2, 1.85, 0], [8.6, .5, 1.95], c.swatch('dark')); for (const s of [-1, 1]) shell.box([-.1, 1.42, s * 3.0], [3.4, .06, .2], c.swatch('satin'));
+    shell.box([-.2, 1.85, 0], [8.6, .5, 1.95], c.swatch('dark')); for (const s of [-1, 1]) { shell.box([-.1, 1.12, s * 3.08], [3.5, .05, .24], c.swatch('satin')); for (const x of [-2.8, 0, 2.8]) shell.box([x, 1.32, s * 2.9], [.08, .18, .08], c.swatch('black')); }
+    shell.box([-10.55, 1.32, 0], [.32, .12, .12], c.swatch('black')); shell.box([-10.9, 1.5, 0], [.05, .1, .05], c.swatch('chrome')); shell.box([-10.9, 1.62, 0], [.08, .07, .08], c.swatch('chrome'));
     // the bed inside its rails, and the back of the cab
     const b = c.swatch('bed'), q = [b, b, b, b], [x0, x1, z, y0, y1] = [-9.78, -3.68, 2.64, 2.9, 4.5];
     shell.quad([x0, y0, z], [x1, y0, z], [x1, y0, -z], [x0, y0, -z], q); shell.quad([x1, y0, -z], [x1, y1, -z], [x0, y1, -z], [x0, y0, -z], q.slice()); shell.quad([x0, y0, z], [x0, y1, z], [x1, y1, z], [x1, y0, z], q); shell.quad([x1, y0, z], [x1, y1, z], [x1, y1, -z], [x1, y0, -z], q); shell.quad([x0, y0, -z], [x0, y1, -z], [x0, y1, z], [x0, y0, z], q);
@@ -177,7 +179,7 @@ const PICKUP = {
 /** A minivan of about 2012. */
 const VAN = {
   name: 'van', cab: { cowl: [4.55, 3.6], head: [1.65, 5.32], eye: [.7, 4.82], side: 1.36 },
-  long: [-8.5, 8.45], tall: 5.75, across: 6.55, axles: [5.05, -5.05], track: 2.75, lean: .17, inset: .22, square: 4.4, bow: [.85, .3], pillar: 1.5, gap: .16, sheet: 1024, round: 3, soft: .25,
+  long: [-8.5, 8.45], tall: 5.75, across: 6.55, axles: [5.05, -5.05], track: 2.75, exhaust: [[1.2, .7]], lean: .17, inset: .22, square: 4.4, bow: [.85, .3], pillar: 1.5, gap: .16, sheet: 1024, round: 3, soft: .25,
   wheel: { radius: 1.12, width: .76, rim: .74, spokes: 5, style: 'single' },
   top: [[-7.95, 5.3], [-7, 5.52], [-4, 5.72], [-1, 5.74], [1, 5.6], [1.9, 5.28], [3.4, 4.32], [4.4, 3.72], [4.9, 3.54], [6, 3.32], [7.2, 3.0], [7.7, 2.7]],
   belt: [[-7.95, 3.8], [-4, 3.7], [0, 3.56], [3, 3.44], [5, 3.24], [6.6, 2.92], [7.7, 2.4]], wide: [[-7.95, 3.0], [-6, 3.16], [0, 3.22], [4, 3.2], [6.4, 3.04], [7.7, 2.7]], sill: [[-7.95, .95], [-6, .74], [-3, .62], [3, .62], [7.7, .62]],
@@ -202,7 +204,7 @@ const VAN = {
  *  exhausts that leave through the deck, a fixed wing and a diffuser. */
 const SUPERCAR = {
   name: 'supercar', cab: { cowl: [2.4, 2.82], head: [.25, 3.8], eye: [-1.05, 3.3], side: 1.12 },
-  long: [-7.45, 7.55], tall: 3.92, across: 6.4, axles: [4.38, -4.38], track: 2.68, flare: .16, lean: .34, inset: .36, square: 2.8, bow: [1.1, .55], pillar: .2, gap: .14, sheet: 1024, round: 2.2, soft: .3, crease: 30,
+  long: [-7.45, 7.55], tall: 3.92, across: 6.4, axles: [4.38, -4.38], track: 2.68, caliper: 'red', flare: .16, lean: .34, inset: .36, square: 2.8, bow: [1.1, .55], pillar: .2, gap: .14, sheet: 1024, round: 2.2, soft: .3, crease: 30,
   wheel: { radius: 1.12, width: .95, rim: .86, spokes: 5, style: 'twin' },
   top: [[-7.4, 2.92], [-6.9, 3.12], [-6.0, 3.24], [-4.6, 3.36], [-3.3, 3.5], [-2.3, 3.78], [-1.2, 3.9], [-.2, 3.86], [.6, 3.66], [1.5, 3.25], [2.4, 2.82], [3.3, 2.62], [4.5, 2.42], [5.6, 2.18], [6.6, 1.86], [7.2, 1.55]],
   belt: [[-7.4, 2.86], [-6.0, 3.14], [-4.6, 3.26], [-3.3, 3.16], [-1.8, 3.02], [.5, 2.94], [2.4, 2.76], [3.3, 2.56], [4.5, 2.36], [5.6, 2.12], [6.6, 1.8], [7.2, 1.48]],
@@ -252,21 +254,37 @@ const SUPERCAR = {
 
 /** Door mirrors on short stalks, painted outside with glass behind. */
 function mirrors(shell, c, [x, y, z], [a, b, d], finish = 'paint') {
+  const sq = (v, e = .55) => Math.sign(v) * Math.abs(v) ** e;
   for (const s of [-1, 1]) {
-    const ring = (o, k) => Array.from({ length: 12 }, (_, i) => { const t = -i / 12 * Math.PI * 2 * s; return [x + o, y + Math.sin(t) * b * k, s * (z + Math.cos(t) * d * k)]; });
-    shell.tube([ring(a, .3), ring(a * .72, .72), ring(a * .2, .98), ring(-a * .6, 1)], c.swatch(finish), { caps: true }); shell.tube([ring(-a * .6, .9), ring(-a * .62, .9)], c.swatch('chrome'), { caps: true });
-    shell.box([x + .02, y - b * .8, s * (z - d * .9)], [.13, .05, .16], c.swatch('black'));
+    // a rounded box, longest across, tapering toward the front, with its glass facing back
+    const ring = (o, k, e) => Array.from({ length: 16 }, (_, i) => { const t = -i / 16 * Math.PI * 2 * s; return [x + o, y + sq(Math.sin(t), e) * b * k, s * (z + sq(Math.cos(t), e) * d * k)]; });
+    shell.tube([ring(a * .95, .25, .7), ring(a * .78, .7, .6), ring(a * .35, .95, .5), ring(-a * .35, 1, .5), ring(-a * .55, .98, .5)], c.swatch(finish), { caps: false });
+    shell.tube([ring(-a * .55, .98, .5), ring(-a * .58, .9, .5), ring(-a * .56, .1, .5)], c.swatch('chrome'), { caps: false });
+    const arm = c.swatch('black'); shell.box([x + .04, y - b * .55, s * (z - d * .95)], [.12, .06, d * .3], arm);
   }
 }
 const fin = (shell, c, x, y) => { const q = c.swatch('black'); for (const s of [-1, 1]) { const p = [[x + .28, y, 0], [x - .22, y - .02, s * .07], [x - .24, y + .24, 0]]; if (s > 0) shell.tri(...p, q, q, q); else shell.tri(p[0], p[2], p[1], q, q, q); } };
+
+/** Wipers on the cowl, the brake calipers behind the wheels and the exhaust tips. `exhaust` lists them as [across, up]. */
+function fittings(shell, c, s) {
+  const black = c.swatch('black'), [cx, cy] = s.cab.cowl, half = s.across / 2;
+  for (const [z0, z1] of [[-half * .72, -.1], [.02, half * .6]]) { shell.box([cx - .16, cy + .06, (z0 + z1) / 2], [.025, .02, (z1 - z0) / 2], black); shell.box([cx - .12, cy + .03, (z0 + z1) / 2 - .1], [.012, .035, .05], black); }
+  const caliper = c.swatch(s.caliper || 'gray');
+  for (const { x, y, z, side } of corners(s)) shell.box([x - s.wheel.rim * .48, y + s.wheel.rim * .4, z + side * s.wheel.width * .12], [.11, .15, .08], caliper);
+  const chrome = c.swatch('chrome'), dark = c.swatch('dark');
+  for (const [z, up] of s.exhaust || []) {
+    const ring = (x, r) => Array.from({ length: 12 }, (_, i) => [x, up + Math.sin(i / 12 * Math.PI * 2) * r, z + Math.cos(i / 12 * Math.PI * 2) * r]);
+    shell.tube([ring(s.long[0] + .7, .11), ring(s.long[0] + .02, .11), ring(s.long[0] - .04, .12)], chrome, { caps: false }); shell.tube([ring(s.long[0] - .04, .09), ring(s.long[0] + .25, .09)], dark, { caps: true });
+  }
+}
 
 export const MODELS = { k5: K5, sedan: SEDAN, suv: SUV, pickup: PICKUP, van: VAN, supercar: SUPERCAR };
 
 /** Geometry and material of one type, built when the first car of it is needed. `low` is the whole car in few triangles, for a distance. */
 export function build(name, { small = false, aniso = 8 } = {}) {
   const s = MODELS[name], c = new Sheet(s, small ? 1024 : s.sheet || 2048); s.draw(c);
-  const body = new Shell(), low = new Shell(); skin(body, s, c.at, small ? .75 : 1); s.parts(body, c); skin(low, s, c.at, 0);
-  const rim = new Shell(), color = Object.fromEntries(['rim', 'dark', 'disc', 'face'].map((k) => [k, c.swatch(k)])); color.tire = c.swatch('rubber'); wheel(rim, { ...s.wheel, color });
+  const body = new Shell(), low = new Shell(), shape = skin(body, s, c.at, small ? .75 : 1); s.parts(body, c, shape); fittings(body, c, s); skin(low, s, c.at, 0);
+  const rim = new Shell(), color = Object.fromEntries(['rim', 'dark', 'disc', 'face'].map((k) => [k, c.swatch(k)])); Object.assign(color, { tire: c.swatch('rubber'), lip: c.swatch('face'), rotor: c.swatch('gray') }); wheel(rim, { ...s.wheel, color });
   for (const { x, y, z, side } of corners(s)) {
     const ring = (r, o) => Array.from({ length: 12 }, (_, i) => [x + Math.cos(i / 6 * Math.PI) * r, y + Math.sin(i / 6 * Math.PI) * r * side, z + side * o]), { radius: R, width: w, rim: q } = s.wheel;
     low.tube([ring(R, -w / 2), ring(R, w / 2), ring(q, w / 2)], color.tire, { caps: false }); low.tube([ring(q, w / 2), ring(.05, w * .4)], color.face, { caps: false });

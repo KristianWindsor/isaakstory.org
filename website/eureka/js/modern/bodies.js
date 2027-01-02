@@ -94,24 +94,36 @@ export function skin(shell, s, sheet, detail = 1) {
   return { top, belt, wide, ring };
 }
 
-/** A wheel in the plane z = 0 with its outer face toward +z: tire, rim, spokes, brake and hub. */
+/** A wheel in the plane z = 0 with its outer face toward +z: a tire with rounded sidewalls and a grooved, siped tread, a rim with its lip,
+ *  spokes, the brake rotor behind them, lug nuts and a center cap. */
 export function wheel(shell, { radius: R, width: w, rim, spokes, style = 'twin', color }) {
-  const T = Math.PI * 2, n = 30, ring = (r, z) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * T) * r, Math.sin(i / n * T) * r, z]), h = w / 2, lathe = (prof, uv) => shell.tube(prof.map(([r, z]) => ring(r, z)), uv, { caps: false });
-  lathe([[rim, -h * .82], [R - .1, -h], [R - .02, -h * .8], [R, -h * .4], [R, h * .4], [R - .02, h * .8], [R - .1, h], [rim + .09, h * .97], [rim + .05, h * .9]], color.tire);
-  lathe([[rim + .05, h * .9], [rim + .03, h * .97], [rim - .03, h * .97], [rim - .075, h * .8]], color.face);
-  lathe([[rim - .075, h * .8], [rim - .09, h * .4], [rim - .12, -h * .6]], color.rim);
-  lathe([[rim - .1, -h * .3], [.04, -h * .3]], color.dark);
-  lathe([[rim * .72, h * .05], [rim * .70, h * .12], [.1, h * .12]], color.disc);
+  const T = Math.PI * 2, n = 40, h = w / 2, ring = (r, z, m = n) => Array.from({ length: m }, (_, i) => [Math.cos(i / m * T) * r, Math.sin(i / m * T) * r, z]), lathe = (prof, uv, m = n) => shell.tube(prof.map(([r, z]) => ring(r, z, m)), uv, { caps: false });
+  // sidewalls, rolling over the shoulders
+  lathe([[rim + .03, -h * .8], [rim + .1, -h * .97], [(rim + R) / 2, -h * 1.03], [R - .09, -h * 1.0], [R - .035, -h * .9], [R - .008, -h * .74]], color.tire);
+  lathe([[R - .008, h * .74], [R - .035, h * .9], [R - .09, h], [(rim + R) / 2, h * 1.03], [rim + .1, h * .97], [rim + .09, h * .9], [rim + .05, h * .88]], color.tire);
+  // the tread: three grooves round it, and blocks cut across between them
+  const blocks = 48, across = [-.74, -.5, -.44, -.2, -.14, .14, .2, .44, .5, .74], dip = [0, 0, .035, .035, 0, 0, .035, .035, 0, 0];
+  const tread = (i, j) => { const a = i / blocks * T, sipe = i % 2 ? .012 : 0, r = R - dip[j] - (j > 0 && j < across.length - 1 && !dip[j] ? sipe : 0); return [Math.cos(a) * r, Math.sin(a) * r, across[j] * h]; };
+  for (let i = 0; i < blocks; i++) for (let j = 0; j + 1 < across.length; j++) { const t = color.tire; shell.quad(tread(i, j), tread(i + 1, j), tread(i + 1, j + 1), tread(i, j + 1), [t, t, t, t]); }
+  // the rim: a polished lip, its barrel, and a dark well inside
+  lathe([[rim + .05, h * .88], [rim + .03, h * .98], [rim - .02, h * 1.0], [rim - .08, h * .98], [rim - .12, h * .86]], color.lip ?? color.face);
+  lathe([[rim - .12, h * .86], [rim - .13, h * .45], [rim - .14, -h * .2], [rim - .15, -h * .7]], color.rim);
+  lathe([[rim - .11, -h * .3], [.05, -h * .3]], color.dark, 24);
+  // the brake rotor behind the spokes, with its dark hat
+  lathe([[rim * .8, -h * .05], [rim * .8, h * .1], [rim * .42, h * .1], [rim * .4, h * .22], [.16, h * .22]], color.rotor ?? color.disc, 32);
   const face = h * .84, hub = h * .66, spoke = (a, b, r0, r1, w0, w1, z0, z1, deep) => { // from angle a at the hub to angle b at the rim
     const P = (r, t, o, z) => [Math.cos(t) * r - Math.sin(t) * o, Math.sin(t) * r + Math.cos(t) * o, z], q = [color.face, color.face, color.face, color.face], d = [color.rim, color.rim, color.rim, color.rim], A = P(r0, a, -w0, z0), B = P(r1, b, -w1, z1), C = P(r1, b, w1, z1), D = P(r0, a, w0, z0), low = ([x, y, z]) => [x, y, z - deep];
-    shell.quad(A, B, C, D, q); shell.quad(low(A), low(B), B, A, d); shell.quad(D, C, low(C), low(D), d);
+    shell.quad(A, B, C, D, q); shell.quad(low(A), low(B), B, A, d); shell.quad(D, C, low(C), low(D), d); shell.quad(low(B), low(C), C, B, d);
   };
   if (style === 'steel') { lathe([[rim - .07, h * .5], [rim * .8, h * .34], [rim * .55, h * .5], [.3, h * .62], [.22, h * .5], [.0, h * .5]], color.rim); return; }
   for (let i = 0; i < spokes; i++) {
     const a = i / spokes * T + Math.PI / 2;
-    if (style === 'twin') for (const o of [-1, 1]) spoke(a + o * .2, a + o * .3, .1, rim - .06, .062, .07, hub, face, .14);
-    else spoke(a, a, .1, rim - .06, .11, .085, hub, face, .16);
+    if (style === 'twin') for (const o of [-1, 1]) spoke(a + o * .18, a + o * .3, .12, rim - .05, .06, .075, hub, face, .2);
+    else spoke(a, a, .12, rim - .05, .11, .09, hub, face, .22);
   }
-  lathe([[.2, hub - .12], [.2, hub + .012], [.13, hub + .03]], color.face); lathe([[.13, hub + .03], [.12, hub + .045], [.0, hub + .045]], color.dark);
+  // the hub, five lug nuts and a center cap
+  lathe([[.22, hub - .14], [.22, hub + .01], [.2, hub + .03], [.13, hub + .035]], color.face, 24);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * T, c = [Math.cos(a) * .165, Math.sin(a) * .165], nut = (r, z) => Array.from({ length: 6 }, (_, k) => [c[0] + Math.cos(k / 6 * T) * r, c[1] + Math.sin(k / 6 * T) * r, z]); shell.tube([nut(.028, hub + .02), nut(.028, hub + .07), nut(.018, hub + .085)], color.rim, { caps: true }); }
+  lathe([[.11, hub + .035], [.105, hub + .06], [.07, hub + .075], [.0, hub + .078]], color.dark, 20);
 }
 export { THREE, clamp };
