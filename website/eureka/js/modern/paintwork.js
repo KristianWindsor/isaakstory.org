@@ -75,7 +75,7 @@ function trace(g, pts, soft, closed) {
 /** Clear-coated paint, glass, chrome and rubber in one material. The instance color shows only where the sheet says paint.
  *  With `hood`, only what the driver sees is drawn: the body ahead of that point, and the door mirrors. `inside` is for a cabin, seen from both sides. */
 export function bodyMaterial([ink, stuff, relief], { hood = null, mirrors = 0, inside = false } = {}) {
-  const m = new THREE.MeshPhysicalMaterial({ roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .035, fog: false, side: THREE.DoubleSide, envMapIntensity: 1, bumpMap: relief ?? null, bumpScale: 8 });
+  const m = new THREE.MeshPhysicalMaterial({ roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .035, fog: false, side: THREE.DoubleSide, envMapIntensity: 1, bumpMap: relief ?? null, bumpScale: 14 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, air, { uInk: { value: ink }, uStuff: { value: stuff } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vPict; varying vec3 vWorld, vPart;').replace('#include <project_vertex>', 'vPict = uv; vPart = transformed; vec4 at = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n at = instanceMatrix * at;\n#endif\nvWorld = ( modelMatrix * at ).xyz;\n#include <project_vertex>');
