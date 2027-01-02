@@ -34,11 +34,21 @@ At first there was no other railroad nearby. Farmers from the farthest places sp
 
 The money didn’t all go home with the farmers. Eureka had sixteen saloons and eight livery stables, and sold about fifty threshing machines a year. When the hotels were full, stores spread hay on their floors. Clerks sat up all night to guard the goods, while “the floor space, the counters, were covered with snoring, bearded farmers.” In the morning the hay was swept into the street.[^wheat]
 
+Wool came in by wagon too. On a single day in 1897 the town’s merchants bought 53,000 pounds of it.[^wool]
+
+![Teams and wagons loaded with wool sacks stand in a long line past warehouses on a wide unpaved street](../img/photos/1897-eureka-wool-market.jpg)
+
+*The wool market in 1897. [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43199096).[^wool]*
+
 ## “Everything was temporary”
 
 Everyone knew that the railroad would move on some day. “Everything was temporary,” Reinhardt remembered. “Nobody wanted to make things permanent.” The town had plenty of shops and very few homes, all of them small and poorly built. When a blizzard held up the train for days, he and his neighbors would sit around the stove in one of the stores and “build railroads” to Mound City, Ashley and Bismarck.[^reinhardt]
 
 A rival railroad, the Soo Line, already ran to the north. It reached Pollock, to the west, in 1901. In 1902 [Eureka’s own line](eureka-elevator-row.md#new-shipping-points) extended north toward Linton, North Dakota.[^linton] “Overnight a migration began,” Reinhardt wrote. People left for the new towns along the lines and took their furniture, their houses and even their stores with them. Those who stayed could plan for the long run at last. They put up buildings of brick and stone, and electric light followed.[^reinhardt]
+
+![Cars parked along a row of shops with brick and wooden fronts under partly bare trees, with men and boys on the walk](../img/photos/eureka-market-street.jpg)
+
+*Market Street in 1922. [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43199085).[^market-1922]*
 
 Eureka’s population stood at 961 in both 1900 and 1910. By 1920 it had grown to 1,200.[^population]
 
@@ -135,6 +145,8 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^wheat]: “Eureka, the World’s Greatest Wheat Market,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 227. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#how-big-the-wheat-market-was)
 [^view]: [“A South Dakota Grain Market,”](https://archive.org/details/CAT31053470030/page/n8/mode/1up) *The American Elevator and Grain Trade*, June 15, 1893, p. 401. · [Transcription](../../research/sources/dakota/eureka-grain-market-1893.md) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-wheat-market-in-1892)
 [^linton]: Mark Hufstetler and Michael Bedeau, [*South Dakota’s Railroads*](https://history.sd.gov/preservation/docs/SDRailroad.pdf#page=88), revised 2007, pp. 81–82. [Pollock Depot, National Register of Historic Places](https://npgallery.nps.gov/NRHP/GetAsset/NRHP/96001229_text#page=11), section 8. “History of the City of Eureka” and “Eureka, the World’s Greatest Wheat Market,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 22 and 231. · Transcriptions: [city](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), [wheat market](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market)
+[^wool]: [Eureka Wool Market](https://www.jstor.org/stable/community.43199096), Eureka Pioneer Museum, and its caption in [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 267. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#eureka-wool-market) · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-grasshopper-plague)
+[^market-1922]: [Eureka Downtown View](https://www.jstor.org/stable/community.43199085), Eureka Pioneer Museum, dated by its caption in [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 24. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#eureka-downtown-view) · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^population]: U.S. Census Bureau: [1910 census, vol. 3](https://www2.census.gov/library/publications/decennial/1910/volume-3/volume-3-p6.pdf), p. 690 (1890–1910); [1940 census, *Population*, vol. 1](https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch08.pdf), p. 1001 (1920–1940); and the [2020 census file for South Dakota](https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/South_Dakota/).
 [^courthouse]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 18–20. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^telephone]: “Dakota Central Telephone Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 272. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company)

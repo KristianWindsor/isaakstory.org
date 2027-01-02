@@ -105,6 +105,8 @@ The Pharr quadrangle shows regular blocks of green dots, the USGS orchard symbol
 
 **Next records.** Search [Hidalgo County property records](https://hidalgo.tx.publicsearch.us/search/advanced) for Edward R. or Hulda Isaak, also Isaac, as grantees and grantors, 1942–80. The public search blocked access on 31 December 2026. Use a legal description and transfer dates to check the parcel against contemporary aerials. The [Briscoe Center’s directory holdings](https://www.cah.utexas.edu/research/directories_citation.php?directory_id=365) include the Rio Grande Valley for September 1950 and May 1952. Those volumes were not read. Web searches for Edward, Ed and E. R. Isaak, McAllen, McColl, Hulda, grove, oranges, citrus and orchard found no grower listing.
 
+**He donated a newspaper.** The Eureka Pioneer Museum’s copy of *The Aberdeen Sunday American* for 11 July 1920 carries the handwritten note “donated by Ed. Isaak Rt 1 Box 110 McAllen Tex” at the top, and “Return to Dan Bieber - Eureka, S.D.” on the right. The note doesn’t say to whom he gave it or when, and the second line suggests that someone else handled or lent the paper. The name, the town and the rural route fit Edward, who lived on a farm outside McAllen by April 1950. The same front page names him: in the column under the headline, the wireless station was “established by Messrs Isaak and Gardner. Mr. Gardner left to join the navy in 1917 and Edward R. Isaak is now operator for the No. 9 district.”[^aberdeen-1920]
+
 ## Deaths in Hidalgo County
 
 **Edward died on 18 July 1978, aged 88. Hulda died on 26 July 1980.** The county lists compiled from Texas Department of Health data have one Isaak entry apiece in those years. In 1978 it is Edward R., in 1980 Hulda Droste. Both give dates of death, not filing dates. The county is the most precise place established. Neither list gives a town, residence, cemetery, age, spouse or parents.[^tx78][^tx80][^birth]
@@ -135,6 +137,7 @@ Shared searches for all three siblings on 28 December 2026. The Hidalgo County e
 
 ## Citations
 
+[^aberdeen-1920]: [Aberdeen Sunday American 1920-07-11](https://www.jstor.org/stable/community.43199176), Eureka Pioneer Museum, JSTOR Community Collections, writing at the top of the front page. · [Our copy](../../sources/dakota/eureka-pioneer-museum-prints.md#aberdeen-sunday-american-1920-07-11)
 [^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, “Automobiles Came,” first paragraph, and “Meets Life Partner,” “Our two daughters.”
 
 [^tx78]: Texas Department of Health, [Hidalgo County deaths, 1978, first file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78a.txt), Edward R. Isaak, line 720 between Irvin and Isabella. Chuck H. Mahaffey, USGenWeb Archives, 23 August 2001. Also checked the [second file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78b.txt).

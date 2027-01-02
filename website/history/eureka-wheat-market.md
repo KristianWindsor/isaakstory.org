@@ -47,11 +47,15 @@ Eureka’s jubilee history accused some agents for elevator chains of bidding hi
 
 In a low warehouse called a flat house, laborers wheeled sacks in on hand trucks, rolled them up planks fitted with crosspieces for a foothold, emptied them into bins and returned the sacks. If the warehouse stood away from the railway, the grain had to be hauled again. Men shoveled it into boxcars. Much of the loading went on at night when the arrivals slowed.[^king][^jub]
 
+![Farmers with loaded wagons and teams wait at the open door of a long warehouse, where men stand among the sacks](../img/photos/eureka-farmers-unloading-wheat.jpg)
+
+*Farmers unloading their wheat at a Eureka warehouse, printed in The Northwestern Miller in February 1900. Lillian Mehlhaff’s album, [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43199236?seq=12).[^miller]*
+
 In an elevator, men emptied the sacks into a weighing hopper. A series of moving buckets carried the grain up above the bins, where it could be directed into storage. In 1906 [Solomon Isaak](solomon-isaak-1865.md), [John Keim](john-keim-1863.md) and [Jacob Keim](jacob-keim-1859.md) installed scales at [their elevator](isaak-grain-company.md) that could tip a wagon to unload it.[^jub][^dump]
 
 ![A large group of men pose in rows against a clapboard building](../img/photos/eureka-grain-dealers.jpg)
 
-*Eureka’s grain dealers, about 1897. Charles Pfeffer, miller and banker, sits near the middle of the front row. [The American Elevator and Grain Trade, February 15, 1898](https://archive.org/details/CAT31053470080/page/n11/mode/1up).[^primary]*
+*Eureka’s grain dealers, about 1897. Charles Pfeffer, miller and banker, sits near the middle of the front row. [The American Elevator and Grain Trade, February 15, 1898](https://archive.org/details/CAT31053470080/page/n11/mode/1up).[^primary] A print in Lillian Mehlhaff’s album names him and four others in ink: Puckett, Hooper, Jake Schall and Steve Fischer.[^buyers]*
 
 ## The size of the market
 
@@ -89,6 +93,7 @@ When the [railway extended north](eureka-elevator-row.md#new-shipping-points), f
 [^promise]: [*Die Eureka Post*, October 28, 1909, p. 4](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=4), “Farmer!” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md#farmer)
 [^king]: “When Wheat Was King,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 263. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#when-wheat-was-king)
 [^dump]: *The American Elevator and Grain Trade*, [September 15, 1906, p. 145](https://archive.org/details/CAT31053470163/page/n36/mode/1up). · [Transcription](../../research/sources/dakota/eureka-elevator-notices-1892-1926.md)
+[^buyers]: [Lillian Mehlhaff Photo Views, p. 16](https://www.jstor.org/stable/community.43199236?seq=16), Eureka Pioneer Museum. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#lillian-mehlhaff-photo-views-page-16)
 [^primary]: [“The Greatest Primary Wheat Market,”](https://archive.org/details/CAT31053470080/page/n11/mode/1up) *The American Elevator and Grain Trade*, February 15, 1898, p. 288. · [Transcription](../../research/sources/dakota/eureka-primary-wheat-market-1898.md)
 [^rush]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 18. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^cream]: *Eureka Post*, [June 30, 1905](https://www.loc.gov/resource/sn99062853/1905-06-30/ed-1/?sp=1), p. 1, column 2. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-30-1905)
