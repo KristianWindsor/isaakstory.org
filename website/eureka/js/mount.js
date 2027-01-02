@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Figure, figure, wheelFigure, person, RIGS, loft, detail } from './figures.js';
 import { clamp, smooth, LAYER, rgb } from './kit.js';
 import { air } from './materials.js';
+import { SEAT } from './horse.js';
 
 const brass = rgb(0xb99050), leather = rgb(0x482d1d);
 const turn = Math.PI * 2;
@@ -125,7 +126,7 @@ export class Mount extends THREE.Group {
         }
       }
     } else {
-      this.rider.position.set(-.44, 5.18, 0);
+      this.rider.position.set(-.44, SEAT, 0);
       this.parts = m.parts;
       this.rest = this.body.geometry.attributes.position.array.slice(); // the reins come with the bridle (figures.js)
     }
@@ -197,7 +198,7 @@ export class Mount extends THREE.Group {
       }
     }
     attr.needsUpdate = true;
-    this.rider.position.y = 5.18 + height + .12 * power * Math.abs(Math.cos(beat));
+    this.rider.position.y = SEAT + height + .12 * power * Math.abs(Math.cos(beat));
     this.rider.rotation.z = -.13 * drop + bob * .04;
   }
 

@@ -6,9 +6,9 @@ const SKINS = [0xd3a184, 0xc68f70, 0xe0b496, 0xb98263];
 
 /** Clothes for each kind of person, in the words of scenes.json. "own" is the color given to that one figure's shirt. */
 export const OUTFITS = {
-  jeans: { tall: 5.8, legs: 'denim trousers', shirt: 'own', short: true, collar: 'none', hat: 'olive visor', hair: 'brown', skin: SKINS[0], shoes: 'grey' },
+  jeans: { tall: 5.8, legs: 'denim trousers', shirt: 'own', short: true, collar: 'none', hat: 'olive ball', hair: 'brown', skin: SKINS[0], shoes: 'grey' },
   shorts: { tall: 5.75, legs: 'tan shorts', shirt: 'own', short: true, collar: 'none', hair: 'grey', skin: SKINS[1], shoes: 'white' },
-  work: { tall: 5.85, legs: 'denim trousers', shirt: 'own', hat: 'rust visor', hair: 'brown', skin: SKINS[1], shoes: 'brown', beard: 'moustache' },
+  work: { tall: 5.85, legs: 'denim trousers', shirt: 'own', hat: 'rust ball', hair: 'brown', skin: SKINS[1], shoes: 'brown', beard: 'moustache' },
   blouse: { tall: 5.4, woman: true, legs: 'charcoal trousers', shirt: 'own', collar: 'none', hair: 'brown', hairdo: 'long', skin: SKINS[2], shoes: 'black' },
   summer: { tall: 5.35, woman: true, legs: 'white shorts', shirt: 'own', short: true, collar: 'none', hair: 'straw', hairdo: 'tail', skin: SKINS[0], shoes: 'white' },
   elder: { tall: 5.2, woman: true, legs: 'grey trousers', shirt: 'own', hair: 'white', skin: SKINS[2], shoes: 'white' },

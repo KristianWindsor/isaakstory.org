@@ -166,7 +166,7 @@ const PICKUP = {
     c.fill(across([[0, 1.2], [3.3, 1.2], [3.3, 2.14], [0, 2.14]]), 'chrome').fill(across([[0, 1.95], [2.4, 1.98], [2.4, 2.14], [0, 2.14]]), 'trim'); plate(c, 1.68);
   },
   parts(shell, c) {
-    mirrors(shell, c, [2.75, 4.62, 3.62], [.27, .42, .36], 'black'); for (const x of [-.28, -2.95]) for (const s of [-1, 1]) shell.box([x, 3.68, s * 3.24], [.28, .04, .035], c.swatch('paint'));
+    mirrors(shell, c, [2.75, 4.6, 3.62], [.2, .4, .33], 'black', true); for (const x of [-.28, -2.95]) for (const s of [-1, 1]) shell.box([x, 3.68, s * 3.24], [.28, .04, .035], c.swatch('paint'));
     shell.box([-.2, 1.85, 0], [8.6, .5, 1.95], c.swatch('dark')); for (const s of [-1, 1]) { shell.box([-.1, 1.12, s * 3.08], [3.5, .05, .24], c.swatch('satin')); for (const x of [-2.8, 0, 2.8]) shell.box([x, 1.32, s * 2.9], [.08, .18, .08], c.swatch('black')); }
     shell.box([-10.55, 1.32, 0], [.32, .12, .12], c.swatch('black')); shell.box([-10.9, 1.5, 0], [.05, .1, .05], c.swatch('chrome')); shell.box([-10.9, 1.62, 0], [.08, .07, .08], c.swatch('chrome'));
     // the bed inside its rails, and the back of the cab
@@ -252,14 +252,14 @@ const SUPERCAR = {
   },
 };
 
-/** Door mirrors on short stalks, painted outside with glass behind. */
-function mirrors(shell, c, [x, y, z], [a, b, d], finish = 'paint') {
+/** Door mirrors on short stalks, painted outside with glass behind. A truck's are square, with flat sides. */
+function mirrors(shell, c, [x, y, z], [a, b, d], finish = 'paint', square = false) {
   const sq = (v, e = .55) => Math.sign(v) * Math.abs(v) ** e;
   for (const s of [-1, 1]) {
     // a rounded box, longest across, tapering toward the front, with its glass facing back
     const ring = (o, k, e) => Array.from({ length: 16 }, (_, i) => { const t = -i / 16 * Math.PI * 2 * s; return [x + o, y + sq(Math.sin(t), e) * b * k, s * (z + sq(Math.cos(t), e) * d * k)]; });
-    shell.tube([ring(a * .95, .25, .7), ring(a * .78, .7, .6), ring(a * .35, .95, .5), ring(-a * .35, 1, .5), ring(-a * .55, .98, .5)], c.swatch(finish), { caps: false });
-    shell.tube([ring(-a * .55, .98, .5), ring(-a * .58, .9, .5), ring(-a * .56, .1, .5)], c.swatch('chrome'), { caps: false });
+    shell.tube(square ? [ring(a * .9, .78, .22), ring(a * .75, .93, .2), ring(a * .2, 1, .18), ring(-a * .55, 1, .18)] : [ring(a * .95, .25, .7), ring(a * .78, .7, .6), ring(a * .35, .95, .5), ring(-a * .35, 1, .5), ring(-a * .55, .98, .5)], c.swatch(finish), { caps: square });
+    shell.tube(square ? [ring(-a * .56, .94, .2), ring(-a * .58, .88, .2), ring(-a * .575, .1, .2)] : [ring(-a * .55, .98, .5), ring(-a * .58, .9, .5), ring(-a * .56, .1, .5)], c.swatch('chrome'), { caps: false });
     const arm = c.swatch('black'); shell.box([x + .04, y - b * .55, s * (z - d * .95)], [.12, .06, d * .3], arm);
   }
 }
