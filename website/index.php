@@ -314,7 +314,7 @@ if ($contentFile !== null) {
     <main aria-label="Explore the story">
         <section class="entry">
             <figure>
-                <div class="still" data-split="51.875" data-left="<?= assetUrl('/home/previews/eureka-photo.webp') ?>"
+                <div class="still" data-split="51.875" data-flight="<?= assetUrl('/home/previews/eureka.mp4') ?>" data-left="<?= assetUrl('/home/previews/eureka-photo.webp') ?>"
                      data-right="<?= assetUrl('/home/previews/eureka-model.webp') ?>" data-divider="<?= assetUrl('/home/previews/eureka-divider.webp') ?>">
                     <img src="/home/eureka.webp" width="960" height="720"
                          alt="The Mewing &amp; Isaak hardware store, half in an old photograph and half in the 3D model, seen from the same spot.">
@@ -352,7 +352,7 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <figure class="still" data-film="<?= assetUrl('/home/previews/family-tree.mp4') ?>">
+            <figure class="still" data-zoom>
                 <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
                      alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             </figure>
@@ -363,7 +363,7 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry" id="encyclopedia">
-            <figure aria-hidden="true">
+            <figure class="still" aria-hidden="true">
                 <img src="/home/encyclopedia.webp" width="480" height="320" loading="lazy" alt="">
             </figure>
             <div>
@@ -372,9 +372,9 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <figure class="still" data-film="<?= assetUrl('/home/previews/borders.mp4') ?>" data-years="1700 2026 1805 20">
+            <figure class="still" data-film="<?= assetUrl('/home/previews/borders.mp4') ?>" data-years="2026 1700 24">
                 <img src="/home/borders.webp" width="960" height="720" loading="lazy"
-                     alt="A globe in 1805 turned to Europe and the Atlantic, with Russia, Prussia, Austria and the Ottoman Empire in their colors. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
+                     alt="A map of Europe in 2026, showing Germany, Poland, Romania, Russia and Turkey in different colors.">
             </figure>
             <div>
                 <h2><a href="/borders/">The World’s Changing Borders</a></h2>
@@ -456,8 +456,15 @@ if ($contentFile !== null) {
             async function preview() {
                 if (leaving || !fetchedAhead || calm.matches) return;
                 previews ??= import('<?= assetUrl('/home/previews.js') ?>');
-                try { (await previews).start(pointer); } catch { previews = undefined; }
+                try {
+                    const module = await previews;
+                    if (!leaving && !calm.matches) module.start(pointer);
+                } catch { previews = undefined; }
             }
+            calm.addEventListener('change', () => {
+                if (calm.matches) previews?.then(module => module.pause(), () => {});
+                else preview();
+            });
             // A mouse already resting on a picture starts it as soon as it arrives
             addEventListener('pointermove', ({ pointerType, clientX: x, clientY: y }) => {
                 if (pointerType !== 'touch') pointer = { x, y };

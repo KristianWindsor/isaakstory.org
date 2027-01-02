@@ -1,6 +1,5 @@
-// Take the homepage's pictures of the 3D town, the journey globe, the 1880 map, the family tree and the border globe again,
-// together with
-// the files that bring them to life, so that each preview starts from its still picture.
+// Take the homepage's pictures of the 3D town, the journey globe, the 1880 map, the family tree and the border map again,
+// together with the files that bring them to life, so that each preview starts from its still picture.
 // See docs/homepage.md.
 //
 //   deno run --allow-all scripts/homepage-pictures.mjs [eureka] [globe] [dakota] [tree] [borders] [--url URL]
@@ -70,7 +69,7 @@ let failed = null, socket;
 browser.on('error', (error) => { failed = error; });
 const exited = new Promise((done) => browser.on('exit', done));
 
-// The page's own clock, which the family tree's film steps one frame at a time
+// Step the 3D town and the voyage one frame at a time
 const clock = `(() => {
   const real = performance.now.bind(performance), frame = requestAnimationFrame.bind(globalThis);
   let now = null;
@@ -129,7 +128,6 @@ try {
     writeFileSync(path, Buffer.from(data, 'base64'));
   };
   const transparent = (on) => send('Emulation.setDefaultBackgroundColorOverride', on ? { color: { r: 0, g: 0, b: 0, a: 0 } } : {});
-  const mouse = (type, x, y) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: type === 'mouseMoved' ? 0 : 1 });
   await send('Runtime.enable');
   await send('Page.enable');
   await send('Page.addScriptToEvaluateOnNewDocument', { source: clock });
@@ -137,6 +135,13 @@ try {
   const webp = (from, to, quality, ...options) => sh('cwebp', '-quiet', '-q', String(quality), '-m', '6', '-metadata', 'none', ...options, from, '-o', file(to));
   const still = (name, captures) => join(work, `${name}-${captures}.png`);
   const small = (from, to) => sh('magick', from, '-resize', '960x720!', to);
+  // Encode at the frame rate of the capture and put the MP4 index first for playback on the web.
+  const movie = (name, frames, quality, size = '720:540', extra = '', ...options) => {
+    sh('ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', join(frames, '%04d.png'),
+      '-vf', `scale=${size}:flags=lanczos${extra}`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(quality), ...options,
+      '-pix_fmt', 'yuv420p', '-an', '-map_metadata', '-1', '-movflags', '+faststart', file(`previews/${name}.mp4`));
+  };
+
   // A comparison: the left picture up to the split, the right one after it, and the divider over both
   const compare = (name, left, right, divider, split, [leftFile, rightFile]) => {
     for (const part of [left, right, divider]) small(part, part.replace(/\.png$/, '-960.png'));
@@ -163,6 +168,31 @@ try {
       await sleep(2500);
       await shoot(still('eureka', part), clip);
     }
+    // Rise out of the exact camera used for the photograph, circle the corner over Main Street and
+    // settle back at the tripod. Offsets are in feet along the photographer's local axes. Keep the
+    // lens shift and roll. The center of the store is about 62 feet away and 11 feet above the eye.
+    await run(`__clock.freeze();
+      const finder = eureka.finder, pose = finder.pose.bind(finder);
+      finder.pose = view => {
+        const shot = pose(view), t = window.arc, h = (1 - Math.cos(t)) / 2;
+        const side = 82 * Math.sin(t) * Math.sqrt(h), back = 116 * h, rise = 78 * h;
+        shot.p.add(shot.p.clone().set(side, rise, back).applyQuaternion(shot.q));
+        const eye = finder.camera;
+        eye.quaternion.copy(shot.q);
+        eye.rotateY(Math.atan2(side, 62 + back));
+        eye.rotateX(Math.atan2(11 - rise, Math.hypot(side, 62 + back)) - Math.atan2(11, 62));
+        shot.q.copy(eye.quaternion);
+        return shot;
+      }; window.arc = 0;`);
+    await hide('#divider { visibility: hidden !important; } #plate::before { display: none !important; }');
+    const frames = join(work, 'eureka'), count = 192;
+    mkdirSync(frames);
+    for (let i = 0; i < count; i++) {
+      await run(`window.arc = ${2 * Math.PI * i / count}; __clock.advance(${1000 / 24}); __drawn()`);
+      await shoot(join(frames, `${String(i).padStart(4, '0')}.png`), clip);
+    }
+    movie('eureka', frames, 29);
+
     await mix(50);
     await sleep(1500);
     await hide(`html, body, #plate { background: transparent !important; box-shadow: none !important; } body * { visibility: hidden !important; }
@@ -177,36 +207,29 @@ try {
   }
 
   if (wanted.includes('globe')) {
-    // The Mosel's crossing as the journey globe plays it in a 600 × 450 window without its panel, a frame every 1/30 s of
-    // the page's clock. The film starts just past Southampton, 9.5 s after she sails from Bremerhaven, and ends off Cape
-    // Cod before the camera goes down into New York harbor. Its last half second fades into the half second before its
-    // first frame, so that it loops without a jump.
-    const first = 270, fade = 15, last = 575;
-    await open('/globe/#journey/europe', 600, 450, 1.6);
+    // Keep the globe's own route, date, smoke, iceberg and harbor transfer. Let the ship take up
+    // more of the frame by giving the globe the whole window. Finish on the pin at New York.
+    await open('/globe/#journey/europe', 480, 360, 2);
     await until(`window.globe?.view && document.getElementById('next')`, 'Drawing the journey globe');
-    await sleep(6000);
-    // Without its header the globe fills the window
-    await hide('header, nav { display: none !important; } #panel, #strip, #zoom, #key, #credits, #chip, #loading, #map-year, #bar { visibility: hidden !important; }');
+    await sleep(4000);
+    await hide('header, nav, #panel { display: none !important; } #strip, #zoom, #key, #credits, #chip, #loading, #map-year, #bar { visibility: hidden !important; }');
     await run(`dispatchEvent(new Event('resize'))`);
-    await sleep(3000);
-    await run('__clock.freeze()');
-    await run(`document.getElementById('next').click()`);
+    await sleep(1800);
+    await run('__clock.freeze(); document.getElementById("next").click()');
     const frames = join(work, 'globe');
     mkdirSync(frames);
-    for (let i = 0; i <= last; i++) {
-      await run(`__clock.advance(${1000 / 30}); __drawn()`);
-      // Time for the relief and water of the places that come into view
-      await sleep(i < first ? 40 : 150);
-      if (i >= first) await shoot(join(frames, `${String(i).padStart(4, '0')}.png`));
+    for (let i = 0; i < 90; i++) await run('__clock.advance(100); __drawn()');
+    for (let i = 0; i < 250; i++) {
+      // Ease off as she turns north at the mouth of the Hudson.
+      const ms = 75 - 28 * Math.min(1, Math.max(0, (i - 119) / 28));
+      const sailing = await run(`__clock.advance(${ms}); __drawn().then(() => globe.traveling)`);
+      await sleep(i ? 100 : 1500);
+      await shoot(join(frames, `${String(i).padStart(4, '0')}.png`));
+      if (!sailing) break;
     }
-    webp(join(frames, `${String(first + fade).padStart(4, '0')}.png`), 'globe.webp', 78, '-sharp_yuv');
-    sh('ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', String(first + fade), '-i', join(frames, '%04d.png'),
-      '-framerate', '30', '-start_number', String(first), '-i', join(frames, '%04d.png'),
-      '-filter_complex', `[0]trim=end_frame=${last + 1 - first - fade},setpts=PTS-STARTPTS[a];[1]trim=end_frame=${fade},setpts=PTS-STARTPTS[b];` +
-        `[a][b]xfade=transition=fade:duration=${fade / 30}:offset=${(last + 1 - first - 2 * fade) / 30},fps=24,scale=720:540:flags=lanczos`,
-      '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '32', '-g', '240', '-pix_fmt', 'yuv420p', '-an', '-map_metadata', '-1',
-      '-movflags', '+faststart', file('previews/globe.mp4'));
-    console.log(`globe: ${((last + 1 - first - fade) / 30).toFixed(1)} s from Southampton toward New York`);
+    webp(join(frames, '0000.png'), 'globe.webp', 78, '-sharp_yuv');
+    movie('globe', frames, 30, '720:540', ',tpad=stop_mode=clone:stop_duration=1');
+    console.log('globe: from just beyond Southampton into New York Harbor');
   }
 
   if (wanted.includes('dakota')) {
@@ -241,57 +264,37 @@ try {
   }
 
   if (wanted.includes('tree')) {
-    // The tree in a 600 × 450 window without its header and footer, turned 40° toward the sunset and back in 10 s.
-    // Without motion the branches stand still in the wind, so that the film loops.
+    // The homepage zooms into the original 960 × 720 picture, so the tree needs only a still.
     await open('/family-tree/', 600, 450, 1.6, 'reduce');
     await until(`document.getElementById('status')?.hidden && document.querySelectorAll('#labels *').length > 5`, 'Drawing the family tree');
     await sleep(5000);
     await hide('header, footer, #panel, #status { visibility: hidden !important; }');
-    await sleep(1000);
-    await run('__clock.freeze()');
-    const frames = join(work, 'tree'), count = 300, reach = (40 * Math.PI / 180) / 0.006, x0 = 420, y0 = 430;
-    mkdirSync(frames);
-    await mouse('mouseMoved', x0, y0);
-    await mouse('mousePressed', x0, y0);
-    for (let i = 0; i < count; i++) {
-      if (i) await mouse('mouseMoved', x0 - reach * (1 - Math.cos(2 * Math.PI * i / count)) / 2, y0);
-      await run(`__clock.advance(${1000 / 30}); __drawn()`);
-      await shoot(join(frames, `${String(i).padStart(4, '0')}.png`));
-    }
-    await mouse('mouseReleased', x0, y0);
-    webp(join(frames, '0000.png'), 'family-tree.webp', 68);
-    sh('ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', join(frames, '%04d.png'), '-vf', 'fps=24,scale=720:540:flags=lanczos',
-      '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '32', '-g', '240', '-pix_fmt', 'yuv420p', '-an', '-map_metadata', '-1',
-      '-movflags', '+faststart', file('previews/family-tree.mp4'));
-    console.log('tree: 10 s turning 40° and back');
+    await run('__drawn()');
+    const image = still('tree', 'sunset');
+    await shoot(image);
+    webp(image, 'family-tree.webp', 68);
   }
 
   if (wanted.includes('borders')) {
-    // The globe in 1805 with the family at Pabianice, turned to Europe and the Atlantic, in a window whose map is
-    // 600 × 450. Then a frame a year, from 1805 to 2026 and round from 1700: data-years in index.php.
-    await open('/borders/#1805/pabianice', 980, 590, 1.6, 'reduce');
-    await until(`globalThis.borders?.globe && document.getElementById('loading')?.hidden !== false`, 'Drawing the border globe');
-    await sleep(6000);
+    // Lock the camera straight down over Europe, with the borders filling the entire picture.
+    // Hide pins and local names only here, so the countries keep their labels through the changes.
+    await open('/borders/#2026', 980, 590, 1.6, 'reduce');
+    await until(`globalThis.borders?.globe && document.getElementById('loading')?.hidden !== false`, 'Drawing the border map');
     await hide('#views, #zoom, #tip, #loading { visibility: hidden !important; }');
-    // A little east of the middle of Europe, where the name of Pabianice finds room beside its ring
-    await run(`borders.globe.view.fly({ lon: 0.5, lat: 47, span: 9000 }, { instant: true })`);
-    await sleep(5000);
+    await run(`borders.labels.family = null; borders.labels.places = []; borders.labels.cities = [];
+      borders.globe.view.fly({ lon: 14.5, lat: 50, span: 3800 }, { instant: true })`);
+    await sleep(4800);
     const clip = await box('#stage'), frames = join(work, 'borders');
     mkdirSync(frames);
-    const years = [...Array.from({ length: 2026 - 1805 + 1 }, (_, i) => 1805 + i), ...Array.from({ length: 1805 - 1700 }, (_, i) => 1700 + i)];
-    for (const [i, year] of years.entries()) {
-      if (i) {
-        await run(`borders.setYear(${year}, { quiet: true })`);
-        await sleep(200);
-        await run('__drawn()');
-      }
-      await shoot(join(frames, `${String(i).padStart(4, '0')}.png`), clip);
+    // One frame per year, newest first. Hold both ends and keep the year counter in sync.
+    const latest = 2026, earliest = 1700;
+    for (let year = latest; year >= earliest; year--) {
+      await run(`borders.setYear(${year}, { quiet: true }); __drawn()`);
+      await shoot(join(frames, `${String(latest - year).padStart(4, '0')}.png`), clip);
     }
-    webp(join(frames, '0000.png'), 'borders.webp', 76, '-sharp_yuv');
-    sh('ffmpeg', '-v', 'error', '-y', '-framerate', '20', '-i', join(frames, '%04d.png'), '-c:v', 'libx264', '-preset', 'veryslow',
-      '-crf', '25', '-tune', 'animation', '-g', '200', '-pix_fmt', 'yuv420p', '-an', '-map_metadata', '-1', '-movflags', '+faststart',
-      file('previews/borders.mp4'));
-    console.log('borders: 1805 to 2026 and 1700 to 1804, 20 years a second');
+    webp(join(frames, '0000.png'), 'borders.webp', 71, '-sharp_yuv');
+    movie('borders', frames, 26, '960:720', ',tpad=start_mode=clone:start_duration=0.5:stop_mode=clone:stop_duration=1', '-tune', 'animation');
+    console.log(`borders: data-years="${latest} ${earliest} 24", with half a second on the present day`);
   }
 
   if (errors.length) console.error(`The pages reported errors:\n${[...new Set(errors)].slice(0, 5).join('\n')}`);

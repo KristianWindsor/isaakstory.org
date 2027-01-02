@@ -30,24 +30,32 @@ Use WebP files under 100 KB. Keep the five screenshots at 960 × 720 and take th
 | File | Source |
 |---|---|
 | `eureka.webp` | [The store comparison](http://localhost:8000/eureka/#1893/photo/hardware), without the slider’s handle. By the script |
-| `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 600 × 450 window, just after the *Mosel* leaves Southampton, without anything over the map. By the script |
+| `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 480 × 360 window, just after the *Mosel* leaves Southampton, without anything over the map. By the script |
 | `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls. By the script |
 | `family-tree.webp` | [The family tree](http://localhost:8000/family-tree/) in a 600 × 450 window, without its header and footer. By the script |
 | `encyclopedia.webp` | A transparent 480 × 320 drawing of an open book. The wheat on the right page comes from [the site icon](../website/favicon.svg) via `home.css`. |
-| `borders.webp` | [The globe in 1805](http://localhost:8000/borders/#1805/pabianice), with the family at Pabianice, turned to show Europe and the Atlantic, without the buttons on the map. By the script |
+| `borders.webp` | [Europe in 2026](http://localhost:8000/borders/#2026), seen from above without the controls, town names or family pins. By the script |
 | `novel.webp` | Pabianice Castle from chapter three, `website/img/photos/1814-pabianice-castle.jpg` |
 
 ## Moving pictures
 
-While the mouse rests on a picture, it comes to life, as a video does on YouTube. The *Mosel* sails across the header, and on the journey globe she steams along her route from Southampton toward New York. The divider of the 3D town and of the 1880 map follows the pointer. The family tree turns toward the sunset and back, and the border globe runs through the years. [previews.js](../website/home/previews.js) does this.
+Hover over the header or an entry’s picture, or tab to the entry’s link. [previews.js](../website/home/previews.js) brings that picture to life. For Eureka and the county map, hovering anywhere in the row works, including the words, caption and space between. Move the pointer across either picture to control its divider. Hold still for a moment to resume playback.
 
-On a phone or tablet, as in YouTube’s app, the picture in view comes to life instead: of those at least 60% on screen, the one nearest a line a third of the way down, once it has been that for 0.4 seconds. There the dividers sweep slowly to either side by themselves. A touch on the screen switches to this, and a mouse that moves switches back.
+On phones and tablets, scrolling chooses one picture at a time. Of those at least 60% in view, the one nearest a line 30% down the screen plays after 0.4 seconds. A finger can still scroll or open a link. Moving a mouse switches back to pointer control.
 
-- **Loading.** The homepage loads the script once the page, its pictures and everything it [fetches ahead](loading.md) have arrived. It does so on every device, but not for a visitor who has asked for less motion or to save data. The script then fetches the files in `website/home/previews/`, about 2.3 MB, one picture at a time, with the one under the pointer or in view first. A click on a link stops it until the visitor comes back.
-- **Drawing.** Until its picture comes to life, a preview takes no part in the page, so the homepage looks and draws exactly as without it. Each one starts and ends on its still picture. Only the moving layers change from frame to frame, and nothing runs once the picture is left.
-- **Comparisons.** `data-left` and `data-right` are the whole picture on either side of the divider, and `data-divider` the divider alone on a transparent background. `data-split` is the divider’s place in the still, in percent of its width.
-- **Films.** The journey globe, the tree and the border globe play H.264 MP4 files, which Chrome, Safari, Firefox and Edge can all show. A browser that can’t keeps the still picture. The journey globe’s film is the page’s own voyage, filmed a frame at a time, and its last half second fades into its start. The tree turns 40° in 5 seconds and back, with its branches still, so that the film loops. The border globe shows a year a frame: `data-years` gives the first and last year of the film, the year it starts with and the frames a second. The year in the corner comes from these.
-- **The *Mosel*.** `crossing-ship.webp` is the ship cut out of `crossing.webp`, with her smoke and foam. `crossing-sea.webp` holds the sea and sky that she hid, painted in with the LaMa inpainting model and with the sun redrawn round. `SEA` and `SHIP` in previews.js give their places in the large painting. The small painting for phones is the same one made smaller, so the layers fit it too. She comes out from behind the bushes on the left and sails behind the hills of Dakota, which are the painting itself cut to the outlines in `SHORES`. If the painting changes, all of these have to be made again: cut the ship out by her colors, the navy ink, the gray smoke with its pale edge and the white foam, fill in what she covered with an inpainting model, and redraw the sun round.
+The script loads after the page, its pictures and the pages it [fetches ahead](loading.md). It fetches the previews within a quarter screen of the viewport, one at a time, starting with the active one. Scrolling through all seven can add about 2.4 MB. A click on a link stops the downloads. Reduced motion and data saving skip them. Leaving the picture brings back the still.
+
+### How the scenes work
+
+- **The header.** The *Mosel* pitches on the waves. `crossing-ship.webp` is the ship cut out of the painting. `crossing-sea.webp` fills in what she hid, painted in with the LaMa inpainting model and with the sun redrawn round. A canvas adds the gulls, bow spray, smoke strokes and moving highlights on the breakers. If the painting changes, check the cutouts, the sky that covers the three printed gulls and the paths in `voyage`. They use the large painting’s 2100 × 700 coordinates.
+- **Eureka.** The divider sweeps from the old photograph to the model. The camera rises from the photographer’s tripod and circles back to it. The retake script moves the camera only while filming. Check the view from the highest point if the store’s camera changes.
+- **The journey.** The globe plays its own crossing from just beyond Southampton, past the iceberg and into New York Harbor. The film holds on the New York pin before dissolving back to the start.
+- **The county map.** A line traces Gottlieb’s farm on the 1880 map and stays over the same fields in the aerial view. Its corners in `compare` are in the 960 × 720 image. Check them against both halves after a retake.
+- **The family tree.** A five-second zoom into the upper branches uses the original still.
+- **The encyclopedia.** One leaf turns over the spine and settles on the left.
+- **The border map.** The view stays fixed on Europe as the borders change. The three numbers in `data-years` give the latest year, the earliest year and the frames per second. The film holds on 2026 for half a second, then shows a year per frame back to 1700. Keep the counter in step with the capture script.
+
+Both comparisons use `data-left` and `data-right` for the full pictures, `data-divider` for the divider on a transparent background and `data-split` for its position in percent. The three films are silent H.264 MP4s. The pictures and comparison layers work without video playback.
 
 ### Take the screenshots again
 
