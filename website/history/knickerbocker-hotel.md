@@ -17,9 +17,9 @@ The railroad's first train reached the end of its new branch, where Eureka now s
 
 The Knickerbockers rebuilt several times. By 1893 their hotel stood on the northwest corner of Main and Market, a two-story building with a porch along Market Street and one-story wings behind. The post office was two doors away, and [City Hall](eureka-city-hall.md) was across the street.[^map] The hotel was known for its large, richly decorated dining room.[^bio]
 
-![About twenty people stand and sit on chairs in front of a two-story frame hotel half hidden by trees, with its name on a sign along the roof](../../research/sources/dakota/img/eureka-1887-1937/p071-knickerbocker-hotel.jpg)
+![People sit and stand under leafy trees in front of a two-story clapboard hotel with HOTEL KNICKERBOCKER along the roof, on a mount lettered Geo. Knickerbocker Hotel](../img/photos/eureka-knickerbocker-hotel.jpg)
 
-*The Knickerbocker Hotel in the 1890s. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#mr-and-mrs-george-c-knickerbocker), p. 71.*
+*The Knickerbocker Hotel in the 1890s. A later hand marked the man with the newspaper as Harry Knickerbocker, the couple's son. Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43198937). The same picture is in [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#mr-and-mrs-george-c-knickerbocker), p. 71.*
 
 ## The Knickerbockers
 

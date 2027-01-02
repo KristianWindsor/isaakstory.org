@@ -50,7 +50,7 @@ The two accounts agree on the right of way and differ on the first structure (a 
 | Dec 1913 | Named; steam heat | [^place] |
 | Jun 1921 | A hotel with an auto-supply shop, no name | [^place] |
 
-The [Eureka dossier](eureka-south-dakota.md) fits the photograph on p. 71 of the jubilee book to this corner and dates it between the 1893 and 1898 maps by the one-story wing, which stands in line with the front. It counts twenty people in front of the building.[^photo]
+The [Eureka dossier](eureka-south-dakota.md) fits the photograph on p. 71 of the jubilee book to this corner and dates it between the 1893 and 1898 maps by the one-story wing, which stands in line with the front. It counts twenty people in front of the building.[^photo] A sharper print of the same picture, from the Eureka Pioneer Museum on JSTOR, is on a mount lettered "Geo. Knickerbocker Hotel," with "Harry Knickerbocker" written under the man with the newspaper. The article uses that print.[^print]
 
 ## George and Sarah Ellen Knickerbocker
 
@@ -90,3 +90,4 @@ From the biography in *Eureka 1887–1937*, pp. 71–72, unless noted.[^bio]
 [^school]: *Eureka 1887–1937*, "History of Eureka Public Schools," p. 184, "School Board." [Transcription](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools).
 [^banquet]: *Eureka Post*, [27 May 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-05-27/ed-1/?sp=1), "The Alumni Banquet," as cited in the [Josephine dossier](../people/josephine-isaak-1885.md).
 [^walk]: *Die Eureka Post*, "Die deutschen Ansiedelungen in den Dakotas. Ein Spaziergang durch Eureka," parts I and II, 27 September and 4 October 1905, p. 4, as listed in the [Eureka dossier](eureka-south-dakota.md).
+[^print]: [Eureka Pioneer Museum prints](../../sources/dakota/eureka-pioneer-museum-prints.md#hotel-knickerbocker), "Hotel Knickerbocker," [JSTOR community.43198937](https://www.jstor.org/stable/community.43198937), with the mount writing transcribed.

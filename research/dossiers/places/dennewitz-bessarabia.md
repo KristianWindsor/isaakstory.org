@@ -75,17 +75,17 @@ The detailed evidence is in the person dossiers. Follow their citations for the 
 
 | Date | Event | Dossier |
 |---|---|---|
-| By 30 Dec 1835 | Johann Isaak and Luise Mueller's daughter Justina born at Dennewitz; the family had been at Tarutino from 1825 | [Johann](../people/johann-isaak-1798.md), [August Sr.](../people/august-isaak-1833.md#siblings) |
+| By 30 Dec 1835 | Johann Isaak and Luise Mueller's daughter Justina born at Dennewitz; the family had been at Tarutino from 1825 | [Johann](../people/johann-isaak-1798.md), [August Sr.](../people/august-isaak-1833.md#johann-and-luises-children) |
 | 5 Feb 1838 | Rosina, born at Kulm about 1823, dies at Dennewitz aged 14 | same |
 | 1839–1846 | Wilhelmina (1839, d. 1840), Daniel (1841), Friedrich (1844), Karolina (1846) | same |
 | 1847–1863 | Six children marry in Alt Elft parish | same |
 | 4 Sep – 10 Oct 1852 | Karl Ludwig, 26, Friedrich, 8, and Daniel, 11, die | same |
-| 1851–1864 | Johann (b. 1828) and Dorothea Hehr: eight children at Dennewitz | [August Sr.](../people/august-isaak-1833.md#siblings) |
+| 1851–1864 | Johann (b. 1828) and Dorothea Hehr: eight children at Dennewitz | [August Sr.](../people/august-isaak-1833.md#johann-and-luises-children) |
 | 1853–1878 | Christian (b. 1830) and Justina Fischer: children at Dennewitz | same |
 | 13 Oct 1855 | August (b. 1833) marries Christine Ziegler. Both fathers "from Dennewitz" | [August Sr.](../people/august-isaak-1833.md) |
 | 1856–1868 | August and Christine's first eight children at Dennewitz | same |
 | 1850s–1860s | Andreas Isaak, son of Karl of Kulm, and Wilhelmina Heim have children at Dennewitz for about ten years | [Karl](../people/karl-isaak-1796.md) |
-| 1863 | Karolina marries Michael Brost; children at Dennewitz, later at Kulm, N.D. | [August Sr.](../people/august-isaak-1833.md#siblings) |
+| 1863 | Karolina marries Michael Brost; children at Dennewitz, later at Kulm, N.D. | [August Sr.](../people/august-isaak-1833.md#johann-and-luises-children) |
 | 30 May 1865 | Johann dies at Dennewitz | [Johann](../people/johann-isaak-1798.md#death) |
 | 1868 | August's family moves to Michaelsfeld in the Kuban | [August Sr.](../people/august-isaak-1833.md) |
 | 13 Jun 1889 | Christian dies, at Dennewitz according to the Koblenz forms | below |
