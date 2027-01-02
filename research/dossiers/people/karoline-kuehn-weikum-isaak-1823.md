@@ -22,7 +22,7 @@ places:
 
 # Karoline Kuehn Weikum Isaak (born between 1823 and 1831)
 
-Last researched 2026-12-29.
+Last researched 2026-12-29. Article: [Karoline Kuehn](../../../website/history/karoline-kuehn.md), 31 December 2026. It gives her birth as between 1823 and 1831.
 
 Karoline Kuehn was the second wife of [Christian Isaak](christian-isaak-1821.md) and the mother of Gottfried (1868–1956). She was already the widow of Michael Weikum of Leipzig, Bessarabia. She had buried **four children and a husband** between January 1862 and October 1864. Her marriage and the birth of Gottfried rest on church indexes. **Her birth and death are both unproven.** The date of 1823 that usually goes with her is one of three candidates and not the most likely.
 

@@ -1,17 +1,17 @@
 ---
 tree: c60
 facts:
-  Spouses: "[Wilhelmine Selcho](#wilhelmine-selcho) (m. 1845), [Karoline Kuehn](#karoline-kuehn) (m. 1867)"
+  Spouses: "[Wilhelmine Selcho](#wilhelmine-selcho) (m. 1845), [Karoline Kuehn](karoline-kuehn.md) (m. 1867)"
   Children: 9
   Occupation: Farmer and blacksmith
 ---
 # Christian Isaak
 
-Christian Isaak (1821–1912) was a farmer and blacksmith from Kulm in Bessarabia. At 65 he emigrated with two of his sons to Dakota Territory, where he lived for another 26 years. He was the son of [Johann Michael Isaak](johann-michael-isaak-1794.md) and Anna Elisabeth Thum.
+Christian Isaak (1821–1912) was a farmer and blacksmith from Kulm in Bessarabia. At 65 he emigrated to Dakota Territory with two of his sons. He spent his last years near Kulm, North Dakota.
 
 ## Early life
 
-Christian was born in [Kulm](kulm-bessarabia.md) on March 15, 1821.[^flegel] His father died when he was ten. That October his mother married [Georg Roloff](johann-michael-isaak-1794.md#anna-elisabeth-and-georg-roloff), and three half-brothers followed. She died when Christian was sixteen.[^parents] He farmed near Kulm and worked as a blacksmith.[^memoir]
+Christian was born in [Kulm](kulm-bessarabia.md) on March 15, 1821, to [Johann Michael Isaak](johann-michael-isaak-1794.md) and [Anna Elisabeth Thum](anna-elisabeth-thum-1799.md).[^flegel] His father died when Christian was ten. That October Anna Elisabeth married Georg Roloff. They had three sons before she died in 1837, when Christian was sixteen.[^parents] Christian farmed near Kulm and worked as a blacksmith.[^memoir]
 
 ## Wilhelmine Selcho
 
@@ -31,21 +31,19 @@ Wilhelmine gave birth to a stillborn daughter on March 6, 1867. She died the nex
 
 ## Karoline Kuehn
 
-Christian married Caroline Weikum on December 8, 1867.[^remarriage] She was born Karoline Kuehn. With her first husband, Michael Weikum, she had lived in the neighboring colony of Leipzig. Three of their children died there within ten days in the winter of 1862. A fourth died in January 1864, and Michael that October.[^weikum]
-
-Karoline and Christian’s son [Gottfried](gottfried-isaak-1868.md) was born in Kulm in September 1868.[^births] Karoline was born between 1823 and 1831 and had died by June 1900.[^kuehn][^census]
+On December 8, 1867, Christian married [Karoline Kuehn](karoline-kuehn.md), the widow of Michael Weikum.[^remarriage] Karoline had lived in the neighboring colony of Leipzig, where four of her six children had died.[^weikum] She and Christian had a son, [Gottfried](gottfried-isaak-1868.md), born in Kulm in September 1868.[^births] By June 1900 Christian was a widower again.[^census]
 
 ## Emigration
 
 Christian’s son [Johann](johann-isaak-1852.md) went to America first. He left in 1880 and homesteaded near Parkston in Dakota Territory.[^johann] In April 1886 Christian followed with Gottlieb, Gottlieb’s wife and two children, and the seventeen-year-old Gottfried. They took a train to Hamburg and a steamship to Baltimore. On the train west the three men slept in the aisle to leave the seats for the women and children. The family reached Scotland, Dakota Territory, on May 5.[^memoir]
 
-The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 Christian and Gottlieb’s family went north by rail to Ellendale and on by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and had joined them by December 1889.[^kulm][^gottfried] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
+The family spent its first winter in the summer kitchen on Johann’s farm. In May 1887 Christian went north with Gottlieb, his wife and their two children. They traveled by rail to Ellendale and then by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and had joined them by December 1889.[^kulm][^gottfried] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
 
 ## Later years
 
 “Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of [Kulm, North Dakota](kulm-north-dakota.md).[^kulm]
 
-He made his home with Gottfried. In June 1900, at 79, he was living there with Gottfried, Gottfried’s wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
+By June 1900 Christian, then 79, lived with Gottfried, his wife [Caroline Leischner](caroline-leischner-isaak-1871.md) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
 
 Christian died on September 21, 1912, at the age of 91.[^death]
 
@@ -60,7 +58,6 @@ Christian died on September 21, 1912, at the age of 91.[^death]
 [^wilhelmine]: [Bessarabian deaths, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Odessa Digital Library, “Isaak, Wilhelmine,” p. 417, nos. 13 and 14. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
 [^remarriage]: [Bessarabian marriages, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Odessa Digital Library, “Isaak, Christian,” p. 399, no. 52. · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#remarriage-in-1867)
 [^weikum]: Odessa Digital Library, Bessarabian [marriages, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), “Weikum, Michael,” and [deaths, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), “Waikum” and “Weikum,” Leipzig. · [Research notes](../../research/dossiers/people/karoline-kuehn-weikum-isaak-1823.md#the-weikum-family-at-leipzig)
-[^kuehn]: [Gottfried Isaak](https://www.findagrave.com/memorial/120803996/gottfried-isaak), Find a Grave, memorial 120803996. · [Research notes](../../research/dossiers/people/karoline-kuehn-weikum-isaak-1823.md#which-birth)
 [^census]: 1900 U.S. census, McIntosh County, North Dakota, enumeration district 218, sheets [11A](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up) and [11B](https://archive.org/details/12thcensusofpopu1229unit/page/n423/mode/1up), dwelling 154. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md)
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, Odessa Digital Library, sketches 119–121.
 [^patent]: Bureau of Land Management, [cash entry 11562](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6770364713389635752), May 4, 1891. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)

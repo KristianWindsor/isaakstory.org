@@ -8,7 +8,7 @@ facts:
   Died: March 9, 1978 · Santa Barbara, California
   Parents: "[Frederick Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md)"
   Spouse: "[Albert Isaak](albert-isaak-1887.md)"
-  Children: "[Alice Isaak](/family-tree/#person/alice1921) and [Allegra McBirney](allegra-mcbirney-1927.md)"
+  Children: "[Alice Isaak](alice-isaak-1921.md) and [Allegra McBirney](allegra-mcbirney-1927.md)"
   Occupation: Bank employee, merchant
 ---
 # Eva Roesch Isaak
@@ -29,7 +29,7 @@ Eva was the first of seven children born in South Dakota who grew up on the farm
 
 In 1919 Albert Isaak returned from France to run the store his late father, [David](david-isaak-1860.md), had helped found.[^store-book] When Eva met Albert, she worked at one of Eureka’s two banks, the [German Bank](first-national-bank-eureka.md) or the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^store-memoir][^directory]
 
-Albert’s cousin Hank Isaak suggested he invite Eva on a group sleigh ride so “the new girl” at the bank could get to know the others. When Albert called, Eva accepted.[^clipping]
+Albert’s cousin [Hank Isaak](richard-henry-isaak-1892.md) suggested he invite Eva on a group sleigh ride so “the new girl” at the bank could get to know the others. When Albert called, Eva accepted.[^clipping]
 
 Eva and Albert married in Hosmer, South Dakota, on November 11, 1919, the first anniversary of the armistice. Eva was 19 and Albert 32.[^wedding] They moved into an apartment that he had built above the store.[^store-memoir]
 
@@ -41,7 +41,7 @@ Around 1921 Eva’s sister [Rose](rose-roesch-schumacher-1896.md) married August
 
 *Eva’s parents with her daughter Allegra on the family farm, 1930. McBirney family collection, digitally restored.*
 
-Eva and Albert had two daughters, Alice, born in 1921, and Allegra, born in 1927.[^daughters] While Eva worked downstairs, a German immigrant woman looked after Allegra in the apartment.[^store-memoir] On Sundays the family often went to church and then drove to the Roesch farm for dinner with the cousins.[^sundays]
+Eva and Albert had two daughters, [Alice](alice-isaak-1921.md), born in 1921, and Allegra, born in 1927.[^daughters] While Eva worked downstairs, a German immigrant woman looked after Allegra in the apartment.[^store-memoir] On Sundays the family often went to church and then drove to the Roesch farm for dinner with the cousins.[^sundays]
 
 From 1925 to 1930 Eva and Albert managed the store together. When Albert’s brother [Edward](edward-isaak-1889.md) and his wife took over the home goods department in 1930, Eva and Albert kept the dry goods department and began selling women’s ready-to-wear clothing.[^store-book]
 

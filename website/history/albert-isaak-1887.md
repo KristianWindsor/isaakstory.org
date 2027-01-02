@@ -54,15 +54,15 @@ That September his company fired a machine-gun barrage at the start of the Saint
 
 ## The apartment above the store
 
-Albert’s cousin Hank Isaak was organizing a sleigh ride. When Albert said he had no partner, Hank suggested he invite [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
+Albert’s cousin [Hank Isaak](richard-henry-isaak-1892.md) was organizing a sleigh ride. When Albert said he had no partner, Hank suggested he invite [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
 
 Albert and Eva married in Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
 
-Before the wedding Albert had built an apartment above the store. There he and Eva raised their daughters [Alice](/family-tree/#person/alice1921) and Allegra. Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
+Before the wedding Albert had built an apartment above the store. There he and Eva raised their daughters [Alice](alice-isaak-1921.md) and [Allegra](allegra-mcbirney-1927.md). Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
 
 ![A girl in a ruffled dress stands before a painted garden backdrop](../img/photos/alice-isaak-child.jpg)
 
-*[Alice Isaak](/family-tree/#person/alice1921), Albert and Eva’s elder daughter. McBirney family collection.*
+*[Alice Isaak](alice-isaak-1921.md), Albert and Eva’s elder daughter. McBirney family collection.*
 
 Albert became a director of Eureka’s Commercial Club in 1920. By 1922 he was a vice president of the [Guaranty State Bank](first-national-bank-eureka.md#successors), an office he still held in 1930.[^civic][^bank]
 

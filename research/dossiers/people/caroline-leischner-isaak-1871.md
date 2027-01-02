@@ -20,7 +20,7 @@ places:
 
 # Caroline Leischner Isaak (1871–1960)
 
-Last researched 2026-12-29.
+Last researched 2026-12-29. Article: [Caroline Leischner](../../../website/history/caroline-leischner-isaak-1871.md), 31 December 2026.
 
 Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. Gottfried’s obituary names her as his surviving widow in September 1956.[^out] She died at Aberdeen on **20 October 1960**.[^death] The stone she shares with him in the Seventh-Day Adventist Cemetery, Dickey County, North Dakota, has the year.[^stone]
 
