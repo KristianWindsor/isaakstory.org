@@ -8,7 +8,7 @@ import { LAYER as L, rgb, shade, lerp, clamp, smooth } from './kit.js';
 const COLORS = {
   black: 0x24211f, charcoal: 0x37363a, grey: 0x74706a, pale: 0xa9a294, white: 0xe6dfd0, cream: 0xd8c9a8,
   brown: 0x54402f, tan: 0x937a58, olive: 0x5b5640, navy: 0x2f3542, denim: 0x55657a, blue: 0x66788c,
-  rust: 0x7c4a34, plum: 0x4d3a42, straw: 0xc3a468,
+  rust: 0x7c4a34, plum: 0x4d3a42, straw: 0xc3a468, red: 0xb23a2a, green: 0x2f5a35,
   // Not a color: figures.js tints what is "own" for each person of a crowd, as their coat or dress.
   own: 0xff00ff,
 };
