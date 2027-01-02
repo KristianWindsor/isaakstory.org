@@ -51,7 +51,7 @@ In the last full week of March 1940 Edward and Hulda each worked forty-eight hou
 
 ## Retirement in Texas
 
-By April 1950 Edward had retired and the couple lived on a farm outside McAllen, Texas.[^texas] The store in Eureka still traded under the Isaak name in 1951.[^ad]
+By April 1950 Edward had retired and the couple lived on a farm outside McAllen, Texas.[^texas] The store in Eureka still traded under the Isaak name in 1951.[^ad] From McAllen he donated a copy of the *Aberdeen Sunday American* of July 11, 1920, whose front page describes Eureka and calls him the wireless operator for the No. 9 district. It is now in the Eureka Pioneer Museum.[^aberdeen]
 
 Edward died in Hidalgo County, Texas, on July 18, 1978, at the age of eighty-eight. Hulda died in the same county on July 26, 1980.[^death][^hulda-death]
 
@@ -84,6 +84,7 @@ Edward died in Hidalgo County, Texas, on July 18, 1978, at the age of eighty-eig
 [^edward]: [1940 census, Eureka](https://nara-1940-census.s3.amazonaws.com/population-schedules/sd/mcpherson-county/ed/45-2/m-t0627-03861-00580.jpg), sheet 5A, lines 25–27. · [Transcription](../../research/sources/dakota/1940-census-eureka-isaak-households.md)
 [^guide]: U.S. Bureau of the Census, 1940 enumerator instructions, [paragraph 569, class of worker](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=75) and [paragraphs 584–93, income](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=79).
 [^deed]: McPherson County, [deed book 53, p. 491](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-53-p491.png), October 14, 1942. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
+[^aberdeen]: [Aberdeen Sunday American 1920-07-11](https://www.jstor.org/stable/community.43199176), Eureka Pioneer Museum, front page. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#aberdeen-sunday-american-1920-07-11)
 [^texas]: [1950 census, Hidalgo County, Texas](https://nara-1950-census.s3.amazonaws.com/1950census/43290879-Texas/43290879-Texas-124779/43290879-Texas-124779-0017.jpg), ED 108-44, sheet 16, lines 17–18, and Richard A. Isaak, [*Isaak Familytree*](../../research/sources/dakota/isaak-family-tree-1952.md#david-isaak-of-eureka), 1952. · [Transcription](../../research/sources/dakota/1950-census-hidalgo-edward-isaak.md) · [Research notes](../../research/dossiers/people/edward-isaak-1889.md#outside-mcallen)
 [^ad]: [Eureka High School yearbook, 1951](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1366953/1951.pdf#page=54), p. 50, “EHS Boosters,” right column.
 [^death]: Texas Department of Health, [Hidalgo County deaths, 1978](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78a.txt), Edward R. Isaak, July 18. · [Research notes](../../research/dossiers/people/edward-isaak-1889.md#deaths-in-hidalgo-county)

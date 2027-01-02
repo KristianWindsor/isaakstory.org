@@ -54,7 +54,7 @@ Two early photographs of the store survive. Neither is dated. The [outside view]
 
 Someone later wrote the partners’ names on both pictures in blue. Outside, a line joins “Mewing” to a man in a bowler hat and bow tie, and “D Isaak” is written below [the man in the doorway](david-isaak-1860.md#the-man-in-the-doorway).[^photo][^inside] The 3D town shows the store from [about where the photographer stood](/eureka/#1893/photo/hardware).
 
-![Men stand along the counters of a hardware store, with a wall of small drawers on the left and lamps hanging from the ceiling](../../research/sources/dakota/img/eureka-views/p26-hardware-interior.jpg)
+![Men stand along the counters of a hardware store, with a wall of small drawers on the left and lamps hanging from the ceiling](../img/photos/eureka-hardware-store-interior.jpg)
 
 *David Isaak stands behind the counter at far left. A blue arrow runs from the man in the pale suit to the name “Mewing.” Eureka Pioneer Museum, no. 328.[^inside][^allegra]*
 
@@ -145,7 +145,7 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 [^plan]: “Pioneer Business Firms of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 14–15, Block C. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#block-c)
 [^combine]: *Eureka Post*, [June 20, 1902](https://www.loc.gov/resource/sn99062853/1902-06-20/ed-1/?sp=1), p. 1. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-20-1902)
 [^maps]: Sanborn fire insurance maps of Eureka: [November 1893, sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), [October 1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3), [February 1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3), [December 1913, sheet 2](https://www.loc.gov/resource/g4184em.g082301913/?sp=2) and [June 1921, sheet 4](https://www.loc.gov/resource/g4184em.g082301921/?sp=4). · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
-[^inside]: [Photograph inside the store](../../research/sources/dakota/img/eureka-views/p26-hardware-interior.jpg), Eureka Pioneer Museum, no. 328.
+[^inside]: [Isaak & Mewing Hardware Store Interior](https://www.jstor.org/stable/community.43199092), Eureka Pioneer Museum, no. 328. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#isaak--mewing-hardware-store-interior)
 [^watkins]: *Die Eureka Post*, [December 21, 1904](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), p. 5. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle)
 [^xmas]: *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11), p. 10, “Aufgepaßt.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#20-dezember-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905)
 [^wire]: *Die Eureka Post*, [April 25, 1906](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), p. 8, “Aufgepaßt.” · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906)
