@@ -13,7 +13,7 @@ An earlier creamery stood at the south end of Market Street. Farmers brought the
 
 ![Dozens of farm wagons with milk cans crowd the ground in front of a creamery with a tall smokestack and the words Eureka Separator Creamery Co. along its front](../img/photos/eureka-separator-creamery.jpg)
 
-*The [Eureka Separator Creamery](/eureka/#1898/photo/separator-creamery) at 16 Market, before 1904. Lillian Mehlhaff’s album, p. 11, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199236?seq=11).*
+*The Eureka Separator Creamery at 16 Market, before 1904. Lillian Mehlhaff’s album, p. 11, Eureka Pioneer Museum, [JSTOR](https://www.jstor.org/stable/community.43199236?seq=11).*
 
 ## The wooden school
 
