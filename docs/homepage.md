@@ -10,7 +10,9 @@ The title fonts contain just the letters in “The” (Fraunces italic) and “I
 pyftsubset /path/to/fraunces-bold.woff2 --text='Isaak Story' --flavor=woff2 --no-recalc-timestamp --output-file=website/home/fonts/fraunces-bold.woff2
 ```
 
-Keep font and decoration URLs in the homepage head in `index.php` so `assetUrl()` marks them for caching. The two title preloads must use the same URLs as their font faces. The paper lines in `home.css` repeat as small tiles beneath the photographs.
+Keep font and decoration URLs in the homepage head in `index.php` so `assetUrl()` marks them for caching. The two title preloads must use the same URLs as their font faces.
+
+The aged paper runs from the title to the footer. `home.css` flips every other copy of `paper.webp` vertically to hide the seams. The `paper-white` filter removes the cream tint at the edges of the *Mosel* painting so the paper shows through.
 
 Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link. The link to About stays beside Kristian Windsor’s signature at the bottom, opposite the same 1930 photograph as on the About page.
 
@@ -23,7 +25,7 @@ Every page at the top level of the site needs one, except the novel.
 
 ## Replace a picture
 
-Entry pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
+Use WebP files under 100 KB. Keep the five screenshots at 960 × 720 and take them again if the page they show changes noticeably.
 
 | File | Source |
 |---|---|
@@ -31,6 +33,6 @@ Entry pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so 
 | `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 600 × 450 window, just after the *Mosel* leaves Southampton, without anything over the map |
 | `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls |
 | `family-tree.webp` | [The family tree](http://localhost:8000/family-tree/) in a 600 × 450 window, without its header and footer |
-| `encyclopedia.webp` | A catalog card designed for the homepage using the [family portrait](../website/img/photos/1890-gottlieb-louise-isaak-family.jpg) and details from the [Gottlieb Isaak article](../website/history/gottlieb-isaak-1834.md) |
+| `encyclopedia.webp` | A transparent 480 × 320 drawing of an open book. The wheat on the right page comes from [the site icon](../website/favicon.svg) via `home.css`. |
 | `borders.webp` | [The globe in 1805](http://localhost:8000/borders/#1805), with the family at Pabianice, turned to show Europe and the Atlantic, without the buttons on the map |
 | `novel.webp` | Pabianice Castle from chapter three, `website/img/photos/1814-pabianice-castle.jpg` |

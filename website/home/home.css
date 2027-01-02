@@ -7,7 +7,9 @@
     max-width: none;
     padding: 0;
     box-shadow: none;
-    background: #f4ead9;
+    position: relative;
+    isolation: isolate;
+    background: #fffdfa;
     color: #222e34;
     font: 17px/1.62 Lora, Georgia, serif;
     font-synthesis: none;
@@ -19,20 +21,36 @@
 .home a:hover, .entry:hover a { text-decoration: underline; text-decoration-thickness: 1px; }
 .home a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 
+/* Mirror adjacent sheets so the grain meets without a seam. */
+.paper {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    display: grid;
+    grid-auto-rows: 1fr;
+    opacity: .61;
+}
+.paper span { background: var(--paper) center / 100% 100% no-repeat; }
+.paper span:nth-child(even) { transform: scaleY(-1); }
+@media (min-width: 761px) { .paper span:nth-child(n+3) { display: none; } }
+@media (min-width: 531px) { .paper span:nth-child(n+5) { display: none; } }
+
 /* The title sits in the empty sky. Keep both shores and the entire ship in view. */
 .home header {
-    background: #fcefd6;
     color: #0f3249;
     text-align: center;
-    isolation: isolate;
 }
 
+.home header svg { position: absolute; }
 .home header picture { display: contents; }
 .home header img {
     position: relative;
     z-index: -1;
     margin-top: -11.85vw;
     mask-image: linear-gradient(transparent, black 16%);
+    filter: url(#paper-white);
+    mix-blend-mode: multiply;
 }
 
 .heading {
@@ -73,15 +91,6 @@
     margin: .095em auto .1em;
 }
 .home h1 em { font-weight: 400; }
-
-/* The fine lines of laid paper run across the page, beneath the photographs. */
-.home main {
-    background:
-        linear-gradient(0deg, #60380104 0, transparent 1px, #ffffff0c 1.5px, transparent 3px) 0 100% / 100% 3px repeat,
-        linear-gradient(90deg, #855a2304 0, #ffffff07 1px, transparent 2px, transparent 92px) 0 0 / 92px 100% repeat,
-        var(--paper),
-        linear-gradient(90deg, #f3e2cb, #faf0df 20%, #fdf7eb 54%, #fbf1e1 81%, #f4e3cd);
-}
 
 .entry, .closing, .home footer { width: var(--width); margin: auto; }
 .entry, .closing { display: grid; align-items: center; }
@@ -130,6 +139,28 @@
     justify-content: space-between;
     font: clamp(12px, 1vw, 14px)/1.55 var(--sans);
     margin-top: 9px;
+}
+
+/* Stamp the site's wheat on the right-hand page of the open book. */
+#encyclopedia { padding-block: clamp(40px, 4.9vw, 74px); }
+#encyclopedia p { text-wrap: balance; }
+#encyclopedia figure {
+    position: relative;
+    justify-self: center;
+    width: min(55%, 266px);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+#encyclopedia figure::after {
+    content: '';
+    position: absolute;
+    left: 65%;
+    top: 36%;
+    width: 13%;
+    height: 20%;
+    transform: rotate(8deg);
+    background: var(--rust);
+    mask: var(--wheat) no-repeat center / contain;
 }
 
 /* Signed introduction and family photograph */
@@ -230,6 +261,10 @@
     .entry > div { max-width: none; }
     .entry > div::after { margin-top: 16px; }
     .entry h2 { font-size: clamp(21px, 6.42vw, 32px); margin-bottom: .36em; }
+    #encyclopedia { gap: 9px; padding-block: 30px 34px; text-align: center; }
+    #encyclopedia figure { width: min(49%, 204px); }
+    #encyclopedia > div { margin-inline: auto; max-width: 30em; }
+    #encyclopedia > div::after { margin-inline: auto; }
     .closing { gap: 29px; padding: 39px 0 32px; }
     .closing h2 { font-size: clamp(26px, 5.8vw, 34px); }
     .closing p { font-size: clamp(16px, 3.65vw, 18px); line-height: 1.66; }
