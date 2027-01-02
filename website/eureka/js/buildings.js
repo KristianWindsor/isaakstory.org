@@ -5,7 +5,7 @@
 import {
   LAYER as L, seeded, rgb, shade, clamp, lerp, area, centroid, bounds, inside, distanceToEdge, gridAngle, rectangles, clockwise, Frame, Wall, walls,
 } from './kit.js';
-import { bell, gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
+import { bell, gable, clippedGable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
 import { landmark } from './landmarks.js';
 
 const WHITE = rgb(0xf1eee4), OLD_WHITE = rgb(0xe2ddd0);
@@ -268,7 +268,11 @@ export class Builder {
     if (square) { const fu = Math.abs(info.face[0] * f.c + info.face[1] * f.s); along = fu > 0.7 ? 'u' : 'v'; }
     if (seen?.ridge) along = (seen.ridge === 'ew') === Math.abs(f.c) > Math.abs(f.s) ? 'u' : 'v'; // as it still stands
     const over = k === 'shed' ? 0.5 : k === 'dwelling' || k === 'church' ? 1.05 : 0.8;
-    high = gable(m, f, main, top, along, pitch, look, { over, rake: over * 0.75 });
+    const ends = p === info.main && this.stands(info.b)?.ends; // hipped or clipped ends seen in a photograph
+    if (ends) {
+      const d = along === 'u' ? [f.c, f.s] : [-f.s, f.c], toward = ([x, z]) => (Math.abs(x) > Math.abs(z) ? (x > 0 ? 'e' : 'w') : z > 0 ? 's' : 'n');
+      high = clippedGable(m, f, main, top, along, pitch, look, { over, rake: over * 0.75, clip: [ends[toward([-d[0], -d[1]])] || 0, ends[toward(d)] || 0] });
+    } else high = gable(m, f, main, top, along, pitch, look, { over, rake: over * 0.75 });
     this.ridge = { along, rect: main, y: high, f, base: top };
     for (const r of rects.slice(1)) {
       const outU = Math.max(main[0] - r[0], r[2] - main[2]), outV = Math.max(main[1] - r[1], r[3] - main[3]), dir = outU > outV ? 'u' : 'v';
@@ -560,7 +564,7 @@ export class Builder {
     if (look.flat || wide > 46) {
       for (const r of rects) { const dd = dir[0] === 'u' ? r[2] - r[0] : r[3] - r[1], s = Math.min(0.04, 2.4 / dd); leanTo(m, f, r, body + 0.9, dir, s, { ...roofLook, roof: look.flat ? look.roof : L.composition }, { over: 0.4 }); }
       crest = body + 0.9;
-    } else for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(0.42, 7.5 / (wide / 2)), roofLook, { over: 0.6, rake: 0.5, cut: dir === 'u+' || dir === 'v+' ? [0, 0.52] : [0.52, 0] }));
+    } else for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(0.42, 7.5 / (wide / 2)), roofLook, { over: 0.6, rake: 0.5, cut: dir === 'u+' || dir === 'v+' ? [0, 0.52] : [0.52, 0], inset: dir === 'u+' || dir === 'v+' ? [0, 0.3] : [0.3, 0] }));
     for (const w of fronts) this.front(info, w, w === front, crest, body, n);
     // rear and side openings
     for (const w of list) {
@@ -659,13 +663,14 @@ export class Builder {
       const wide = Math.min(len - 2.4, text.length * signH * 0.62 + 2), y1 = n > 1 ? shopTop + 0.75 + signH : bandTop, y0 = y1 - signH, a = len / 2 - wide / 2;
       if (wide > 3 && y1 < top - 0.8) { w.block(m, a - 0.12, a + wide + 0.12, y0 - 0.12, y1 + 0.12, 0.14, L.paint, shade(trim, 0.7)); this.signs.board(m, w, a, a + wide, y0, y1, 0.16, text, rnd('sign'), restaurant ? 'white' : undefined); }
     }
-    const crown = rnd('cornice'), style = masonry ? 'corbel' : crown() < (n > 1 ? 0.85 : 0.5) ? 'bracket' : 'cap';
+    const crown = rnd('cornice'), plain = this.looks[b.id]?.plainCornice?.includes(this.year), style = masonry ? 'corbel' : plain ? 'plain' : crown() < (n > 1 ? 0.85 : 0.5) ? 'bracket' : 'cap';
     if (style === 'corbel') { cornice(m, w, 0, len, top, 2.2, 0.75, rgb(0xcbbfa6), { brackets: 2.2, accent: shade(color, 0.8), layer: L.paint }); }
     else if (style === 'bracket') cornice(m, w, 0, len, top + 0.3, n > 1 ? 2.6 : 1.8, n > 1 ? 1.35 : 0.95, trim, { brackets: 2.8 });
-    else { w.block(m, -0.15, len + 0.15, top - 0.35, top + 0.08, 0.42, L.paint, trim); if (crown() < 0.4 && len > 14) { const g = len * 0.22, u = 1.7; quad(g, len - g, top, top + u, 0, wall, color); w.block(m, g - 0.15, len - g + 0.15, top + u, top + u + 0.36, 0.4, L.paint, trim); m.face([w.at(len - g, top, -0.4), w.at(g, top, -0.4), w.at(g, top + u, -0.4), w.at(len - g, top + u, -0.4)], [[0, 0], [8, 0], [8, 2], [0, 2]], L.weathered, RAW); } }
+    else { w.block(m, -0.15, len + 0.15, top - 0.35, top + 0.08, 0.42, L.paint, trim); if (style === 'cap' && crown() < 0.4 && len > 14) { const g = len * 0.22, u = 1.7; quad(g, len - g, top, top + u, 0, wall, color); w.block(m, g - 0.15, len - g + 0.15, top + u, top + u + 0.36, 0.4, L.paint, trim); m.face([w.at(len - g, top, -0.4), w.at(g, top, -0.4), w.at(g, top + u, -0.4), w.at(len - g, top + u, -0.4)], [[0, 0], [8, 0], [8, 2], [0, 2]], L.weathered, RAW); } }
   }
 
-  /** `hung` gives an awning measured in a photograph: its top and lower edge above the ground, its reach and plain canvas. */
+  /** `hung` gives an awning measured in a photograph: its top and lower edge above the ground, its reach, plain
+   *  canvas and any `text` painted on the valance. */
   awning(w, a, c, y, rnd, hung) {
     const m = this.m, out = hung?.out ?? 6, drop = hung ? hung.top - hung.edge - .8 : 2.7, base = hung ? rgb(0xece6d6) : rnd.pick([rgb(0xe9e1cc), rgb(0xd9cdb0), rgb(0xe4ddd0)]), stripe = hung ? base : rnd.pick([rgb(0x8b3a2e), rgb(0x3f5a4c), rgb(0x3c4d66), base]), n = Math.max(2, Math.round((c - a) / 1.6));
     for (let i = 0; i < n; i++) {
@@ -674,6 +679,7 @@ export class Builder {
       const V = [w.at(s0, y - drop - 0.8, out), w.at(s1, y - drop - 0.8, out), P[1], P[0]]; m.face(V, uv, L.stucco, shade(col, 0.95)); m.face(V.slice().reverse(), uv, L.stucco, shade(col, 0.7));
     }
     for (const s of [a, c]) m.beam(w.at(s, y - drop, 0.05), w.at(s, y - drop, out), 0.08, L.paint, [0.2, 0.19, 0.18]);
+    if (hung?.text) this.signs?.board(m, w, a + 0.5, c - 0.5, y - drop - 0.72, y - drop - 0.06, out + 0.03, hung.text, null, 'stencil');
   }
 }
 

@@ -25,17 +25,21 @@ Christian Vorlander, who later embezzled from the rival German Bank and brought 
 
 ## Building
 
-![Men stand outside a one-story wooden bank with its entrance set across the street corner and a pole braced on the roof](../img/photos/1900-bank-of-eureka.jpg)
+![Seven men stand outside a one-story wooden bank with its entrance set across the street corner, insurance notices beside the door and a pole braced on the roof](../img/photos/1900-bank-of-eureka-corner.jpg)
 
-*The Bank of Eureka about 1900. Eureka 1887–1937, p. 113.*
+*The Bank of Eureka about 1900. The mount names Mort Richards, in the long coat at left, and Chas. Pfeffer, in the bowler hat to the right of the door. [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43198958).[^print]*
 
-The bank occupied a one-story wooden building on the southwest corner of Main and Market, about 24 by 48 feet, with its door set across the corner.[^maps] White letters on the Main Street side spelled out its name. The [3D model of Eureka](/eureka/#1898/photo/bank) shows the building from the same viewpoint as the photograph.
+The bank occupied a one-story wooden building on the southwest corner of Main and Market, about 24 by 48 feet, with its door set across the corner.[^maps] White letters on the Main Street side spelled out its name, and notices for several fire insurance companies hung beside the door.[^print] The [3D model of Eureka](/eureka/#1898/photo/bank) shows the building from the same viewpoint as the photograph.
 
 By February 1904 the building was an office.[^map-1904] The German Bank replaced it in 1907 with the two-story brick building that later became the [First National Bank](first-national-bank-eureka.md#the-1907-building).[^spring-1907]
 
 ## Exchange Bank
 
 Eureka’s other early bank, the Exchange Bank, was opened by Edgar L. Hopkins with $10,000 in capital.[^directory] The merchants John E. Reagan and F. H. Hooper later joined him and then took it over. It stood on the west side of Market Street, north of Main, and had also closed by 1904.[^exchange] In 1907 Reagan and Hooper organized a new Eureka State Bank, which was gone within two years.[^directory]
+
+![Three men and a dog stand at the corner door of a wooden bank between two young trees, with a buggy beyond](../img/photos/eureka-exchange-bank.jpg)
+
+*The Exchange Bank. The mount names Frank Hooper. [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43199193).[^hooper]*
 
 ## References
 
@@ -47,4 +51,6 @@ Eureka’s other early bank, the Exchange Bank, was opened by Edgar L. Hopkins w
 [^maps]: Sanborn maps of [1893](https://www.loc.gov/item/sanborn08230_001/) and [1898](https://www.loc.gov/item/sanborn08230_002/), 229 Market.
 [^map-1904]: Sanborn map, [February 1904](https://www.loc.gov/item/sanborn08230_003/), 229 Market.
 [^spring-1907]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 22. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Research notes](../../research/dossiers/topics/eureka-banks-1887-1937.md#where-each-bank-stood)
-[^exchange]: Sanborn maps of [1898](https://www.loc.gov/item/sanborn08230_002/) and [1904](https://www.loc.gov/item/sanborn08230_003/), 117 Market, and the [photograph of the bank](../../research/sources/dakota/img/eureka-1887-1937/p107-exchange-bank.jpg) in *Eureka 1887–1937*, p. 107.
+[^exchange]: Sanborn maps of [1898](https://www.loc.gov/item/sanborn08230_002/) and [1904](https://www.loc.gov/item/sanborn08230_003/), 117 Market, and the photograph of the bank, [Eureka Pioneer Museum](https://www.jstor.org/stable/community.43199193), printed in *Eureka 1887–1937*, p. 107. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#exchange-bank-with-frank-hooper)
+[^print]: [Eureka State Bank Original Site](https://www.jstor.org/stable/community.43198958), Eureka Pioneer Museum, printed in *Eureka 1887–1937*, p. 113. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#eureka-state-bank-original-site)
+[^hooper]: [Exchange Bank with Frank Hooper](https://www.jstor.org/stable/community.43199193), Eureka Pioneer Museum. · [Archived copy](../../research/sources/dakota/eureka-pioneer-museum-prints.md#exchange-bank-with-frank-hooper)

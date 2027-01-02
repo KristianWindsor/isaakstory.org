@@ -125,10 +125,7 @@ export class Mount extends THREE.Group {
     } else {
       this.rider.position.set(-.44, 5.18, 0);
       this.parts = m.parts;
-      this.rest = this.body.geometry.attributes.position.array.slice();
-      const reins = new Figure();
-      for (const s of [-1, 1]) reins.beam([.84, 6.07, s * .44], [3.56, 5.29, s * .23], .045, LAYER.paint, leather);
-      this.body.add(mesh(reins, material));
+      this.rest = this.body.geometry.attributes.position.array.slice(); // the reins come with the bridle (figures.js)
     }
     // Project the moving silhouette onto the local slope. This keeps the
     // whole town's cached shadow maps out of the animation loop.
