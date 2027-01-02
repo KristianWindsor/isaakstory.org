@@ -71,7 +71,7 @@ export class Motion {
     const power = car ? (boost ? form.boost : form.power) : (boost ? 30 : 17);
     const target = brake ? 0 : drive * (drive < 0 ? reverse : max);
     let rate = brake ? (car ? form.brake : 38) : slowing ? 40 : !drive ? drag :
-      v > Math.abs(target) ? 20 : power * (1 - .63 * v / Math.abs(target));
+      v > Math.abs(target) ? 20 : form?.pull ? form.pull(v) : power * (1 - .63 * v / Math.abs(target)); // a car of 2026 pulls as hard as a real one
     if (car && this.shift > 0 && !slowing && !brake) rate *= .18;
     rate = Math.max(2, rate * grip - (drive && !brake ? Math.sign(drive) * slope * 32 : 0));
     this.speed += clamp(target - speed, -rate * dt, rate * dt);
@@ -133,13 +133,16 @@ export class Motion {
 
     this.sway(dt, speed, lateral);
     if (form?.tops) {
-      // An automatic that changes up at the top of each gear.
+      // An automatic. Flat out it changes up at the top of each gear; otherwise early, as in everyday driving, and coasting it takes
+      // the highest gear that keeps the engine turning over. So a car that cruises holds one steady note.
+      const early = boost && drive > 0 ? 1 : drive && !brake ? .5 : .3;
       let gear = this.gear;
-      while (v > form.tops[gear - 1]) gear++;
-      while (gear > 1 && v < form.tops[gear - 2] * .7) gear--;
+      while (gear < form.tops.length && v > form.tops[gear - 1] * early) gear++;
+      while (gear > 1 && v < form.tops[gear - 2] * early * .7) gear--;
       this.gear = gear;
-      const idle = form.idle ?? 760, span = form.span ?? 2500;
-      this.revs = follow(this.revs, idle + (drive && !brake ? span * .28 : 0) + span * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
+      // Pulling away the converter slips and the engine runs ahead. Under way its speed follows the road's, gear by gear.
+      const idle = form.idle ?? 760, span = form.span ?? 2500, slip = drive && !brake ? span * (.05 + .23 * Math.max(0, 1 - v / 25)) : 0;
+      this.revs = follow(this.revs, idle + slip + span * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
     } else if (car) {
       // Two forward ratios with a short interruption of torque during the shift.
       this.shift = Math.max(0, this.shift - dt);

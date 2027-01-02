@@ -1,13 +1,14 @@
 // The sound of a car of 2026, made from recordings only: it starts, idles, pulls away, honks, skids and shuts off.
-// Two loops play together, the idle and the engine under way, and follow the revs. `rpm` is roughly the speed
-// of the engine in each recording. docs/eureka.md says where every clip was cut.
+// Two loops play together, the idle and the engine under way, and follow the revs. Each loop is a stretch at a steady
+// speed of the engine, held at one pitch, so that it never seems to rev up and down by itself. `rpm` is that speed,
+// and `low` and `high` how far the pitch may go. docs/eureka.md says where every clip was cut.
 export const VOICES = {
   // a gasoline V8 pickup, for the pickups, crossovers and vans
-  pickup: { start: 'pickup-start', idle: ['pickup-idle', 700], drive: ['pickup-drive', 2100], off: 'pickup-off' },
+  pickup: { start: 'pickup-start', idle: ['pickup-idle', 700], drive: ['pickup-drive', 2300], off: 'pickup-off' },
   // a small four-cylinder catching, for the sedans; on the road they sound like any other gasoline car
-  small: { start: 'prius-start', idle: ['prius-idle', 1100], drive: ['pickup-drive', 1700], off: 'pickup-off' },
+  small: { start: 'prius-start', idle: ['prius-idle', 1100], drive: ['pickup-drive', 1800], off: 'pickup-off' },
   // the hidden supercar: a twin-turbo V8 behind the seats
-  super: { start: 'mclaren-start', idle: ['mclaren-cruise', 2600], drive: ['mclaren-pull', 5600], off: null, loud: 1.25 },
+  super: { start: 'mclaren-start', idle: ['mclaren-cruise', 3700], drive: ['mclaren-pull', 4050], off: null, loud: 1.25, low: .5, high: 1.9 },
 };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -64,8 +65,9 @@ export class ModernEngine {
     const ready = (layer) => layer.source && t >= layer.from - .05;
     // Under way the engine pulls and the tires roll; standing, it idles.
     const under = clamp(v / 30 + (throttle ? .45 : 0), 0, 1), loud = this.loud;
-    if (ready(this.idle)) { ease(this.idle.source.playbackRate, clamp(revs / idleRpm, .9, 1.45)); ease(this.idle.gain.gain, (.36 - .3 * under) * loud); }
-    if (ready(this.drive)) { ease(this.drive.source.playbackRate, clamp(revs / driveRpm, .62, 1.6)); ease(this.drive.gain.gain, (throttle ? .4 : .26) * under * loud); }
+    const { low = .9, high = 1.6 } = this.voice;
+    if (ready(this.idle)) { ease(this.idle.source.playbackRate, clamp(revs / idleRpm, low, Math.min(1.45, high))); ease(this.idle.gain.gain, (.36 - .3 * under) * loud); }
+    if (ready(this.drive)) { ease(this.drive.source.playbackRate, clamp(revs / driveRpm, Math.min(.62, low), high)); ease(this.drive.gain.gain, (throttle ? .4 : .26) * under * loud); }
     if (this.skid.source) ease(this.skid.gain.gain, m.lift ? 0 : clamp((Math.abs(m.side) - 8) * .022, 0, .3), .05);
   }
 
