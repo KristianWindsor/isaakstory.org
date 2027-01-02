@@ -82,7 +82,7 @@
       "title": "The German Bank of 1891", "date": "Between 1891 and 1907", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-german-bank.jpg", "size": [3700, 2431], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-german-bank",
       "alt": "Five men and a dog at the corner door of a frame bank under young trees, with 1891 on the pediment above the door.",
-      "text": "The German Bank put up this frame building on the southeast corner of Main and Market in 1891, the year on its pediment, and moved across Market into brick in 1907. Match the pediment over the corner door, the windows on both streets and the young trees along the walk. The map prints 14 feet for the building, but the photograph makes the cornice about 21 feet high. Ink on the mount names the president, F. W. Boettcher, and two of the men, John Nipolt and Bill Frankhauser. Faces and colors are imagined.",
+      "text": "The German Bank put up this frame building on the southeast corner of Main and Market in 1891, the year on its pediment, and moved across Market into brick in 1907. Match the pediment over the corner door, the windows on both streets and the young trees along the walk. The map prints 14 feet for the building, but the photograph makes the cornice about 21 feet high. The crowd photograph has no tree at the left end of the row, so the 1898 town leaves it out. Ink on the mount names the president, F. W. Boettcher, and two of the men, John Nipolt and Bill Frankhauser. Faces and colors are imagined.",
       "position": [362.31, 12.65, 3.59], "bearing": 131.88, "pitch": 10.59, "roll": -1.44, "fov": 41.87, "center": 0.507, "shift": 0.597,
       "print": [0.0965, 0.2374, 0.8205, 0.7203]
     },
@@ -91,7 +91,7 @@
       "title": "A crowd at Main and Market", "date": "Mid-1890s", "match": "Camera matched to the map",
       "src": "/img/photos/1890s-eureka-crowd-at-the-german-bank.jpg", "size": [3553, 2531], "credit": "Eureka Pioneer Museum · JSTOR", "source": "museum-crowd",
       "alt": "Seen from a roof, hundreds of people and a band fill the crossing of Main and Market in front of the German Bank.",
-      "text": "Someone inked the names over the roofs: the Herreid, Williams and Williamson law office, Mitschrich and Marcks, Boettcher’s German Bank and Worthy’s meat market. The photographer stood on the roof of the Knickerbocker Hotel. Find the band’s bass drum in the middle of the crowd. The law office is missing from the map of November 1893, and the women’s puffed sleeves belong to the middle of the decade. Only part of the crowd is shown.",
+      "text": "Someone inked the names over the roofs: the Herreid, Williams and Williamson law office, Mitschrich and Marcks, Boettcher’s German Bank and Worthy’s meat market. The photographer stood on the roof of the Knickerbocker Hotel. Find the band’s bass drum in the middle of the crowd. The law office is missing from the map of November 1893, and the women’s puffed sleeves belong to the middle of the decade. The bank’s name board runs nearer the corner here than in the model, which follows the photograph of the bank’s door. Only part of the crowd is shown.",
       "position": [312.03, -61.68, 36.0], "bearing": 132.66, "pitch": -15.47, "roll": 1.84, "fov": 39.12, "center": 0.5, "shift": 0.5,
       "print": [0.0425, 0.108, 0.912, 0.774], "elevated": true, "stand": 26.7, "stand_on": "main-320-321", "boards": 0, "overlook": {"from": [-40, 35, 18], "toward": [95, -10], "narrow": {"from": [-70, 45, 30], "toward": [95, -10]}}
     },
