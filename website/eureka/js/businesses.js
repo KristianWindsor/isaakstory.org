@@ -53,7 +53,7 @@ export function hotel(t, b, rnd) {
   if (t.year < 1913) {
     const board = f.rect([mid - .1, -70.5, mid + .1, -54.7]), side = walls(board)[1];
     m.prism(board, ridge, ridge + 1.1, L.paint, cream);
-    t.signs?.board(m, side, .1, side.len - .1, ridge, ridge + 1.1, .04, 'KNICKERBOCKER', null, 'white');
+    t.signs?.board(m, side, .1, side.len - .1, ridge, ridge + 1.1, .04, 'HOTEL KNICKERBOCKER', null, 'white');
   } else { // by 1911 a dark board crossed the gable; its lettering can't be read
     const front = walls(f.rect(head))[2];
     front.block(m, 0, front.len, up(11.1), up(13.4), .3, L.paint, rgb(0x4a443c));
