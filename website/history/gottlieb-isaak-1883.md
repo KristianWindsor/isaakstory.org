@@ -28,7 +28,9 @@ Gottlieb was a director of the Golden Valley Farmers Grain Company and the Dodge
 
 In 1928 Gottlieb was elected to the North Dakota House of Representatives from the 48th district, which took in Mercer, Oliver and Dunn counties. He was a Republican.[^bluebook][^journal] In his first session, in 1929, he sat on the Committee on Counties. That March the Speaker appointed him to the House's conference committee on a bill to tax the property of express, sleeping-car, telegraph, telephone, power and gas companies.[^journal]
 
-In 1931, his second session, he was on the Committee on Warehouse and Grain Grading.[^journal1931] He served four terms in the House, from 1929 to 1936, and one in the Senate, from 1939 to 1942. He returned to the House for the 1945 session.[^lawmakers][^bluebook] His uncle August had represented the same district in the House from 1913 to 1918.[^lawmakers] In 1950 Gottlieb ran for the Senate again, but he didn't return to the legislature.[^family][^lawmakers]
+In 1931 he joined the Committee on Warehouse and Grain Grading.[^journal1931] In 1933 he chaired the Committee on Mines and Mining, and in 1935 the Committee on Warehouse and Grain Grading. In both of those sessions he also sat on the Judiciary Committee and the Committee on Highways and Bridges.[^journal1933][^journal1935]
+
+He served four terms in the House, from 1929 to 1936, and one in the Senate, from 1939 to 1942. He returned to the House for the 1945 session.[^lawmakers][^bluebook] His uncle August had represented the same district in the House from 1913 to 1918.[^lawmakers] In 1950 Gottlieb ran for the Senate again, but he didn't return to the legislature.[^family][^lawmakers]
 
 ## Later life
 
@@ -46,4 +48,6 @@ Regina died in July 1950. Gottlieb later married Gertrude Flueger, who had five 
 [^stpaul]: Germans from Russia Heritage Society, [*St. Paul Parish Church Records*](https://www.grhs.org/chapters/krim/St.%20Paul%20Church%20Records.pdf#page=6), members' list, no. 12.
 [^journal]: North Dakota, *Journal of the House*, 1929, [district 48](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=16), [Committee on Counties](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=113), p. 100, and [conference committee on House Bill No. 30](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=1516), March 8, 1929, pp. 1502–1503.
 [^journal1931]: North Dakota, *Journal of the House*, 1931, [standing committees](https://www.ndlegis.gov/assembly/22-1931/regular/journals/1931-house-journal.pdf#page=112), p. 101, “Committee on Warehouse and Grain Grading.”
+[^journal1933]: North Dakota, *Journal of the House*, 1933, [standing committees](https://www.ndlegis.gov/assembly/23-1933/regular/journals/1933-house-journal.pdf#page=96), pp. 85–86.
+[^journal1935]: North Dakota, *Journal of the House*, 1935, [standing committees](https://www.ndlegis.gov/assembly/24-1935/regular/journals/1935-house-journal.pdf#page=89), pp. 75–76.
 [^cem]: [Mercer County cemetery index, I–J](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Dodge St. Paul's, Isaak.

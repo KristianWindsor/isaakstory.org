@@ -26,9 +26,9 @@ Last researched 2027-01-01.
 
 Not to be confused with [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md#others-with-this-name) or Gottlieb Isaak (1860–1947).
 
-**Biggest uncertainty.** What he did as a legislator. Only the House journals of 1929 and 1931 have been searched, for committee lists. They give two committees and a conference committee, not bills he introduced.
+**Biggest uncertainty.** What he did as a legislator beyond his committees. The House journals of 1929–1935 were searched for committee lists only: he chaired Mines and Mining in 1933 and Warehouse and Grain Grading in 1935. Bills he introduced haven't been traced.
 
-**Resume here.** Search the House journals of 1933, 1935 and 1945 (each about 45 MB at ndlegis.gov) for "Isaak" among committee lists and bill introductions. The Senate journal of 1939 is 222 MB; try 1941 first.
+**Resume here.** Search the House journals of 1929–1935 and 1945 for bills introduced by Isaak, and the Senate journals of 1939 and 1941 (each about 45 MB at ndlegis.gov) for "Isaak" among committee lists and bill introductions. The Senate journal of 1939 is 222 MB; try 1941 first.
 
 ## Records
 
@@ -45,6 +45,8 @@ Not to be confused with [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md#ot
 | Jan 1929 | Seated for the 48th district with Richard Bubel of Center and C. N. Lee of Dodge | [^j1929] |
 | 1929 | Committee on Counties; in March appointed with Jardine and Bishop to the conference committee on House Bill 30, on taxing express, sleeping-car, telegraph, telephone, power and gas companies | [^j1929] |
 | 1931 | Committee on Warehouse and Grain Grading, with Brunsdale of Traill as chairman | [^j1931] |
+| 1933 | Chairman of Mines and Mining. Member of Highways and Bridges, Judiciary, and Warehouse and Grain Grading (Lavik, chairman) | [^j1933] |
+| 1935 | Chairman of Warehouse and Grain Grading. Member of Highways and Bridges, Judiciary, Military Affairs, and Mines and Mining (Wendland, chairman) | [^j1935] |
 | 1929–36 | House (sessions of 1929, 1931, 1933, 1935) | [^lawmakers][^bluebook] |
 | 1939–42 | Senate (sessions of 1939 and 1941) | [^lawmakers][^bluebook] |
 | 1945–46 | House again | [^lawmakers] |
@@ -87,3 +89,5 @@ Not to be confused with [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md#ot
 [^c1910]: Marilyn Simpson, [Mercer County ND, 1910 census](https://www.odessa3.org/collections/census/link/mercer10.txt), Odessa Digital Library, 1998, pp. 339A–339B, households of Christian, Gotthilf and Gottlieb "Isaac."
 [^j1929]: North Dakota, *Journal of the House*, 1929: [roster certified 8 January 1929](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=16), district 48 (PDF p. 16); [standing committees](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=113), p. 100, "Committee on Counties" (PDF p. 113); [8 March 1929](https://www.ndlegis.gov/assembly/21-1929/regular/journals/1929-house-journal.pdf#page=1516), pp. 1502–1503, conference committee on House Bill No. 30 (PDF p. 1516). House Bill 30 was introduced by Swendseid on 18 January, pp. 142–143. Searched by text layer for "Isaak"; most of the 80-odd hits are roll calls.
 [^j1931]: North Dakota, *Journal of the House*, 1931, [standing committees](https://www.ndlegis.gov/assembly/22-1931/regular/journals/1931-house-journal.pdf#page=112), pp. 101–102 (PDF p. 112), "Committee on Warehouse and Grain Grading." The list of standing committees was searched by text layer for "Isaak"; no other committee of his was found there.
+[^j1933]: North Dakota, *Journal of the House*, 1933, [standing committees](https://www.ndlegis.gov/assembly/23-1933/regular/journals/1933-house-journal.pdf#page=96), pp. 85–86 (PDF pp. 96–97). Text layer, letters spaced ("I s a a k").
+[^j1935]: North Dakota, *Journal of the House*, 1935, [standing committees](https://www.ndlegis.gov/assembly/24-1935/regular/journals/1935-house-journal.pdf#page=89), pp. 75–76 (PDF pp. 89–90). The same page lists "Mr. and Mrs. J. H. Isaak, Golden Valley," probably his brother Jacob, among others; the context wasn't read.
