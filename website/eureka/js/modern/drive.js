@@ -5,19 +5,46 @@ import { cemetery, traceRoads } from '../cemetery-plan.js';
 import { mph } from '../motion.js';
 import { corners } from './cars.js';
 import { Shell } from './bodies.js';
-import { ModernEngine } from './engine.js';
+import { ModernEngine, VOICES } from './engine.js';
 import { bodyMaterial } from './paintwork.js';
 import { shadeMaterial, stance } from './fleet.js';
 
 const M = new THREE.Matrix4(), W = new THREE.Matrix4(), C = new THREE.Color();
 const countryRoads = cemetery(2026).roads;
 
+/**
+ * How each car goes, in feet and seconds. `top` is the top speed in mph that such a car is sold with, and `sixty` the seconds it takes
+ * from a standstill to 60 mph with the pedal down, as road tests give them for such cars. `grip` is how hard its tires let it pull away,
+ * in g, and `drag` how much the air holds it back: drag × v² feet per second squared at v feet per second. The engine's power follows
+ * from these. Without Shift a car cruises up to 55 mph, the supercar 70. `voice` names its recordings (engine.js). The supercar has a
+ * seven-speed gearbox that revs to 8,500.
+ */
+const GOES = {
+  k5: { top: 130, sixty: 8.3, drag: 6e-5, voice: 'small' }, sedan: { top: 118, sixty: 8.5, drag: 8.8e-5, voice: 'small' }, suv: { top: 115, sixty: 8.5, drag: 1.05e-4 },
+  pickup: { top: 106, sixty: 5.8, grip: .6, drag: 1.25e-4 }, van: { top: 112, sixty: 7.8, drag: 1.05e-4 },
+  supercar: { top: 204, sixty: 2.8, grip: 1, drag: 6e-5, cruise: 103, brake: 62, dial: 220, idle: 1000, span: 6400, redline: 8500, tops: [62, 96, 132, 170, 212, 258, 999], voice: 'super' },
+};
+const ROLL = .45; // the tires' rolling resistance, in feet per second squared
+
+/** Acceleration at full throttle and speed v: as much as the tires allow at first, then as much as the power gives, less the air and the tires. */
+const pulling = (grip, power, drag) => (v) => Math.min(grip, power / Math.max(v, .1)) - drag * v * v - ROLL;
+
+/** The power that brings a car from 0 to 60 mph in `sixty` seconds, at the 120 steps a second in which motion.js moves a ride. */
+function powered({ top, sixty, grip = .45, drag }) {
+  const A = grip * 32.17, T = top * 22 / 15, time = (P) => { const a = pulling(A, P, drag); let v = 0, t = 0; while (v < 88 && t < 60) { v = Math.min(T, v + Math.max(2, a(v)) / 120); t += 1 / 120; } return t; };
+  let lo = 50, hi = 20000;
+  for (let i = 0; i < 40; i++) { const P = (lo + hi) / 2; if (time(P) > sixty) lo = P; else hi = P; }
+  return pulling(A, (lo + hi) / 2, drag);
+}
+for (const g of Object.values(GOES)) g.pull = powered(g);
+
 /** What the riding code needs to know about a car: the room it takes, how it handles and where the driver's eyes are. */
 export function form(s) {
-  const reach = Math.max(-s.long[0], s.long[1]) + .1, side = s.across / 2 + .1, radius = side - .1, tall = s.tall > 5;
+  const reach = Math.max(-s.long[0], s.long[1]) + .1, side = s.across / 2 + .1, radius = side - .1, tall = s.tall > 5, g = GOES[s.name] ?? GOES.sedan;
   return {
-    modern: true, engine: ModernEngine, reach, side, radius, step: [reach - .1, side - .1], discs: [-(reach - radius), 0, reach - radius], base: s.axles[0] - s.axles[1], rear: -s.axles[1], track: s.track, sway: tall ? .8 : .5,
-    cruise: 62, flat: s.name === 'k5' ? 198 : 172, hit: 132, back: 17, power: 25, boost: 41, brake: 50, dial: 160, tops: [24, 41, 62, 88, 118, 152, 190, 999], range: s.long[1] - s.long[0] + 9.5,
+    modern: true, engine: ModernEngine, voice: VOICES[g.voice ?? 'pickup'], reach, side, radius, step: [reach - .1, side - .1], discs: [-(reach - radius), 0, reach - radius], base: s.axles[0] - s.axles[1], rear: -s.axles[1], track: s.track, sway: tall ? .8 : .5,
+    cruise: g.cruise ?? 81, flat: g.top * 22 / 15, pull: g.pull, hit: 132, back: 17, brake: g.brake ?? 50, dial: g.dial ?? 160, tops: g.tops ?? [24, 41, 62, 88, 118, 152, 190, 999],
+    idle: g.idle ?? 760, span: g.span ?? 2500, redline: g.redline ?? 6500, range: s.long[1] - s.long[0] + 9.5,
     seat: { left: s.cab.side, forward: s.cab.eye[0], height: s.cab.eye[1], pitch: -.085 },
   };
 }
@@ -124,7 +151,7 @@ export class Driver extends Car {
     const speed = Math.round(mph(motion.speed)), gear = motion.speed < -.1 ? 'R' : speed ? 'D' : 'P', key = [speed, gear, Math.round(motion.x / 5), Math.round(motion.z / 5), Math.round(motion.yaw * 30)].join(); if (key === this.shown) return; this.shown = key;
     const g = this.canvas.getContext('2d'), arc = (x, share, name) => { g.lineWidth = 13; g.strokeStyle = '#26313d'; g.beginPath(); g.arc(x, 112, 78, Math.PI * .8, Math.PI * 2.2); g.stroke(); g.strokeStyle = '#d9e6f2'; g.beginPath(); g.arc(x, 112, 78, Math.PI * .8, Math.PI * (.8 + 1.4 * clamp(share, .01, 1))); g.stroke(); g.fillStyle = '#7f93a6'; g.font = '500 20px "Helvetica Neue", Arial, sans-serif'; g.fillText(name, x, 178); };
     g.fillStyle = '#080b0f'; g.fillRect(0, 0, 1024, 208); g.textAlign = 'center'; g.textBaseline = 'middle';
-    arc(130, speed / 160, 'MPH'); arc(420, (motion.revs || 750) / 6500, 'RPM');
+    arc(130, speed / motion.form.dial, 'MPH'); arc(420, (motion.revs || 750) / motion.form.redline, 'RPM');
     g.fillStyle = '#f3f7fa'; g.font = '600 66px "Helvetica Neue", Arial, sans-serif'; g.fillText(String(speed), 130, 112); g.font = '600 58px "Helvetica Neue", Arial, sans-serif'; g.fillText(gear, 420, 112);
     g.fillStyle = '#9fb0bf'; g.font = '500 21px "Helvetica Neue", Arial, sans-serif'; g.fillText('86°F', 275, 40); g.fillText('5:20', 275, 178); // when the sun stands where season.js has it
     g.save(); g.beginPath(); g.rect(560, 10, 454, 188); g.clip(); g.fillStyle = '#1b2430'; g.fillRect(560, 10, 454, 188); g.translate(787, 116); g.scale(.17, .17); g.rotate(motion.yaw); g.translate(-motion.x, -motion.z); g.lineCap = 'round';

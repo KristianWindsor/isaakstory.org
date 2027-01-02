@@ -4,7 +4,7 @@ import { touches, touchesWall } from './traffic.js';
 import { Neighbors, Burst } from './commotion.js';
 import { TownPhysics } from './town-physics.js';
 import { FlyingInstance, FlyingMesh } from './loose.js';
-import { LIGHT } from './motion.js';
+import { LIGHT, keeps } from './motion.js';
 import { vault } from './mount.js';
 import { Surroundings, setLoose } from './things.js';
 import { FlyingBuilding, wreckageOf } from './wreckage.js';
@@ -34,7 +34,6 @@ export class Crash {
     this.effects = [];
     this.t = this.nextShadow = this.peak = this.hits = 0;
     this.begun = false; // has the visitor hit anything, or pushed somebody else's building?
-    this.lastShot = -Infinity;
     this.dustAt = 0;
     this.lastClear = { x: motion.x, z: motion.z, yaw: motion.yaw };
     this.ring = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 48),
@@ -78,13 +77,11 @@ export class Crash {
       }
       return;
     }
-    this.lastShot = this.t;
-    this.spun = Math.ceil(m.turns);
-    // Carry through the open lot. The rebound lifts the car or rears the
-    // horse, but the player can steer, brake or pursue the building throughout.
-    m.speed = m.impact * .51;
+    // As in Rocket League, the ride goes on through the open lot at nearly the same speed and stays on its wheels. The
+    // car bumps a little and the horse rears, and the player can steer, brake or pursue the building throughout.
+    m.speed = m.impact * keeps(mass);
     m.impact = 0;
-    m.vy = m.car ? 37 : 18;
+    m.vy = m.car ? 10 : 18;
     m.lift = 0;
     this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car),
       new Neighbors(life, hit.x, hit.z));
@@ -92,16 +89,12 @@ export class Crash {
   }
 
   jump(m) {
-    if (m.lift <= 0) {
-      m.vy = m.car ? 50 : 32;
-      this.lastShot = -10;
-    }
+    if (m.lift <= 0) m.vy = m.car ? 50 : 32;
   }
 
   advance(dt, ride) {
     const { motion: m, sound, life } = ride;
     this.t += dt;
-    const elapsed = this.t - this.lastShot;
     // Some browsers issue a zero-time frame on a focus change. It must
     // not consume a jump before the next positive integration step.
     if (dt > 0 && (m.lift > 0 || m.vy > 0)) {
@@ -166,8 +159,6 @@ export class Crash {
       this.ring.visible = p.y - ground > plan.h * .5 + 4;
       this.peak = Math.max(this.peak, p.y - ground - plan.h / 2);
     }
-    // A car turns a somersault after a crash. Count them, so that others can follow each one to its end.
-    m.turns = m.car && elapsed < .925 ? this.spun + elapsed / .925 : Math.ceil(m.turns);
     if (this.canRestore(m)) this.lastClear = { x: m.x, z: m.z, yaw: m.yaw };
   }
 
@@ -268,10 +259,10 @@ export class Crash {
     const distance = Math.hypot(p.x - m.x, p.z - m.z);
     const height = Math.max(0, p.y - this.life.h(m.x, m.z)) || 0;
     const yaw = Math.atan2(m.x - p.x, m.z - p.z);
-    // The ride goes on through a tree or a wagon. Once it has left them behind,
-    // look at the road again, unless the visitor asked for them.
+    // The ride goes on past what it hit. Once it has left that behind, look at
+    // the road again, unless the visitor asked for it.
     const ahead = (m.x - p.x) * Math.sin(m.yaw) + (m.z - p.z) * Math.cos(m.yaw);
-    if (this.focus?.plan.thing && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
+    if (this.focus && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
     const track = this.following && !c.touches.size;
     this.mix = lerp(this.mix || 0, track ? 1 : 0, 1 - Math.exp(-dt * 5));
     if (this.mix < .001 || !this.focus) {

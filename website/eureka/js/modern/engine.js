@@ -1,29 +1,86 @@
-// The sound of a car of 2026, made from tones and noise: a quiet four-cylinder engine, tires on the road and a two-note horn.
+// The sound of a car of 2026, made from recordings only: it starts, idles, pulls away, honks, skids and shuts off.
+// Two loops play together, the idle and the engine under way, and follow the revs. Each loop is a stretch at a steady
+// speed of the engine, held at one pitch, so that it never seems to rev up and down by itself. `rpm` is that speed,
+// and `low` and `high` how far the pitch may go. docs/eureka.md says where every clip was cut.
+export const VOICES = {
+  // a gasoline V8 pickup, for the pickups, crossovers and vans
+  pickup: { start: 'pickup-start', idle: ['pickup-idle', 700], drive: ['pickup-drive', 2300], off: 'pickup-off' },
+  // a small four-cylinder catching, for the sedans; on the road they sound like any other gasoline car
+  small: { start: 'prius-start', idle: ['prius-idle', 1100], drive: ['pickup-drive', 1800], off: 'pickup-off' },
+  // the hidden supercar: a twin-turbo V8 behind the seats
+  super: { start: 'mclaren-start', idle: ['mclaren-cruise', 3700], drive: ['mclaren-pull', 4050], off: null, loud: 1.25, low: .5, high: 1.9 },
+};
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
 export class ModernEngine {
-  constructor(ctx, out) {
-    this.ctx = ctx; this.out = out;
-    const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), data = noise.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
-    const filter = (type, f, q, to) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
-    const hiss = (to) => { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.connect(to); s.start(0, Math.random()); return s; };
-    this.motor = gain(0, out); this.muffler = filter('lowpass', 420, .8, this.motor);
-    // two firings to a turn of the crank, and the higher tones that small loudspeakers can play
-    this.tones = [[1, 'triangle', .34], [2, 'triangle', .34], [3, 'sine', .16], [4, 'sawtooth', .16], [6, 'sawtooth', .12]].map(([k, type, v]) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = 26 * k; o.connect(gain(v, this.muffler)); o.start(); return [o, k]; });
-    this.breath = gain(0, out); this.intake = filter('bandpass', 220, .9, this.breath); hiss(this.intake);
-    this.road = gain(0, out); this.rubber = filter('bandpass', 420, .5, this.road); hiss(this.rubber);
-    this.skid = gain(0, out); hiss(filter('bandpass', 900, 5, this.skid));
+  /** `sound` is the RideSound that owns the audio context and keeps the decoded clips. */
+  constructor(sound, voice = VOICES.pickup) {
+    const ctx = this.ctx = sound.ctx;
+    Object.assign(this, { sound, voice, out: sound.out, loud: voice.loud ?? 1 });
+    for (const name of [voice.start, voice.idle[0], voice.drive[0], voice.off, 'horn', 'skid']) if (name) sound.load(name);
+    this.gain = ctx.createGain(); this.gain.connect(this.out);
+    const begin = ctx.currentTime;
+    // The engine catches and settles, and only then do the loops take over.
+    const started = voice.start ? sound.load(voice.start).then((buffer) => {
+      if (!buffer || this.stopped || ctx.state === 'closed' || ctx.currentTime - begin > 1.5) return 0; // too late to crank: just run
+      this.starter = this.shot(buffer, .55 * this.loud, this.gain);
+      return Math.max(0, buffer.duration - .55);
+    }) : Promise.resolve(0);
+    started.then((after) => {
+      this.from = ctx.currentTime + after; // both loops take over together, however late either arrives
+      this.idle = this.loop(voice.idle[0]);
+      this.drive = this.loop(voice.drive[0]);
+      this.skid = this.loop('skid');
+    });
   }
+
+  /** Play a clip once on this car's own audio context, which may outlive the ride for a moment. */
+  shot(buffer, level, to = this.out) {
+    const { ctx } = this;
+    if (ctx.state === 'closed') return null;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buffer; g.gain.value = level; s.connect(g).connect(to); s.start();
+    return s;
+  }
+
+  /** A recording that loops between its margins (see the clips' notes), silent until `update` turns it up. */
+  loop(name) {
+    const { ctx, sound } = this, layer = { gain: ctx.createGain(), source: null };
+    layer.gain.gain.value = 0; layer.gain.connect(this.gain);
+    sound.load(name).then((buffer) => {
+      if (!buffer || this.stopped || ctx.state === 'closed') return;
+      const s = layer.source = ctx.createBufferSource();
+      s.buffer = buffer; s.loop = true; s.loopStart = .1; s.loopEnd = buffer.duration - .1;
+      layer.from = Math.max(ctx.currentTime, this.from);
+      s.connect(layer.gain); s.start(layer.from, .1);
+    });
+    return layer;
+  }
+
   update(m, throttle, t) {
-    const v = Math.abs(m.speed), revs = Math.max(740, m.revs), ease = (p, value, s = .07) => p.setTargetAtTime(value, t, s);
-    for (const [o, k] of this.tones) ease(o.frequency, revs / 30 * k);
-    ease(this.muffler.frequency, 380 + revs * (throttle ? .2 : .1)); ease(this.motor.gain, throttle ? .16 : .11);
-    ease(this.intake.frequency, 190 + revs * .1); ease(this.breath.gain, throttle ? .1 : .05);
-    ease(this.rubber.frequency, 260 + v * 4.2); ease(this.road.gain, m.lift ? 0 : Math.min(.26, v * .0019)); ease(this.skid.gain, m.lift ? 0 : Math.max(0, Math.min(.16, (Math.abs(m.side) - 7) * .014)));
+    if (!this.idle) return;
+    const v = Math.abs(m.speed), revs = Math.max(m.form.idle ?? 740, m.revs), [, idleRpm] = this.voice.idle, [, driveRpm] = this.voice.drive;
+    const ease = (p, value, s = .08) => p.setTargetAtTime(value, t, s);
+    const ready = (layer) => layer.source && t >= layer.from - .05;
+    // Under way the engine pulls and the tires roll; standing, it idles.
+    const under = clamp(v / 30 + (throttle ? .45 : 0), 0, 1), loud = this.loud;
+    const { low = .9, high = 1.6 } = this.voice;
+    if (ready(this.idle)) { ease(this.idle.source.playbackRate, clamp(revs / idleRpm, low, Math.min(1.45, high))); ease(this.idle.gain.gain, (.36 - .3 * under) * loud); }
+    if (ready(this.drive)) { ease(this.drive.source.playbackRate, clamp(revs / driveRpm, Math.min(.62, low), high)); ease(this.drive.gain.gain, (throttle ? .4 : .26) * under * loud); }
+    if (this.skid.source) ease(this.skid.gain.gain, m.lift ? 0 : clamp((Math.abs(m.side) - 8) * .022, 0, .3), .05);
   }
-  horn() {
-    const { ctx, out } = this, t = ctx.currentTime, g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; f.connect(g); g.connect(out);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .015); g.gain.setValueAtTime(.16, t + .42); g.gain.linearRampToValueAtTime(0, t + .47);
-    for (const hz of [415, 519]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz; o.connect(f); o.start(t); o.stop(t + .5); }
+
+  horn() { this.sound.clips.get('horn')?.then((buffer) => { if (buffer && !this.stopped) this.shot(buffer, .42); }); }
+
+  /** The visitor gets out: the engine dies down, and a pickup's shuts off with a shudder. Returns the seconds that takes. */
+  stop() {
+    const { ctx } = this, t = ctx.currentTime;
+    this.stopped = true;
+    this.gain.gain.setTargetAtTime(0, t, .09);
+    this.starter?.stop(t + .3);
+    const off = this.voice.off && this.sound.clips.get(this.voice.off);
+    off?.then((buffer) => { if (buffer && ctx.state !== 'closed') this.shot(buffer, .5 * this.loud); });
+    return off ? 2.5 : .6;
   }
 }

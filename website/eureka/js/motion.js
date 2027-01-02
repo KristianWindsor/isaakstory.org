@@ -1,5 +1,5 @@
 // Motion is in the same feet and seconds as the town. Yaw zero faces north.
-// The upper range of the throttle is deliberately theatrical.
+// Top speeds are those of the real vehicles. Every ride pulls away livelier than in life.
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
@@ -7,10 +7,14 @@ export const mph = fps => Math.abs(fps) * 3600 / 5280;
 export const lock = v => .58 / (1 + (v / 37) ** 2);
 
 // How a car takes up room and handles, in feet and seconds. This is the
-// Model T of the older surveys. The cars of 2026 bring their own figures.
+// Model T of the older surveys: 38 mph without Shift and with it 44, about
+// as fast as its 20 horsepower would take it. It needs every bit of that
+// to knock the first building loose, and `again` of it for the next ones.
+// A slow ride's blow counts for more (`punch`, see town-physics.js), so its
+// buildings fly as high as ever. The cars of 2026 bring their own figures.
 export const FORD = {
   reach: 5.6, side: 2.9, step: [5.4, 2.7], discs: [-3.1, 0, 3.1], radius: 2.65, base: 8.3, rear: 4.15, track: 2.34, sway: 1,
-  cruise: 56, flat: 132, hit: 132, back: 15, power: 23, boost: 47, brake: 46, dial: 90, range: 25,
+  cruise: 56, flat: 64.5, hit: 74, again: .75, punch: 1.36, back: 15, power: 23, boost: 26, brake: 46, dial: 50, range: 25,
   seat: { left: .87, forward: -.32, height: 5.24, pitch: -.165 },
 };
 export const formOf = car => car ? (car.base ? car : FORD) : null;
@@ -20,6 +24,11 @@ export const formOf = car => car ? (car.base ? car : FORD) : null;
 export const LIGHT = .1;
 /** The share of the speed for a building at which something of this mass comes loose. */
 const gives = mass => mass <= LIGHT ? 0 : Math.min(1, .25 + mass * .5);
+/** The share of its speed that a ride keeps when it knocks something of this mass loose. As in Rocket League, it hits
+ *  like something much heavier than what it hits, so it hardly slows: nine tenths through an average building. */
+export const keeps = mass => 1 / (1 + .12 * mass);
+/** A car bounces back off what it can't knock loose with this share of its speed, unless it came slower than `SOFT`. */
+const BOUNCE = .3, SOFT = 8;
 
 // Each hoof has its own instant of contact in a stride. Pairs cross at a trot,
 // then separate into an asymmetric gallop. Both sound and animation use this.
@@ -67,7 +76,7 @@ export class Motion {
     const power = car ? (boost ? form.boost : form.power) : (boost ? 30 : 17);
     const target = brake ? 0 : drive * (drive < 0 ? reverse : max);
     let rate = brake ? (car ? form.brake : 38) : slowing ? 40 : !drive ? drag :
-      v > Math.abs(target) ? 20 : power * (1 - .63 * v / Math.abs(target));
+      v > Math.abs(target) ? 20 : form?.pull ? form.pull(v) : power * (1 - .63 * v / Math.abs(target)); // a car of 2026 pulls as hard as a real one
     if (car && this.shift > 0 && !slowing && !brake) rate *= .18;
     rate = Math.max(2, rate * grip - (drive && !brake ? Math.sign(drive) * slope * 32 : 0));
     this.speed += clamp(target - speed, -rate * dt, rate * dt);
@@ -92,26 +101,24 @@ export class Motion {
     // Only the first building requires a full-speed run. With reduced
     // motion everything but a person is as solid as a wall.
     const contact = {};
-    const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? .38 : .85);
+    const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? form?.again ?? .38 : .85);
     const open = clear(x, z, yaw, contact), { thing, mass, building } = contact;
     if (open) {
       this.x = x;
       this.z = z;
       this.yaw = yaw;
     } else if (thing ? (thing.person || !still) && v > launchSpeed * gives(mass) : building != null && speed >= launchSpeed) {
-      // Keep the velocity at contact, including a sideways skid, before
-      // resetting the controller. A glancing hit can send the house wide.
-      this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean };
+      // Keep the velocity at contact, including a sideways skid, and where the ride was and which way it faced. What
+      // it hits flies from the middle of the ride through its own middle, so a glancing hit sends it wide.
+      this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean, from: { x: this.x, z: this.z }, ahead: { x: dx, z: dz } };
       if (thing) {
-        this.speed /= 1 + mass;
+        this.speed *= keeps(mass);
         return;
       }
+      // The crash decides how fast the ride goes on.
       this.impact = v;
       this.speed = this.side = this.turn = this.steer = 0;
       this.pitch = this.roll = this.wheelAngle = 0;
-      this.gear = 1;
-      this.revs = 390;
-      this.gait = gaits[0];
       return;
     } else {
       // Slide along a fence or storefront. Keep reverse usable at a dead end.
@@ -121,7 +128,8 @@ export class Motion {
       else {
         if (contact.building != null) this.wall = true;
         this.impact = Math.max(this.impact, v);
-        this.speed = 0;
+        // A car bounces back, as in Rocket League. A horse stops, and so does everything with reduced motion.
+        this.speed = car && !still && v > SOFT ? -Math.sign(speed) * v * BOUNCE : 0;
       }
       this.speed *= Math.exp(-4 * dt);
       this.turn = this.side = 0;
@@ -129,12 +137,16 @@ export class Motion {
 
     this.sway(dt, speed, lateral);
     if (form?.tops) {
-      // An automatic that changes up at the top of each gear.
+      // An automatic. Flat out it changes up at the top of each gear; otherwise early, as in everyday driving, and coasting it takes
+      // the highest gear that keeps the engine turning over. So a car that cruises holds one steady note.
+      const early = boost && drive > 0 ? 1 : drive && !brake ? .5 : .3;
       let gear = this.gear;
-      while (v > form.tops[gear - 1]) gear++;
-      while (gear > 1 && v < form.tops[gear - 2] * .7) gear--;
+      while (gear < form.tops.length && v > form.tops[gear - 1] * early) gear++;
+      while (gear > 1 && v < form.tops[gear - 2] * early * .7) gear--;
       this.gear = gear;
-      this.revs = follow(this.revs, 760 + (drive && !brake ? 700 : 0) + 2500 * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
+      // Pulling away the converter slips and the engine runs ahead. Under way its speed follows the road's, gear by gear.
+      const idle = form.idle ?? 760, span = form.span ?? 2500, slip = drive && !brake ? span * (.05 + .23 * Math.max(0, 1 - v / 25)) : 0;
+      this.revs = follow(this.revs, idle + slip + span * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
     } else if (car) {
       // Two forward ratios with a short interruption of torque during the shift.
       this.shift = Math.max(0, this.shift - dt);

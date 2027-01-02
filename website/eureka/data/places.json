@@ -22,7 +22,7 @@
       "photos": [
         { "src": "/img/photos/1892-eureka-hardware-store.jpg", "alt": "Two-storey metal-fronted store with an outside stair, townspeople standing along both sides", "caption": "Mewing & Isaak, early 1890s", "credit": "Eureka Pioneer Museum", "years": [1893, 1898, 1904, 1913] },
         { "src": "/eureka/archive/p35-variety-store.jpg", "alt": "Wide canopy and plain cornice on the later store", "caption": "The later storefront, undated", "credit": "Photographer unknown", "years": [1921] },
-        { "src": "/eureka/archive/p26-hardware-interior.jpg", "alt": "A long glass counter, drawers, lamps, chairs and harnesses inside the hardware store.", "caption": "The mount names David Isaak and Mewing. Look at the goods stacked right up to the ceiling.", "credit": "Eureka Pioneer Museum · 328" },
+        { "src": "/img/photos/eureka-hardware-store-interior.jpg", "alt": "A long glass counter, drawers, lamps, chairs and harnesses inside the hardware store.", "caption": "The mount names David Isaak and Mewing. Look at the goods stacked right up to the ceiling.", "credit": "Eureka Pioneer Museum · 328" },
         { "src": "/eureka/archive/p30-wireless-room.jpg", "alt": "Four men at a wireless set beneath a Eureka pennant.", "caption": "The wireless room upstairs, about 1914. From left, C. S. Suddarth, Henry Isaak, John Gardner and Edward Isaak.", "credit": "Eureka Pioneer Museum · 95", "years": [1913, 1921] }
       ],
       "sources": ["photo-store", "eureka-views", "photo-notes", "deeds", "memoir", "jubilee-book", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
@@ -207,8 +207,8 @@
         "1898": "The ground is empty. The surveyor’s note reads “3 grain w. ho’s destroyed by fire July 5th 1898”.",
         "2026": "A house stands on the lot."
       },
-      "photos": [{ "src": "/eureka/archive/p393-farmers-unloading-wheat.jpg", "alt": "Farmers and teams outside a grain warehouse", "caption": "Unloading wheat in Eureka, published in 1900. The warehouse is unidentified.", "credit": "The Northwestern Miller, p. 393" }],
-      "sources": ["map-1893", "map-1898", "miller-1900"]
+      "photos": [{ "src": "/img/photos/eureka-farmers-unloading-wheat.jpg", "alt": "Farmers and teams outside a grain warehouse with a star on its wall", "caption": "Unloading wheat in Eureka, published in 1900. The warehouse is unidentified.", "credit": "Eureka Pioneer Museum, Lillian Mehlhaff’s album" }],
+      "sources": ["map-1893", "map-1898", "miller-1900", "museum-prints"]
     },
     {
       "id": "depot", "kind": "town", "pin": "Depot", "title": "The railway depot", "spot": [490, -508],
@@ -269,8 +269,8 @@
       "buildings": { "1893": "main-320-321", "1898": "main-320-321", "1904": "main-320-321", "1913": "main-320-321", "1921": "main-320-321", "2026": "7th-614" },
       "story": ["The first four surveys name [the Knickerbocker](/history/knickerbocker-hotel) at Main and Market. By 1913 it had steam heat."],
       "years": { "1921": "The map marks a hotel with a shop for auto supplies. It does not give the hotel’s name.", "2026": "The hotel is gone. A commercial building covers the corner." },
-      "photos": [{ "src": "/eureka/archive/p393-street-scene-in-the-fall.jpg", "alt": "Crowded street with horses, wagons and a bandstand", "caption": "A street scene in the fall, published in 1900. The hotel is not identified in the picture.", "credit": "The Northwestern Miller, p. 393" }],
-      "sources": ["map-1893", "map-1913", "map-1921", "miller-1900"]
+      "photos": [{ "src": "/img/photos/1891-eureka-grain-market-album.jpg", "alt": "Crowded street with horses, wagons loaded with sacks and a bandstand", "caption": "Wagons at the bandstand in 1891, published in 1893 and 1900. The hotel is not identified in the picture.", "credit": "Eureka Pioneer Museum, Lillian Mehlhaff’s album" }],
+      "sources": ["map-1893", "map-1913", "map-1921", "miller-1900", "museum-prints"]
     },
     {
       "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2026": "Power house site" }, "title": "Electric light", "spot": [298, 1313],

@@ -8,6 +8,16 @@ await withScripts(async (load) => {
   const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND, KEPT, SIGNS }, { SEEN }, { Matrix4 }] = await Promise.all(
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
+  // Each car reaches the top speed that such a car is sold with, and 60 mph as fast as road tests of such cars. Without Shift it cruises at 55 mph, the supercar at 70.
+  const { RIGS } = await load('figures.js'), { mph } = await load('motion.js'), sold = { k5: [130, 8.3], sedan: [118, 8.5], suv: [115, 8.5], pickup: [106, 5.8], van: [112, 7.8], supercar: [204, 2.8] };
+  const run = (car, input, until = Infinity) => { const m = new Motion({ x: 0, z: 0, dx: 1, dz: 0, car }, false); let t = 0; for (; t < 120 && mph(m.speed) < until; t += 1 / 60) m.update(1 / 60, { drive: 1, steer: 0, ...input }, () => true, 0); return [mph(m.speed), t]; };
+  for (const name of Object.keys(MODELS)) {
+    const car = RIGS[name].car, [top, sixty] = sold[name], [fast] = run(car, { boost: true }), [, t60] = run(car, { boost: true }, 60), [cruise] = run(car, {});
+    check(Math.abs(fast - top) < 1, `The ${name} reaches ${fast.toFixed()} mph, not ${top}`);
+    check(Math.abs(t60 - sixty) < .2, `The ${name} takes ${t60.toFixed(1)} seconds to 60 mph, not ${sixty}`);
+    check(Math.abs(cruise - (name === 'supercar' ? 70 : 55)) < 1, `The ${name} cruises at ${cruise.toFixed()} mph`);
+  }
+
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
   // The covered walk next to the clinic is open at both ends, with the
   // shop wall on the west. The roof still belongs to the building.
